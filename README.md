@@ -59,8 +59,9 @@ flowchart LR
 | Eval | What it checks | Result |
 |---|---|---|
 | Unit tests | confirmation guard, read-back value match, compare, tag stripping, agent hand-offs | 27/27 |
-| Conversation eval | Ava's action, values and timing on 38 ASR-style dialogues, run twice, production settings | **76/76**, first token 0.60 s median |
+| Conversation eval | Ava's action, values and timing on 42 ASR-style dialogues, run twice, production settings | **84/84**, first token 0.70 s median |
 | Browser tasks | 16 real jobs on EspoCRM (create, duplicate, 5 edits, ambiguity, account, linked contact, task, 3 PM meeting, opportunity, convert, count), each checked exactly via the REST API | **16/16**, 10.2 s median |
+| Live scripted calls | `e2e_call.py`: create, edit, count (10 checks via REST); `lookup_call.py`: a bare real name and a made-up one | **10/10**, **6/6** |
 | Simulated calls | full voice loop with an LLM caller | 2/4 in the last run: one real mishearing ("Whitaker"), one lost-audio harness failure |
 
 Real calls: ~1.3 s median from the caller going quiet to Ava's first audio (server-side, last test call; add

@@ -27,7 +27,7 @@ from livekit.agents import llm as lkllm  # noqa: E402
 from livekit.plugins import openai as lkopenai  # noqa: E402
 
 from espo_voice_agent import config  # noqa: E402
-from espo_voice_agent.agent import IntakeAgent, today_line  # noqa: E402
+from espo_voice_agent.agent import NO_JOB_YET, IntakeAgent, today_line  # noqa: E402
 from espo_voice_agent.prompt import GREETING, INSTRUCTIONS  # noqa: E402
 
 CASES = json.loads((Path(__file__).parent / "llm_cases.json").read_text())
@@ -85,6 +85,8 @@ def build_ctx(case: dict) -> lkllm.ChatContext:
             ctx.items.append(lkllm.FunctionCallOutput(call_id=cid, name=body["name"], output=body["output"], is_error=False))
         else:
             ctx.add_message(role=role, content=body)
+    if not any(role == "tool" for role, _ in case["turns"]):  # what job_context() adds in production
+        ctx.add_message(role="assistant", content=NO_JOB_YET)
     return ctx
 
 
@@ -94,6 +96,16 @@ def norm_digits(s: str | None) -> str:
 
 def _writes(calls: list[dict]) -> list[dict]:
     return [c for c in calls if c["name"] == "browser_task" and c["args"].get("changes_data")]
+
+
+CLAIMS_FIND = re.compile(r"\b(i(?:'ve| have)? found|i see|i can see|there(?:'s| is| are) (?:a|an|one|two|\d+)|in the (?:system|crm)|on file)\b", re.I)
+
+
+def score_text(case: dict, text: str) -> tuple[bool, str]:
+    """Cases with forbid_claim: the spoken reply must not claim a record was found before any lookup ran."""
+    if case["expect"].get("forbid_claim") and (m := CLAIMS_FIND.search(text)):
+        return False, f"claimed a find before any lookup: {m.group(0)!r} in {text[:120]!r}"
+    return True, "ok"
 
 
 def score(case: dict, calls: list[dict]) -> tuple[bool, str]:
@@ -176,6 +188,8 @@ async def run_one(model_llm, case: dict, tools) -> dict:
                 except json.JSONDecodeError:
                     calls.append({"name": tc.name, "args": {}, "bad_json": tc.arguments})
     ok, why = score(case, calls)
+    if ok:
+        ok, why = score_text(case, text)
     return {"id": case["id"], "ok": ok, "why": why, "repeated_sentence": has_repeat(text), "reasoning_tokens": reasoning_tokens, "ttft": ttft, "total": time.perf_counter() - t0, "calls": calls, "text": text[:300]}
 
 

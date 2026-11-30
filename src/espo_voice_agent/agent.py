@@ -187,6 +187,13 @@ class IntakeAgent(Agent):
         return await self.crm.cancel_task()
 
 
+# Before any CRM job has run, Ava has seen no records at all. Saying so on every turn keeps her from "finding"
+# a record she never looked up (seen live: a caller named a lead and she claimed a match without a search).
+NO_JOB_YET = ("[CRM job status] No CRM job has run in this call, so you have not seen any record yet. Do not say "
+              "a record exists, was found or what it contains; if the caller names a person, company or deal, look "
+              "it up with browser_task first.")
+
+
 def _q(text: str, limit: int = 400) -> str:
     """Browser-agent text is derived from web pages; hand it to Ava as a quoted, length-capped string."""
     return json.dumps((text or "")[:limit])
@@ -307,7 +314,7 @@ class CrmHandle:
     def job_context(self) -> str | None:
         t = self.task
         if not t:
-            return None
+            return NO_JOB_YET
         if t.status in ("running", "waiting_for_caller"):
             q = f" It is waiting for the caller to answer: {t.pending_question!r}." if t.pending_question else ""
             return f"[CRM job status] Still in progress: {t.goal!r}.{q} Nothing about it is confirmed yet."

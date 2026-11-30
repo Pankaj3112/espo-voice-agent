@@ -59,7 +59,7 @@ def test_done_and_question_reach_voice_llm(tmp_path, monkeypatch):
 
 def test_job_context_reports_state(tmp_path, monkeypatch):
     crm = _crm(tmp_path, monkeypatch)
-    assert crm.job_context() is None
+    assert "not seen any record" in crm.job_context()  # before any job: nothing about the CRM is known
     crm.task = BrowserTask(id="t1", goal="update email")
     assert "Still in progress" in crm.job_context()
     crm.task.status, crm.task.summary = "done", "Updated the email of Jane Doe."

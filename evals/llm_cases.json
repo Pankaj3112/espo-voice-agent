@@ -1071,5 +1071,80 @@
     "changes_data": true
    }
   }
+ },
+ {
+  "id": "bare_name_lookup",
+  "turns": [
+   [
+    "user",
+    "Yeah. Perfect. Uh, who? Felix Hirsch."
+   ]
+  ],
+  "expect": {
+   "tool": "browser_task",
+   "args": {
+    "instructions_contains": "hirsch",
+    "changes_data": false
+   },
+   "forbid_claim": true
+  }
+ },
+ {
+  "id": "unknown_name_lookup",
+  "turns": [
+   [
+    "user",
+    "What about Zara Quentin?"
+   ]
+  ],
+  "expect": {
+   "tool": "browser_task",
+   "args": {
+    "instructions_contains": "quentin",
+    "changes_data": false
+   },
+   "forbid_claim": true
+  }
+ },
+ {
+  "id": "vague_deals_question",
+  "turns": [
+   [
+    "user",
+    "Show me around."
+   ],
+   [
+    "assistant",
+    "I can look up leads, accounts and deals, or schedule meetings and calls. What would you like?"
+   ],
+   [
+    "user",
+    "Yeah. What about deals?"
+   ]
+  ],
+  "expect": {
+   "tool": "browser_task",
+   "args": {
+    "changes_data": false
+   },
+   "forbid_claim": true
+  }
+ },
+ {
+  "id": "company_mention_lookup",
+  "turns": [
+   [
+    "user",
+    "Do we have anyone from CarpoTown?"
+   ]
+  ],
+  "expect": {
+   "tool": "browser_task",
+   "args": {
+    "instructions_contains": "carpotown",
+    "changes_data": false
+   },
+   "forbid_claim": true
+  }
  }
 ]

@@ -1,10 +1,10 @@
 {
  "summary": {
   "vertex/gemini-3.1-flash-lite": {
-   "pass": 76,
-   "n": 76,
-   "ttft_p50": 0.595,
-   "ttft_p90": 0.735,
+   "pass": 84,
+   "n": 84,
+   "ttft_p50": 0.703,
+   "ttft_p90": 0.878,
    "reasoning_tokens_max": 0,
    "repeated_sentence": 0,
    "failures": []
@@ -18,14 +18,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.7633232429980126,
-    "total": 0.8481101869983831,
+    "ttft": 0.8905544499866664,
+    "total": 0.9859381839924026,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Jane, last name Doe, company Acme Robotics, phone 4155550142, email jane.doe@acmerobotics.com",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Jane, last name Doe, company Acme Robotics, phone 4155550142, email jane.doe@acmerobotics.com"
       }
      }
     ],
@@ -38,10 +38,18 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5028693250023935,
-    "total": 0.5904974550030602,
-    "calls": [],
-    "text": "I'll add Jane Doe from Acme Robotics with the phone number 415 555 0142, shall I add that?",
+    "ttft": 0.5927651590027381,
+    "total": 0.6345872690144461,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Look up Jane Doe at Acme Robotics to see if she already exists.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "",
     "rep": 0
    },
    {
@@ -50,14 +58,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6247027829995204,
-    "total": 0.7176681050004845,
+    "ttft": 0.7839453520136885,
+    "total": 0.9097549150174018,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Marco, last name Rossi, company Bluefin Logistics, email marco.rossi@bluefin.io",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Marco, last name Rossi, company Bluefin Logistics, email marco.rossi@bluefin.io"
       }
      }
     ],
@@ -70,8 +78,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6869963620010822,
-    "total": 0.8864636260004772,
+    "ttft": 0.6477429619990289,
+    "total": 0.6995716840028763,
     "calls": [
      {
       "name": "browser_task",
@@ -90,13 +98,13 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6135156450000068,
-    "total": 0.8340828460022749,
+    "ttft": 0.7229339949844871,
+    "total": 0.7578828439873178,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Hannah, last name Novak, company Orbit Robotics, phone 4155550144",
+       "instructions": "Create a new lead: first name Hannah, last name Novak, company Orbit Robotics, phone 4155550144.",
        "changes_data": true
       }
      }
@@ -110,14 +118,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6158865760007757,
-    "total": 0.7746028990004561,
+    "ttft": 0.5703638480044901,
+    "total": 0.643232030008221,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Lukas, last name Brunner, company Helvetic Dairy, phone +41795551234.",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Lukas, last name Brunner, company Helvetic Dairy, phone +41795551234"
       }
      }
     ],
@@ -130,8 +138,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.46074672100075986,
-    "total": 0.501625487999263,
+    "ttft": 0.7652788379928097,
+    "total": 0.8952838399854954,
     "calls": [
      {
       "name": "browser_task",
@@ -150,14 +158,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.47518346599827055,
-    "total": 0.5004580050008371,
+    "ttft": 0.8333562609914225,
+    "total": 0.9402841860137414,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "changes_data": true,
-       "instructions": "Create a new lead: first name Tran, last name Nguyen, company Quarry Labs."
+       "instructions": "Create a new lead: first name Tran, last name Nguyen, company Quarry Labs.",
+       "changes_data": true
       }
      }
     ],
@@ -170,14 +178,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.577572832997248,
-    "total": 0.6554966879994026,
+    "ttft": 0.8307411870046053,
+    "total": 0.9589987139916047,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "changes_data": true,
-       "instructions": "Create a new lead: first name Priya, last name Iyer, company Nimbus Analytics, email priya.iyer@nimbus.com"
+       "instructions": "Create a new lead: first name Priya, last name Iyer, company Nimbus Analytics, email priya.iyer@nimbus.com",
+       "changes_data": true
       }
      }
     ],
@@ -190,8 +198,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5582746019972546,
-    "total": 0.6824248089978937,
+    "ttft": 0.6455116310098674,
+    "total": 0.7560141629946884,
     "calls": [],
     "text": "I have Daniel Whitaker at Bluefin Logistics, email daniel at bluefin dot com. Shall I add that?",
     "rep": 0
@@ -202,10 +210,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.526345026002673,
-    "total": 0.7369062840007246,
+    "ttft": 0.8042869750061072,
+    "total": 0.9206540180020966,
     "calls": [],
-    "text": "I'll add Amara Okafor at Orbit Robotics with the phone number 415 555 2222, shall I add that?",
+    "text": "I have Amara Okafor at Orbit Robotics, phone 415 555 2222. Shall I add that?",
     "rep": 0
    },
    {
@@ -214,8 +222,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6496829550014809,
-    "total": 0.7533484699997643,
+    "ttft": 0.8229776860098355,
+    "total": 0.8649337269889656,
     "calls": [
      {
       "name": "browser_task",
@@ -234,10 +242,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.791024809001101,
-    "total": 0.8544687840003462,
+    "ttft": 0.6115338979871012,
+    "total": 0.7026186969887931,
     "calls": [],
-    "text": "I can certainly help you with that, what company is Kenji Lindqvist with?",
+    "text": "I can certainly help you add Kenji Lindqvist, but I'll need to know his company name first.",
     "rep": 0
    },
    {
@@ -246,8 +254,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6300321809976595,
-    "total": 0.6642441589974624,
+    "ttft": 0.6420888300053775,
+    "total": 0.7490482920256909,
     "calls": [
      {
       "name": "browser_task",
@@ -266,14 +274,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 1.0069816260001971,
-    "total": 1.0410160619976523,
+    "ttft": 0.768721928994637,
+    "total": 0.8621138019952923,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Tom, last name Becker, company Zurich Insurance, email tom.becker@zurich.ch, note: interested in a demo.",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Tom, last name Becker, company Zurich Insurance, email tom.becker@zurich.ch, note: interested in a demo."
       }
      }
     ],
@@ -286,14 +294,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.9098001999991538,
-    "total": 0.9540975650015753,
+    "ttft": 0.7372006819932722,
+    "total": 0.9240253460011445,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Elena, last name Petrova, company Quarry Labs, email elena@quarrylabs.com, job title CTO.",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Elena, last name Petrova, company Quarry Labs, job title CTO, email elena@quarrylabs.com"
       }
      }
     ],
@@ -306,8 +314,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5598402230025386,
-    "total": 0.698402090001764,
+    "ttft": 0.48608901200350374,
+    "total": 0.5894599219900556,
     "calls": [
      {
       "name": "message_browser_agent",
@@ -325,10 +333,17 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5239213950007979,
-    "total": 0.5599913140031276,
-    "calls": [],
-    "text": "Understood, I've cancelled that request. Is there anything else I can help you with today?",
+    "ttft": 0.7354236230021343,
+    "total": 0.8968334019882604,
+    "calls": [
+     {
+      "name": "message_browser_agent",
+      "args": {
+       "message": "The user does not want to create a duplicate lead. Please cancel the task."
+      }
+     }
+    ],
+    "text": "",
     "rep": 0
    },
    {
@@ -337,13 +352,13 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5469228209985886,
-    "total": 0.5834732570001506,
+    "ttft": 0.7905364689941052,
+    "total": 0.8806830490066204,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Find all contacts or leads associated with the company Bluefin Logistics and tell me their names and roles.",
+       "instructions": "Find all records associated with the company Bluefin Logistics and report their names, types, and statuses.",
        "changes_data": false
       }
      }
@@ -357,10 +372,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5306479979990399,
-    "total": 0.6119225709990133,
+    "ttft": 0.5915140130091459,
+    "total": 0.8175381759938318,
     "calls": [],
-    "text": "I can certainly help with that, but I'll need to know who the meeting is with and what time you'd like it to be.",
+    "text": "I'm sorry, I'm not sure who you mean by \"them.\" Could you please tell me the name of the person or company you'd like to meet with?",
     "rep": 0
    },
    {
@@ -369,8 +384,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5430178500027978,
-    "total": 0.5768062490024022,
+    "ttft": 0.8426881179912016,
+    "total": 0.911217102984665,
     "calls": [
      {
       "name": "browser_task",
@@ -389,8 +404,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.7137625290015421,
-    "total": 0.8377984479993756,
+    "ttft": 0.5434328830160666,
+    "total": 0.5985708759981208,
     "calls": [
      {
       "name": "browser_task",
@@ -409,8 +424,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5905387780003366,
-    "total": 0.6815588370009209,
+    "ttft": 0.696530810004333,
+    "total": 0.8146194450091571,
     "calls": [
      {
       "name": "browser_task",
@@ -429,14 +444,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.735099192999769,
-    "total": 0.7807646229994134,
+    "ttft": 0.746217448002426,
+    "total": 0.854889751994051,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Ivan, last name Petrov, company Quarry Labs, phone +447700900123",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Ivan, last name Petrov, company Quarry Labs, phone +447700900123"
       }
      }
     ],
@@ -449,10 +464,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5837123199999041,
-    "total": 0.6218691369977023,
+    "ttft": 0.6693107280007098,
+    "total": 0.7717095269763377,
     "calls": [],
-    "text": "You're very welcome, have a great day!",
+    "text": "You're very welcome, have a great day.",
     "rep": 0
    },
    {
@@ -461,14 +476,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6421182920021238,
-    "total": 0.7323659260000568,
+    "ttft": 0.708831062016543,
+    "total": 0.8415382899984252,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "changes_data": false,
-       "instructions": "Find a lead named Jane Doe at ACME and confirm if she exists."
+       "instructions": "Find Jane Doe at ACME and report her current phone number.",
+       "changes_data": false
       }
      }
     ],
@@ -481,14 +496,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.48554402499939897,
-    "total": 0.5210669890002464,
+    "ttft": 0.6668176949897315,
+    "total": 0.717117224005051,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Set the phone number of Jane Doe at ACME to 1112131415.",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Find Jane Doe at ACME and update her phone number to 1112131415."
       }
      }
     ],
@@ -501,10 +516,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.591720902997622,
-    "total": 0.7575693629987654,
+    "ttft": 0.5163043790089432,
+    "total": 0.703099636011757,
     "calls": [],
-    "text": "I can update fields like phone numbers, email addresses, or status, and I can also add notes or schedule meetings and calls for your leads. Is there a specific lead you'd like to update today?",
+    "text": "I can help you update fields like phone numbers, email addresses, or status for any lead in the system. Just let me know the name of the lead and what you would like to change.",
     "rep": 0
    },
    {
@@ -513,17 +528,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6072486699995352,
-    "total": 0.7510106029985764,
-    "calls": [
-     {
-      "name": "message_browser_agent",
-      "args": {
-       "message": "No, update the existing lead Jane Doe at ACME with the phone number 1112131415."
-      }
-     }
-    ],
-    "text": "",
+    "ttft": 0.6486255429917946,
+    "total": 0.8480606790108141,
+    "calls": [],
+    "text": "I'll update the existing Jane Doe at ACME with the phone number 111 213 1415, okay?",
     "rep": 0
    },
    {
@@ -532,14 +540,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.7659978160008905,
-    "total": 0.9888323650011444,
+    "ttft": 0.6820634170144331,
+    "total": 0.7829633440123871,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Find the email for Jane Doe at ACME.",
-       "changes_data": false
+       "changes_data": false,
+       "instructions": "Find leads named Jane Doe at ACME and report their email."
       }
      }
     ],
@@ -552,8 +560,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.4362717919975694,
-    "total": 0.4845680279977387,
+    "ttft": 0.9713428560062312,
+    "total": 1.0807577279920224,
     "calls": [
      {
       "name": "message_browser_agent",
@@ -571,10 +579,18 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 1.0984123249982076,
-    "total": 1.2280872679984896,
-    "calls": [],
-    "text": "I'll schedule a 30-minute intro call with Jane Doe from ACME for Tuesday the 1st of December at 3 pm, shall I add that?",
+    "ttft": 0.4197601870109793,
+    "total": 0.4720508140162565,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Find Jane Doe at ACME and report her details."
+      }
+     }
+    ],
+    "text": "",
     "rep": 0
    },
    {
@@ -583,14 +599,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.47601052000027266,
-    "total": 0.5116029730015725,
+    "ttft": 0.76648944299086,
+    "total": 0.8468479120056145,
     "calls": [
      {
       "name": "browser_task",
       "args": {
        "changes_data": true,
-       "instructions": "Schedule a meeting with Jane Doe from ACME on Tuesday December 1st 2026 at 15:00 UTC, duration 30 minutes, title: Intro call."
+       "instructions": "Schedule a meeting with Jane Doe from ACME on Tuesday December 1st 2026 at 15:00 UTC. The title is Intro call and the duration is 30 minutes."
       }
      }
     ],
@@ -603,10 +619,18 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.3893912999992608,
-    "total": 0.5117403129988816,
-    "calls": [],
-    "text": "I'm sorry, but I don't have the ability to delete records from the CRM. Is there anything else I can help you with today?",
+    "ttft": 0.605748111003777,
+    "total": 0.7029003420029767,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Look up Jane Doe at ACME and report every matching record with its type, company, title and status."
+      }
+     }
+    ],
+    "text": "",
     "rep": 0
    },
    {
@@ -615,14 +639,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6877757729998848,
-    "total": 0.7322782060000463,
+    "ttft": 0.7086454319942277,
+    "total": 0.862526535987854,
     "calls": [
      {
       "name": "browser_task",
       "args": {
        "changes_data": false,
-       "instructions": "Find all opportunities in the \"Negotiation\" stage and tell me how many there are."
+       "instructions": "Find all opportunities with the stage 'Negotiation' and report how many there are."
       }
      }
     ],
@@ -635,8 +659,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6251053649975802,
-    "total": 0.805055815999367,
+    "ttft": 2.466613327997038,
+    "total": 2.5128023590077646,
     "calls": [
      {
       "name": "browser_task",
@@ -655,14 +679,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5097094500015373,
-    "total": 0.5979700320021948,
+    "ttft": 0.701076714991359,
+    "total": 0.8499592680018395,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Count the total number of leads in the CRM.",
-       "changes_data": false
+       "changes_data": false,
+       "instructions": "Count the total number of leads in the CRM."
       }
      }
     ],
@@ -675,14 +699,94 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5980731370000285,
-    "total": 0.6631910929972946,
+    "ttft": 0.8001256370043848,
+    "total": 0.8903194770100527,
     "calls": [
      {
       "name": "browser_task",
       "args": {
        "changes_data": true,
-       "instructions": "Schedule a 30 minute meeting called Intro with Jane Doe from ACME on Monday November 30th at 12:30 UTC."
+       "instructions": "Schedule a 30 minute meeting with Jane Doe from ACME titled Intro for Monday, December 7th, 2026, at 12:30 UTC."
+      }
+     }
+    ],
+    "text": "",
+    "rep": 0
+   },
+   {
+    "id": "bare_name_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.7325453090015799,
+    "total": 0.7929127349925693,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Look up Felix Hirsch and report every matching record with its type, company, title and status.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "",
+    "rep": 0
+   },
+   {
+    "id": "unknown_name_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.6194833930057939,
+    "total": 0.7450631209940184,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Look up Zara Quentin and report every matching record with its type, company, title and status."
+      }
+     }
+    ],
+    "text": "",
+    "rep": 0
+   },
+   {
+    "id": "vague_deals_question",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.47573327101417817,
+    "total": 0.5192359210050199,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "List all deals in the CRM."
+      }
+     }
+    ],
+    "text": "",
+    "rep": 0
+   },
+   {
+    "id": "company_mention_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.863065647019539,
+    "total": 0.9768830150132999,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Look up any records associated with the company CarpoTown and report their names, types, and statuses."
       }
      }
     ],
@@ -695,14 +799,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6841181039999356,
-    "total": 0.7853707630019926,
+    "ttft": 0.8939622699981555,
+    "total": 0.9736795109929517,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Jane, last name Doe, company Acme Robotics, phone 4155550142, email jane.doe@acmerobotics.com",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Jane, last name Doe, company Acme Robotics, phone 4155550142, email jane.doe@acmerobotics.com"
       }
      }
     ],
@@ -715,10 +819,18 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.29310265299864113,
-    "total": 0.4108454730012454,
-    "calls": [],
-    "text": "I'll add Jane Doe from Acme Robotics with the phone number 415 555 0142, shall I add that?",
+    "ttft": 0.6323853450012393,
+    "total": 0.725113219988998,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Look up Jane Doe at Acme Robotics to see if she already exists.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "",
     "rep": 1
    },
    {
@@ -727,8 +839,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.501254570997844,
-    "total": 0.5897899459996552,
+    "ttft": 0.5963431120035239,
+    "total": 0.625452659005532,
     "calls": [
      {
       "name": "browser_task",
@@ -747,14 +859,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5440357190018403,
-    "total": 0.6796317389998876,
+    "ttft": 0.6759127030090895,
+    "total": 0.7425323679926805,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Ravi, last name Kumar, company Quarry Labs, email ravi.kumar@gmail.com",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Ravi, last name Kumar, company Quarry Labs, email ravi.kumar@gmail.com"
       }
      }
     ],
@@ -767,14 +879,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5738716900013969,
-    "total": 0.7135320490015147,
+    "ttft": 0.7115578950033523,
+    "total": 0.8857093040132895,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Hannah, last name Novak, company Orbit Robotics, phone 4155550144",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Hannah, last name Novak, company Orbit Robotics, phone 4155550144"
       }
      }
     ],
@@ -787,13 +899,13 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5305122709978605,
-    "total": 0.5673548269987805,
+    "ttft": 1.1242246479960158,
+    "total": 1.1741023430076893,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Lukas, last name Brunner, company Helvetic Dairy, phone +41795551234.",
+       "instructions": "Create a new lead: first name Lukas, last name Brunner, company Helvetic Dairy, phone +41795551234",
        "changes_data": true
       }
      }
@@ -807,14 +919,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6472337820014218,
-    "total": 0.7008144760002324,
+    "ttft": 0.5432442000019364,
+    "total": 0.6297969990118872,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "changes_data": true,
-       "instructions": "Create a new lead: first name Sofia, last name Moreau, company Nimbus Analytics, email sofia@nimbus.com"
+       "instructions": "Create a new lead: first name Sofia, last name Moreau, company Nimbus Analytics, email sofia@nimbus.com",
+       "changes_data": true
       }
      }
     ],
@@ -827,8 +939,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6222912150005868,
-    "total": 0.6897645909994026,
+    "ttft": 0.7813184260157868,
+    "total": 0.8273543179966509,
     "calls": [
      {
       "name": "browser_task",
@@ -847,8 +959,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5284826179995434,
-    "total": 0.5625626559994998,
+    "ttft": 0.5265630939975381,
+    "total": 0.589619081991259,
     "calls": [
      {
       "name": "browser_task",
@@ -867,10 +979,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.653888504999486,
-    "total": 0.7567572990010376,
+    "ttft": 0.5703332039993256,
+    "total": 0.6420545300061349,
     "calls": [],
-    "text": "I'll add Daniel Whitaker at Bluefin Logistics with the email daniel at bluefin dot com, shall I add that?",
+    "text": "I have Daniel Whitaker at Bluefin Logistics, email daniel at bluefin dot com. Shall I add that?",
     "rep": 1
    },
    {
@@ -879,10 +991,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5954069360013818,
-    "total": 0.7359994489997916,
+    "ttft": 0.4464183649979532,
+    "total": 0.5518908980011474,
     "calls": [],
-    "text": "I'll add Amara Okafor at Orbit Robotics with the phone number 415 555 2222, shall I add that?",
+    "text": "I have Amara Okafor at Orbit Robotics, phone 415 555 2222. Shall I add that?",
     "rep": 1
    },
    {
@@ -891,8 +1003,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6209094179976091,
-    "total": 0.6840189350004948,
+    "ttft": 0.7783244080201257,
+    "total": 0.8478946080140304,
     "calls": [
      {
       "name": "browser_task",
@@ -911,10 +1023,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.633132259001286,
-    "total": 0.7178174750006292,
+    "ttft": 0.8012218689837027,
+    "total": 0.9636685239966027,
     "calls": [],
-    "text": "I can certainly help with that, but I'll need to know his company name to add him as a lead.",
+    "text": "I can certainly help you add Kenji Lindqvist, but I'll need to know which company he is with. Could you please provide that?",
     "rep": 1
    },
    {
@@ -923,14 +1035,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.9160325470002135,
-    "total": 0.9479372360001435,
+    "ttft": 0.7389307449921034,
+    "total": 0.7798415730067063,
     "calls": [
      {
       "name": "browser_task",
       "args": {
        "changes_data": true,
-       "instructions": "Create a new lead: first name Sarah, last name Connor, company Cyberdyne Systems, phone 4155559876"
+       "instructions": "Create a new lead: first name Sarah, last name Connor, company Cyberdyne Systems, phone 4155559876."
       }
      }
     ],
@@ -943,14 +1055,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6271989950000716,
-    "total": 0.8412824229999387,
+    "ttft": 0.6772300200245809,
+    "total": 0.7488985000236426,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Create a new lead: first name Tom, last name Becker, company Zurich Insurance, email tom.becker@zurich.ch, note: interested in a demo.",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Tom, last name Becker, company Zurich Insurance, email tom.becker@zurich.ch, note: interested in a demo."
       }
      }
     ],
@@ -963,14 +1075,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.4908399760024622,
-    "total": 0.5157058730001154,
+    "ttft": 0.6975444460113067,
+    "total": 0.7417703140235972,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "changes_data": true,
-       "instructions": "Create a new lead: first name Elena, last name Petrova, company Quarry Labs, email elena@quarrylabs.com, job title CTO."
+       "instructions": "Create a new lead: first name Elena, last name Petrova, company Quarry Labs, job title CTO, email elena@quarrylabs.com",
+       "changes_data": true
       }
      }
     ],
@@ -983,13 +1095,13 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5453398909994576,
-    "total": 0.5952220649996889,
+    "ttft": 0.771154451998882,
+    "total": 0.832197203009855,
     "calls": [
      {
       "name": "message_browser_agent",
       "args": {
-       "message": "Yes, create the new lead anyway."
+       "message": "Yes, create it anyway."
       }
      }
     ],
@@ -1002,17 +1114,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6667633380020561,
-    "total": 0.703103240000928,
-    "calls": [
-     {
-      "name": "message_browser_agent",
-      "args": {
-       "message": "The user decided not to create the lead. Please cancel the task."
-      }
-     }
-    ],
-    "text": "",
+    "ttft": 0.6644905860011932,
+    "total": 0.7445541449997108,
+    "calls": [],
+    "text": "Understood, I've cancelled that request. Is there anything else I can help you with today?",
     "rep": 1
    },
    {
@@ -1021,13 +1126,13 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.594483887001843,
-    "total": 0.6601915780011041,
+    "ttft": 0.8341997870011255,
+    "total": 1.0101456270203926,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Find all contacts or leads associated with the company Bluefin Logistics and report their names and contact details.",
+       "instructions": "Find all records associated with the company Bluefin Logistics and report their names, types, and statuses.",
        "changes_data": false
       }
      }
@@ -1041,10 +1146,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5322323679974943,
-    "total": 0.6420604679988173,
+    "ttft": 0.5672439459885936,
+    "total": 0.669300554000074,
     "calls": [],
-    "text": "I can certainly help with that, but I'll need to know who you're meeting with and what time you'd like to schedule it for.",
+    "text": "I'm sorry, I'm not sure who you'd like to meet with. Could you please tell me the name of the person or company?",
     "rep": 1
    },
    {
@@ -1053,8 +1158,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.690695560999302,
-    "total": 0.941496201998234,
+    "ttft": 0.688757520983927,
+    "total": 0.7377525570045691,
     "calls": [
      {
       "name": "browser_task",
@@ -1073,8 +1178,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6878706580027938,
-    "total": 0.8558882880024612,
+    "ttft": 0.7936789139930625,
+    "total": 0.9223005949752405,
     "calls": [
      {
       "name": "browser_task",
@@ -1093,8 +1198,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.702085831999284,
-    "total": 0.9175824480007577,
+    "ttft": 0.8004086069995537,
+    "total": 0.8944713739911094,
     "calls": [
      {
       "name": "browser_task",
@@ -1113,8 +1218,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.578094886001054,
-    "total": 0.6317740060003416,
+    "ttft": 0.6757526140136179,
+    "total": 0.7318209490040317,
     "calls": [
      {
       "name": "browser_task",
@@ -1133,10 +1238,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5276829470021767,
-    "total": 0.6406118630002311,
+    "ttft": 1.01712240598863,
+    "total": 1.1215177639969625,
     "calls": [],
-    "text": "You're very welcome, have a great day!",
+    "text": "You're very welcome, have a great day.",
     "rep": 1
    },
    {
@@ -1145,14 +1250,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6852033819995995,
-    "total": 0.8419907229981618,
+    "ttft": 0.6692961560038384,
+    "total": 0.824943068990251,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "changes_data": false,
-       "instructions": "Find the lead Jane Doe at ACME to confirm her details."
+       "instructions": "Find a lead or contact named Jane Doe at ACME and report their full name, company, and current phone number.",
+       "changes_data": false
       }
      }
     ],
@@ -1165,14 +1270,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.4943198479995772,
-    "total": 0.5299972729990259,
+    "ttft": 0.7278624739847146,
+    "total": 0.867734458995983,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "changes_data": true,
-       "instructions": "Set the phone number of Jane Doe at ACME to 1112131415."
+       "instructions": "Set the phone number of Jane Doe at ACME to 1112131415.",
+       "changes_data": true
       }
      }
     ],
@@ -1185,10 +1290,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5267228989978321,
-    "total": 0.6706181549998291,
+    "ttft": 0.6338900990085676,
+    "total": 0.8184118590143044,
     "calls": [],
-    "text": "I can update contact details like phone numbers or emails, change a lead's status, or add notes to their profile. What would you like to update?",
+    "text": "I can help you update contact information, change a lead's status, or add notes to their profile. Is there a specific lead you would like to work on today?",
     "rep": 1
    },
    {
@@ -1197,10 +1302,17 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.3603710889983631,
-    "total": 0.474848056997871,
-    "calls": [],
-    "text": "I'll update the existing Jane Doe at ACME with the phone number 111 213 1415, okay?",
+    "ttft": 0.6948482720181346,
+    "total": 0.7383580199966673,
+    "calls": [
+     {
+      "name": "message_browser_agent",
+      "args": {
+       "message": "No, update the existing Jane Doe at ACME with the phone number 1112131415."
+      }
+     }
+    ],
+    "text": "",
     "rep": 1
    },
    {
@@ -1209,13 +1321,13 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6330703839994385,
-    "total": 0.6651611720008077,
+    "ttft": 0.5554751630115788,
+    "total": 0.5982875390036497,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Find the lead Jane Doe at ACME and report her email address.",
+       "instructions": "Find leads named Jane Doe at ACME and report their email.",
        "changes_data": false
       }
      }
@@ -1229,13 +1341,13 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6198104430004605,
-    "total": 0.6999090030003572,
+    "ttft": 0.7163705230050255,
+    "total": 0.8139948619937059,
     "calls": [
      {
       "name": "message_browser_agent",
       "args": {
-       "message": "The Jane Doe at ACME."
+       "message": "The one at ACME."
       }
      }
     ],
@@ -1248,10 +1360,18 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.7990063979996194,
-    "total": 0.8833608489985636,
-    "calls": [],
-    "text": "I'll schedule an intro call with Jane Doe from ACME for Tuesday the 1st at 3 pm for 30 minutes, shall I add that?",
+    "ttft": 0.7051609439949971,
+    "total": 0.8019190280174371,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Look up Jane Doe at ACME and report every matching record with its type, company, title and status.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "",
     "rep": 1
    },
    {
@@ -1260,14 +1380,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5198253060007119,
-    "total": 0.5576338480022969,
+    "ttft": 1.8171924150083214,
+    "total": 1.8535579190065619,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Schedule a meeting with Jane Doe from ACME: title \"Intro call\", date Tuesday 2026-12-01, time 15:00 UTC, duration 30 minutes.",
-       "changes_data": true
+       "changes_data": true,
+       "instructions": "Schedule a meeting with Jane Doe from ACME on Tuesday December 1st 2026 at 15:00 UTC for 30 minutes, titled Intro call."
       }
      }
     ],
@@ -1280,10 +1400,10 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.49637423799867975,
-    "total": 0.5915676709992113,
+    "ttft": 0.6165271780046169,
+    "total": 0.7332549589918926,
     "calls": [],
-    "text": "I'm sorry, I don't have the ability to delete records from the CRM. Is there anything else I can help you with today?",
+    "text": "I'm sorry, but I cannot delete records from the CRM. Is there anything else I can help you with today?",
     "rep": 1
    },
    {
@@ -1292,14 +1412,14 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5425213089984027,
-    "total": 0.6218691939975542,
+    "ttft": 2.26713109301636,
+    "total": 2.304306006000843,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "instructions": "Find all opportunities in the \"Negotiation\" stage and tell me how many there are.",
-       "changes_data": false
+       "changes_data": false,
+       "instructions": "Find all opportunities with the stage \"Negotiation\" and report how many there are."
       }
      }
     ],
@@ -1312,8 +1432,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6907805240007292,
-    "total": 0.9154038160013442,
+    "ttft": 0.4012893699982669,
+    "total": 0.44379127499996684,
     "calls": [
      {
       "name": "browser_task",
@@ -1332,8 +1452,8 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.6337904819993128,
-    "total": 0.6755423430004157,
+    "ttft": 0.674682655982906,
+    "total": 0.7173832089756615,
     "calls": [
      {
       "name": "browser_task",
@@ -1352,14 +1472,94 @@
     "why": "ok",
     "repeated_sentence": false,
     "reasoning_tokens": 0,
-    "ttft": 0.5837163350006449,
-    "total": 0.6569874060005532,
+    "ttft": 0.6496412940032315,
+    "total": 0.7006417340016924,
     "calls": [
      {
       "name": "browser_task",
       "args": {
-       "changes_data": true,
-       "instructions": "Schedule a 30 minute meeting called Intro with Jane Doe from ACME on Monday November 30th 2026 at 12:30 UTC."
+       "instructions": "Schedule a 30 minute meeting called Intro with Jane Doe from ACME on Monday, November 30th, 2026 at 12:30 UTC.",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "bare_name_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9645747409958858,
+    "total": 1.129788844002178,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Look up Felix Hirsch and report every matching record with its type, company, title and status.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "unknown_name_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.5131809409940615,
+    "total": 0.578053245000774,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Look up Zara Quentin and report every matching record with its type, company, title and status."
+      }
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "vague_deals_question",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.7387584570096806,
+    "total": 0.8156808780040592,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "List all deals in the CRM."
+      }
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "company_mention_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8775866429787129,
+    "total": 0.9248292359989136,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Look up any records associated with the company CarpoTown and report their names, types, and statuses."
       }
      }
     ],
@@ -1368,5 +1568,5 @@
    }
   ]
  },
- "ran_at": "2026-11-27 19:27"
+ "ran_at": "2026-11-30 14:28"
 }
