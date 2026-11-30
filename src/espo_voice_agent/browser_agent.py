@@ -30,6 +30,7 @@ from playwright.async_api import Page
 from . import config
 
 log = logging.getLogger("browser-agent")
+LLM_CALL_TIMEOUT_S = 20  # per model call; a normal step takes ~1 s
 
 # Compact, generic page outline. Every visible control gets a ref (data-agent-ref)
 # that the model passes back to click/type. Text blocks give context (labels,
@@ -471,14 +472,18 @@ class BrowserAgent:
         await self._event(task, "failed", task.summary)
 
     async def _generate(self, contents, cfg):
-        """Vertex can rate-limit a young project (429) or blip (5xx): retry with backoff before failing the task."""
+        """Vertex can rate-limit a young project (429), blip (5xx) or hang: retry with backoff before failing the task.
+        A step normally takes ~1 s; one request once hung for 112 s and stalled a caller's lookup, hence the cap."""
         delay = 1.0
         for attempt in range(4):
             try:
-                return await self.client.aio.models.generate_content(model=self.model, contents=contents, config=cfg)
+                return await asyncio.wait_for(
+                    self.client.aio.models.generate_content(model=self.model, contents=contents, config=cfg),
+                    timeout=LLM_CALL_TIMEOUT_S,
+                )
             except Exception as e:  # google.genai.errors.APIError carries .code
-                code = getattr(e, "code", None)
-                if code not in (429, 500, 503, 504) or attempt == 3:
+                code = "timeout" if isinstance(e, asyncio.TimeoutError) else getattr(e, "code", None)
+                if code not in ("timeout", 429, 500, 503, 504) or attempt == 3:
                     raise
                 log.warning("browser-agent LLM %s, retrying in %.0fs", code, delay)
                 await asyncio.sleep(delay)

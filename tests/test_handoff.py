@@ -88,3 +88,29 @@ def test_stale_task_events_do_not_reach_voice(tmp_path, monkeypatch):
     crm.task = new
     asyncio.run(crm.on_task_event(old, "done", "old job finished late"))
     assert crm.session.replies == []
+
+
+def test_hung_model_call_is_retried(monkeypatch):
+    """A Vertex request that hangs must not stall the job: it is cut off and retried."""
+    from espo_voice_agent import browser_agent as ba
+
+    monkeypatch.setattr(ba, "LLM_CALL_TIMEOUT_S", 0.05)
+    calls = []
+
+    class Models:
+        async def generate_content(self, **_):
+            calls.append(1)
+            if len(calls) == 1:
+                await asyncio.Event().wait()  # hangs forever
+            return "ok"
+
+    agent = ba.BrowserAgent.__new__(ba.BrowserAgent)
+    agent.model = "m"
+    agent.client = type("C", (), {"aio": type("A", (), {"models": Models()})()})()
+
+    async def no_sleep(_):
+        return None
+
+    monkeypatch.setattr(ba.asyncio, "sleep", no_sleep)
+    assert asyncio.run(agent._generate([], None)) == "ok"
+    assert len(calls) == 2

@@ -307,15 +307,31 @@ class EspoBrowser:
             page = self._p
             box = '.search-container input[data-name="textFilter"]'
             try:
-                await self._goto_hash(f"#{entity}", box)
+                # The previous list's search box stays in the DOM for a moment after the hash changes, and EspoCRM
+                # re-renders a list once more when it restores that list's last search. Typing too early went into
+                # a box that was then replaced, and the wait below sat out its full timeout (~8 s per record type).
+                def _lists(r) -> bool:  # a kanban board (Opportunities) loads through /api/v1/Kanban/<Entity>
+                    return (f"/api/v1/{entity}?" in r.url or f"/api/v1/Kanban/{entity}?" in r.url) and r.request.method == "GET"
+
+                if await page.evaluate("() => window.location.hash") != f"#{entity}":
+                    try:
+                        async with page.expect_response(_lists, timeout=1500):  # a cached list sends none
+                            await self._goto_hash(f"#{entity}", box)
+                    except Exception:
+                        pass
+                    await page.wait_for_timeout(200)
                 if not query:
                     return
-                await self._type(box, query)
+                for _ in range(3):  # the list can still re-render once while we type
+                    await self._type(box, query)
+                    await page.wait_for_timeout(150)
+                    if await page.locator(box).first.input_value() == query:
+                        break
 
                 def _is_search(r) -> bool:
-                    return f"/api/v1/{entity}" in r.url and "textFilter" in r.url and r.request.method == "GET"
+                    return _lists(r) and "textFilter" in r.url
 
-                async with page.expect_response(_is_search, timeout=8000):
+                async with page.expect_response(_is_search, timeout=2000):  # visual only: never hold the job long
                     await page.press(box, "Enter")
                 await page.wait_for_timeout(300)
             except Exception:
