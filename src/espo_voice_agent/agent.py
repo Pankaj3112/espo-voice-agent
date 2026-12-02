@@ -408,6 +408,26 @@ class CrmHandle:
             pass
 
 
+def no_prefill(model):
+    """Gemini behind OpenRouter rejects a request whose last turn is the assistant's
+    ("Requests ending with a model turn are not supported"). That happens on generate_reply
+    turns (greeting, job updates) and made the backup fail exactly when Vertex timed out
+    (1 Dec). End such requests with a short user turn instead; the primary is untouched."""
+    orig = model.chat
+
+    def chat(*, chat_ctx, **kw):
+        turns = [i for i in chat_ctx.items
+                 if i.type != "message" or i.role not in ("system", "developer")]
+        last = turns[-1] if turns else None
+        if last is not None and last.type == "message" and last.role == "assistant":
+            chat_ctx = chat_ctx.copy()
+            chat_ctx.add_message(role="user", content="(continue)")
+        return orig(chat_ctx=chat_ctx, **kw)
+
+    model.chat = chat
+    return model
+
+
 def build_llm():
     if config.LLM_BACKEND == "vertex":
         from livekit.plugins import google
@@ -427,10 +447,10 @@ def build_llm():
 
         # If Vertex rate-limits or fails, the same conversation continues on Gemini 3.6 Flash via OpenRouter
         # (50/50 on the eval earlier; only used when Vertex is unavailable).
-        backup = openai.LLM.with_openrouter(
+        backup = no_prefill(openai.LLM.with_openrouter(
             model="google/gemini-3.6-flash", provider={"order": ["google-ai-studio"], "allow_fallbacks": True},
             reasoning_effort="minimal", temperature=0.2, app_name="espo-voice-agent",
-        )
+        ))
         return lkllm.FallbackAdapter([primary, backup])
     return openai.LLM.with_openrouter(
         model=config.LLM_MODEL,
