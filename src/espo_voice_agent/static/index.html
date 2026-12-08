@@ -52,20 +52,30 @@ a { color:inherit; }
 .top nav a { color:var(--muted); text-decoration:none; } .top nav a:hover { color:var(--fg); }
 
 /* lobby / end */
-.lobby { flex:1; display:grid; place-items:center; padding:24px 16px 64px; position:relative; }
+.lobby { flex:1; display:grid; place-items:center; padding:24px 16px 72px; position:relative; isolation:isolate; }
+.lobby::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background-image:radial-gradient(color-mix(in srgb, var(--accent) 38%, transparent) 1px, transparent 1.5px); background-size:14px 14px;
+  -webkit-mask-image:radial-gradient(ellipse 52% 50% at 50% 50%, #000 0%, transparent 80%); mask-image:radial-gradient(ellipse 52% 50% at 50% 50%, #000 0%, transparent 80%); opacity:.85; }
+.lobby::after { content:""; position:absolute; z-index:-1; left:50%; top:50%; width:560px; height:420px; translate:-50% -50%; pointer-events:none;
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 12%, transparent), transparent); filter:blur(10px); }
+.card { animation:card-in .5s var(--ease) both; }
+@keyframes card-in { from { opacity:0; transform:translateY(10px) scale(.985); } to { opacity:1; transform:none; } }
+.can { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0 0 24px; padding:0; list-style:none; }
+.can li { font-size:12.5px; font-weight:500; color:var(--fg-2); background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-pill); padding:4px 10px; }
 body[data-phase="connecting"] .lobby, body[data-phase="live"] .lobby { display:none; }
 .card { width:100%; max-width:420px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow-lg);
-  padding:28px 32px 28px; text-align:center; }
+  padding:28px 32px 26px; text-align:center; }
 .card .face { display:grid; place-items:center; margin:0 auto 10px; height:120px; }
 .eyebrow { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 8px; }
-.card h1 { font-family:var(--display); font-variation-settings:"SOFT" 100, "opsz" 72; font-weight:600; font-size:32px; line-height:1.12; letter-spacing:-.02em; margin:0 0 10px; }
-.card p.sub { color:var(--fg-2); margin:0 0 24px; font-size:15px; }
+.card h1 { font-family:var(--display); font-variation-settings:"SOFT" 100, "opsz" 72; font-weight:600; font-size:34px; line-height:1.1; letter-spacing:-.02em; margin:0 0 8px; text-wrap:balance; }
+.card p.sub { color:var(--fg-2); margin:0 auto 18px; font-size:15px; max-width:330px; text-wrap:pretty; }
 .cta { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:48px; padding:0 24px; border-radius:var(--r-pill); border:0;
   background:var(--accent); color:#fff; font-weight:600; font-size:15px; cursor:pointer; box-shadow:0 6px 16px -6px var(--accent); transition:background .12s, transform .12s; }
 .cta:hover { background:var(--accent-hover); } .cta:active { transform:scale(.98); }
 .cta:disabled { opacity:.65; cursor:default; }
 .cta svg { width:18px; height:18px; }
-.ghost { display:block; margin:10px auto 0; height:36px; padding:0 14px; border:0; background:none; color:var(--fg-2); font-weight:500; font-size:14px; border-radius:var(--r-pill); cursor:pointer; }
+.ghost { display:block; margin:10px auto 0; height:36px; padding:0 14px; border:0; background:none; color:var(--fg-2); font-weight:500; font-size:14px; border-radius:var(--r-pill); cursor:pointer;
+  text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line-strong); }
 .ghost:hover { background:var(--surface-2); } .ghost:disabled { opacity:.5; cursor:default; }
 .err { display:none; margin:16px 0 0; text-align:left; font-size:13.5px; color:var(--danger); background:var(--danger-soft); border-radius:var(--r-sm); padding:10px 12px; }
 .fine { position:absolute; bottom:16px; left:16px; right:16px; text-align:center; font-size:12px; color:var(--muted); }
@@ -184,7 +194,7 @@ body[data-phase="connecting"] .call, body[data-phase="live"] .call { display:gri
   .cur .arrow { width:15px; height:15px; } .cur .tag { font-size:9px; padding:3px 6px; left:12px; top:13px; }
   .toast { left:8px; bottom:8px; height:28px; font-size:11.5px; padding:0 10px 0 5px; gap:6px; } .toast .ok { width:16px; height:16px; font-size:9px; }
   .lbox { padding:14px 16px; } .lbox .face { height:52px; } .steps { margin-top:10px; gap:5px; font-size:12px; }
-  .card { padding:24px 20px 24px; } .card h1 { font-size:28px; }
+  .card { padding:22px 20px 22px; } .card h1 { font-size:30px; } .card .face { height:104px; }
 }
 @media (max-width:900px) and (orientation:landscape) and (max-height:500px) {
   .call { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; }
@@ -287,8 +297,9 @@ body[data-phase="connecting"] .call, body[data-phase="live"] .call { display:gri
     <div class="face" id="lobbyFace" aria-hidden="true"></div>
     <div class="when-idle">
       <p class="eyebrow">Live demo · EspoCRM</p>
-      <h1>Meet Ava, your EspoCRM guide</h1>
-      <p class="sub">She shows you around the real product, adds a lead, contact or deal with you, and looks anything up while you watch.</p>
+      <h1>Meet Ava</h1>
+      <p class="sub">Talk to her and watch her use the real EspoCRM for you, live on screen.</p>
+      <ul class="can" aria-label="Things to try"><li>Show me around</li><li>Add a lead</li><li>Look someone up</li></ul>
       <button class="cta" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg><span id="startLabel">Start talking</span></button>
       <button class="ghost" id="typeStartBtn">Or type instead</button>
     </div>
@@ -480,7 +491,7 @@ const IC = {
 const mobile = matchMedia('(max-width:900px)');
 const faces = {
   brand: AvaFace.create($('brandFace'), 26),
-  lobby: AvaFace.create($('lobbyFace'), 120),
+  lobby: AvaFace.create($('lobbyFace'), mobile.matches ? 104 : 120),
   load: AvaFace.create($('loadFace'), mobile.matches ? 52 : 72),
   panel: AvaFace.create($('panelFace'), mobile.matches ? 40 : 48),
 };
@@ -685,6 +696,7 @@ function friendly(e) {
 }
 function setBusy(on) {
   starting = on;
+  faces.lobby.setState(on ? 'listening' : 'idle');
   ['startBtn', 'typeStartBtn', 'againBtn'].forEach(id => $(id).disabled = on);
   $('startLabel').textContent = on ? 'Connecting…' : 'Start talking';
 }
@@ -754,6 +766,7 @@ async function start(withMic) {
     const msg = friendly(e);
     await stop(false, '', true);
     $('err').textContent = msg; $('err').style.display = 'block';
+    setTimeout(() => faces.lobby.setState('sad'), 0);
   } finally {
     if (mic) mic.stop();
     setBusy(false);
@@ -784,6 +797,14 @@ $('againBtn').onclick = () => start(!typingOnly);
 $('endBtn').onclick = $('mEnd').onclick = () => stop(false, '');
 $('audioBtn').onclick = async () => { try { await room?.startAudio(); $('audioBtn').style.display = 'none'; } catch (e) {} };
 syncButtons();
+// The lobby face reacts: perks up when you reach for a button, listens while the call connects.
+for (const [id, st] of [['startBtn', 'excited'], ['typeStartBtn', 'happy'], ['againBtn', 'happy']]) {
+  const b = $(id);
+  b.addEventListener('pointerenter', () => { if (!starting) faces.lobby.setState(st); });
+  b.addEventListener('pointerleave', () => { if (!starting) faces.lobby.setState(document.body.dataset.phase === 'ended' ? 'happy' : 'idle'); });
+  b.addEventListener('focus', () => { if (!starting) faces.lobby.setState(st); });
+  b.addEventListener('blur', () => { if (!starting) faces.lobby.setState('idle'); });
+}
 </script>
 </body>
 </html>
