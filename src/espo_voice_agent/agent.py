@@ -407,7 +407,7 @@ class CrmHandle:
         line = strip_tags(line or "").strip()
         if (not s or not line or len(line) > 90 or getattr(self, "paused", False)
                 or now - getattr(self, "_last_narration", 0.0) < 5
-                or s.agent_state != "listening" or s.user_state == "speaking"):
+                or getattr(s, "agent_state", None) != "listening" or getattr(s, "user_state", None) == "speaking"):
             return
         self._last_narration = now
         s.say(line, add_to_chat_ctx=True)
