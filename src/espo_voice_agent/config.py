@@ -7,11 +7,13 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from .product import PRODUCT
+
 SECRETS_FILE = Path(os.environ.get("ESPO_AGENT_ENV", "~/.config/espo-voice-agent/.env")).expanduser()
 load_dotenv(SECRETS_FILE)
 load_dotenv()  # optional local .env for non-secret overrides
 
-ESPO_BASE_URL = os.environ.get("ESPO_BASE_URL", "https://demo.us.espocrm.com/")
+ESPO_BASE_URL = os.environ.get("ESPO_BASE_URL", PRODUCT.url)
 AGENT_NAME = os.environ.get("AGENT_NAME", "espo-intake")
 
 # Chosen by evals/llm_eval.py (25 cases x2, run from the server). Gemini 3.1 Flash-Lite on Vertex AI:
@@ -45,7 +47,7 @@ TTS_MODEL = os.environ.get("TTS_MODEL", {"fish": "fishaudio/s2.1-pro", "elevenla
 TTS_FALLBACK_MODEL = os.environ.get("TTS_FALLBACK_MODEL", "aura-2-andromeda-en")
 TTS_VOICE_ID = os.environ.get("TTS_VOICE_ID", "hpp4J3VqNfWAUOO0d1Us")  # "Bella", premade
 
-MAX_CALL_SECONDS = int(os.environ.get("MAX_CALL_SECONDS", "240"))
+MAX_CALL_SECONDS = int(os.environ.get("MAX_CALL_SECONDS", PRODUCT.max_call_seconds))
 MAX_CONCURRENT_CALLS = int(os.environ.get("MAX_CONCURRENT_CALLS", "2"))
 SCREEN_FPS = float(os.environ.get("SCREEN_FPS", "12"))  # smooth enough to follow the cursor
 

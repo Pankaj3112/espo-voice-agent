@@ -23,6 +23,7 @@ from fastapi.staticfiles import StaticFiles
 from livekit import api
 
 from . import config
+from .product import PRODUCT
 
 STATIC = Path(__file__).parent / "static"
 ROOM_PREFIX = "intake-"
@@ -118,4 +119,7 @@ async def create_session(req: Request) -> dict:
         "room": room,
         "max_call_seconds": config.MAX_CALL_SECONDS,
         "espo_url": config.ESPO_BASE_URL,
+        "product": PRODUCT.name,
+        "greeting": PRODUCT.greeting,
+        "starters": PRODUCT.starters,
     }

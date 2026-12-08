@@ -29,6 +29,7 @@ from playwright.async_api import Page
 
 from . import config
 from .cursor import glide_to_nav, glide_to_selector
+from .product import PRODUCT
 
 log = logging.getLogger("browser-agent")
 LLM_CALL_TIMEOUT_S = 20  # per model call; a normal step takes ~1 s
@@ -128,6 +129,8 @@ Contact), then click the Convert button at the top of that form, and check the l
 Counting ("how many ..."): call search_records with field/value (e.g. entity Opportunity, field stage, value \
 Negotiation); it returns the exact TOTAL. Then go_to the list (e.g. #Opportunity) so the caller sees it.
 If a dialog asks whether to leave a page with unsaved changes, answer it deliberately; don't loop.
+
+Named places in this product: """ + PRODUCT.places_text() + """.
 
 Work efficiently: prefer direct navigation (e.g. go_to("#<Type>/view/<id>") after search_records, or go_to("#<Type>/create")) \
 over exploring. Typical edit flow in EspoCRM: open the record, click Edit, change \
@@ -554,6 +557,15 @@ class BrowserAgent:
         label = " ".join(str(d.get(k, "")) for k in ("text", "action", "name", "title")).lower()
         if _DESTRUCTIVE.search(label):
             return f"BLOCKED: '{d.get('text') or d.get('action')}' looks destructive (delete/remove/mass action); not allowed."
+        # The product's sandbox config (products/<name>.json): controls never pressed, fields never typed into,
+        # and confirm-only controls (Save, Convert...) that a read-only lookup may never press.
+        if (nv := PRODUCT.never_re) and nv.search(label):
+            return f"BLOCKED: '{d.get('text') or d.get('action')}' is on this product's never-press list."
+        field_label = " ".join(str(d.get(k, "")) for k in ("name", "placeholder", "type", "title")).lower()
+        if name == "type_text" and (nt := PRODUCT.never_type_re) and nt.search(field_label):
+            return "BLOCKED: this field is on this product's never-type list."
+        if not task.writes and name == "click" and (cf := PRODUCT.confirm_re) and cf.search(label):
+            return "BLOCKED: read-only job; this control is only pressed after the caller confirms a change."
         if not task.writes:
             if name in ("type_text",) and not _SEARCHY.search(" ".join(str(d.get(k, "")) for k in ("name", "placeholder", "type")).lower()):
                 return "BLOCKED: read-only job; typing is only allowed in search boxes."

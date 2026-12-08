@@ -1,0 +1,23 @@
+{
+  "name": "EspoCRM",
+  "url": "https://demo.us.espocrm.com/",
+  "greeting": "Hi, I'm Ava. I can show you around EspoCRM, add a lead, a contact or a deal, schedule something, or look anything up. What would you like to do?",
+  "starters": ["Add a lead", "Look someone up", "What's on my calendar?", "Show me the pipeline"],
+  "places": [
+    {"name": "Leads", "url": "#Lead"},
+    {"name": "Contacts", "url": "#Contact"},
+    {"name": "Accounts", "url": "#Account"},
+    {"name": "Opportunities (the deal pipeline)", "url": "#Opportunity"},
+    {"name": "Calendar", "url": "#Calendar"},
+    {"name": "Meetings", "url": "#Meeting"},
+    {"name": "Calls", "url": "#Call"},
+    {"name": "Tasks", "url": "#Task"},
+    {"name": "Cases", "url": "#Case"}
+  ],
+  "never": ["delete", "remove", "log out", "logout", "mass update", "merge", "unlink", "export"],
+  "confirm": ["save", "convert", "create"],
+  "neverType": ["password"],
+  "hide": [".navbar .notifications-badge-container"],
+  "mail": "example.com",
+  "max_call_seconds": 600
+}

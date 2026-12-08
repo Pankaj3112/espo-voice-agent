@@ -10,6 +10,7 @@ only tells the caller "done" when the CRM actually shows the data.
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import re
 import time
@@ -18,6 +19,7 @@ from dataclasses import asdict, dataclass, field
 from playwright.async_api import Browser, BrowserContext, Page, Playwright
 
 from .cursor import CURSOR_JS, glide_to_nav, glide_to_selector
+from .product import PRODUCT
 
 log = logging.getLogger("espo")
 
@@ -116,6 +118,10 @@ class EspoBrowser:
             viewport={"width": 1280, "height": 800}, device_scale_factor=1
         )
         await self._context.add_init_script(CURSOR_JS)  # Ava's visible cursor, on every page load
+        if css := PRODUCT.hide_css():  # parts of the product the sandbox config hides for the whole call
+            await self._context.add_init_script(
+                "document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style');"
+                " s.textContent = " + json.dumps(css) + "; document.head.appendChild(s); });")
         self.page = await self._context.new_page()
         self.page.set_default_timeout(15000)
         await self.login()
