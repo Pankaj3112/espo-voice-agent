@@ -113,7 +113,6 @@ body[data-phase="ended"] .lobby::before { -webkit-mask-image:radial-gradient(ell
 .ghost:hover { background:var(--surface-2); } .ghost:disabled { opacity:.5; cursor:default; }
 .err { display:none; margin:16px 0 0; text-align:left; font-size:13.5px; color:var(--danger); background:var(--danger-soft); border-radius:var(--r-sm); padding:10px 12px; }
 .fine { padding:20px 0 16px; text-align:center; font-size:12px; color:var(--muted); max-width:720px; }
-.endlinks { margin-top:16px; font-size:13px; color:var(--muted); } .endlinks a { color:var(--fg-2); }
 .when-end { display:none; } body[data-phase="ended"] .when-end { display:block; } body[data-phase="ended"] .when-idle { display:none; }
 
 body[data-phase="connecting"] .lobby, body[data-phase="live"] .lobby { display:none; }
@@ -336,7 +335,6 @@ body[data-phase="connecting"] .call, body[data-phase="live"] .call { display:gri
 <body data-phase="idle">
 <header class="top">
   <a class="brand" href="/"><span id="brandFace" aria-hidden="true"></span>Ava <small>EspoCRM live demo</small></a>
-  <nav><a href="/notes.pdf" target="_blank" rel="noopener">Technical notes</a><a href="https://github.com/Pankaj3112/espo-voice-agent" target="_blank" rel="noopener">Code</a></nav>
 </header>
 
 <section class="lobby" aria-label="Start">
@@ -371,7 +369,6 @@ body[data-phase="connecting"] .call, body[data-phase="live"] .call { display:gri
     <h1>Thanks for trying Ava</h1>
     <p class="sub" id="endWhy">That’s the end of the demo.</p>
     <button class="cta" id="againBtn">Start again</button>
-    <div class="endlinks">How it works: <a href="/notes.pdf" target="_blank" rel="noopener">technical notes</a> · <a href="https://github.com/Pankaj3112/espo-voice-agent" target="_blank" rel="noopener">code</a></div>
   </div>
   <p class="fine">Ava is an AI agent. Your microphone is used for the call and the conversation is logged as text. The EspoCRM demo is public, so please use made-up data.</p>
 </section>

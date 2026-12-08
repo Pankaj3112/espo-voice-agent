@@ -314,7 +314,8 @@ class CrmHandle:
         self._heartbeat = asyncio.create_task(self._heartbeat_loop(self.task))
         return (
             f"STARTED browser task {self.task.id}. Tell the caller briefly, in your own words, that you're on it. "
-            "You'll receive its progress, questions and result automatically; never claim it's done before that."
+            "You'll receive its progress, questions and result automatically; never claim it's done before that. "
+            "You don't know the answer yet: give no count, name or detail until the result arrives."
         )
 
     async def message_task(self, message: str) -> str:
