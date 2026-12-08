@@ -25,6 +25,7 @@ class TagStripper:
 
     def __init__(self) -> None:
         self._buf = ""
+        self.tags: list[str] = []  # cues removed so far and not yet collected (lowercase, no brackets)
 
     def feed(self, chunk: str) -> str:
         self._buf += chunk
@@ -47,6 +48,7 @@ class TagStripper:
                 break
             candidate = rest[: j + 1]
             if _TAG.fullmatch(candidate) or _TAG.fullmatch(candidate + " "):
+                self.tags.append(candidate[1:-1].strip().lower())
                 rest = rest[j + 1 :]
                 rest = rest[1:] if rest.startswith(" ") else rest
             else:

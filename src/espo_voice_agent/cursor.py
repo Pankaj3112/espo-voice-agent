@@ -1,113 +1,114 @@
-"""Ava's visible cursor: an arrow with an "Ava" label drawn inside the CRM page.
+"""Ava's visible cursor.
 
-The browser runs headless, so Playwright's clicks leave no trace on screen. Before each action we glide this
-cursor to the element, so the caller watching the screen stream sees where she is about to click or type. It
-lives in the page (an init script on every document), so the existing CDP screencast picks it up for free.
+The CRM runs in a headless browser and reaches the caller as a video stream, which updates at roughly 10 fps
+while things change. A cursor painted inside that page would stutter at the same rate. So the page only works
+out *where* Ava is about to act; we send that point to the caller's page as a small "pointer" event, and the
+caller's page draws the cursor over the video at full frame rate: a curved glide, a press, then the real
+action lands in the video a moment later, reading as cause and effect.
 """
 
 from __future__ import annotations
 
+import asyncio
+import logging
+from typing import Callable
+
 from playwright.async_api import Page
 
+log = logging.getLogger(__name__)
+
+# Kept as an init script on every page; it draws nothing, it only measures targets.
 CURSOR_JS = r"""
 (() => {
   if (window.__avaCursor) return;
-  const install = () => {
-    if (document.getElementById('ava-cursor') || !document.body) return;
-    const st = document.createElement('style');
-    st.textContent = `
-      #ava-cursor { position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none;
-        transform: translate(640px, 420px); transition: transform var(--d, 420ms) cubic-bezier(.22,.8,.26,1);
-        will-change: transform; }
-      #ava-cursor svg { width: 22px; height: 22px; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
-      #ava-cursor b { position: absolute; left: 16px; top: 20px; font: 600 11.5px/1 system-ui, -apple-system, sans-serif;
-        color: #fff; background: #6d28d9; padding: 4px 8px; border-radius: 999px; white-space: nowrap;
-        box-shadow: 0 2px 6px rgba(109,40,217,.35); letter-spacing: .01em; }
-      #ava-cursor i { position: absolute; left: -5px; top: -5px; width: 14px; height: 14px; border-radius: 50%;
-        background: rgba(124,58,237,.55); box-shadow: 0 0 0 2px rgba(124,58,237,.25); opacity: 0; transform: scale(.5); }
-      #ava-cursor.tap i { animation: ava-tap .32s ease-out; }
-      @keyframes ava-tap { 0% { opacity: 0; transform: scale(.5); } 30% { opacity: 1; transform: scale(1); }
-                           75% { opacity: 1; transform: scale(.9); } 100% { opacity: 0; transform: scale(.7); } }`;
-    document.head.appendChild(st);
-    const c = document.createElement('div');
-    c.id = 'ava-cursor';
-    c.innerHTML = '<i></i><svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#7c3aed" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Ava</b>';
-    document.body.appendChild(c);
-    const p = window.__avaCursorPos;
-    if (p) c.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
-  };
   window.__avaCursor = {
-    // Glide to an element (or a point) and return how long the glide takes, in ms.
-    to(target, dx = 0.5) {
-      install();
-      const c = document.getElementById('ava-cursor');
-      if (!c) return 0;
-      let x, y;
+    // Where Ava will act on this element (0..1 of the viewport), and how long the caller's cursor should glide.
+    to(target, dx) {
+      let x, y, kind = 'button';
       if (Array.isArray(target)) { [x, y] = target; }
       else {
         const r = target.getBoundingClientRect();
-        if (!r.width && !r.height) return 0;
-        x = r.left + Math.min(r.width * dx, 60); y = r.top + r.height / 2;
+        if (!r.width && !r.height) return null;
+        const tag = target.tagName;
+        const field = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+        if (field) { kind = 'field'; x = r.left + Math.min(18, r.width * 0.2); y = r.top + r.height * 0.55; }
+        else if (dx !== undefined) { kind = 'link'; x = r.left + Math.min(r.width * dx, 60); y = r.top + r.height / 2; }
+        else { x = r.left + r.width * (0.45 + Math.random() * 0.1); y = r.top + r.height * (0.45 + Math.random() * 0.1); }
       }
-      const old = window.__avaCursorPos || [640, 420];
-      const dist = Math.hypot(x - old[0], y - old[1]);
-      const ms = dist < 4 ? 0 : Math.round(Math.min(650, 220 + dist * 0.45));
-      c.style.setProperty('--d', ms + 'ms');
-      c.style.transform = `translate(${x}px, ${y}px)`;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const old = window.__avaCursorPos || [vw * 0.5, vh * 0.55];
+      const d = Math.hypot((x - old[0]) / vw, (y - old[1]) / vh);
       window.__avaCursorPos = [x, y];
-      return ms;
-    },
-    tap() {
-      const c = document.getElementById('ava-cursor');
-      if (!c) return;
-      c.classList.remove('tap'); void c.offsetWidth; c.classList.add('tap');
+      const ms = d < 0.004 ? 0 : Math.round(Math.max(300, Math.min(900, 260 + 780 * d)));
+      return { x: x / vw, y: y / vh, ms, kind };
     },
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install); else install();
 })();
 """
 
-# JS run before an action: highlight the element, bring it into view, glide the cursor to it.
-# Takes a CSS selector; returns the glide time in ms (0 if the element isn't there).
+# Before an action: mark the element, bring it into view, and work out the pointer for it.
 FOCUS_SELECTOR_JS = """(sel) => {
   document.querySelectorAll('.va-focus').forEach(e => e.classList.remove('va-focus'));
-  const el = document.querySelector(sel); if (!el) return 0;
+  const el = document.querySelector(sel); if (!el) return null;
   el.classList.add('va-focus'); el.scrollIntoView({block: 'center', behavior: 'instant'});
-  return window.__avaCursor ? window.__avaCursor.to(el) : 0;
+  return window.__avaCursor ? window.__avaCursor.to(el) : null;
 }"""
 
+LEAD_MS = 120  # the caller's page waits this long before it starts gliding (first fade-in)
+PRESS_MS = 140  # arrow squish + ripple start, then the real click
+NET_MS = 60  # the event and the video both travel to the caller; keep the click just behind the cursor
 
-DWELL_MS = 250  # rest on the target before pressing, so the eye can catch up
-PRESS_MS = 220  # the press dot shows at the cursor tip, then the real click lands
+_sink: Callable[[dict], object] | None = None
+_tasks: set[asyncio.Task] = set()
 
 
-async def glide(page: Page, ms: int | float | None) -> None:
-    """Wait for the cursor to arrive, rest a beat, then show the press dot just before the action."""
-    await page.wait_for_timeout(int(ms or 0) + DWELL_MS)
-    try:
-        await page.evaluate("() => window.__avaCursor && window.__avaCursor.tap()")
-    except Exception:
+def set_sink(fn: Callable[[dict], object] | None) -> None:
+    """Where pointer events go (the call's UI event channel). Without one the cursor is simply not shown."""
+    global _sink
+    _sink = fn
+
+
+def _send(event: dict) -> None:
+    if _sink is None:
         return
-    await page.wait_for_timeout(PRESS_MS)
+    try:
+        r = _sink(event)
+        if asyncio.iscoroutine(r):
+            t = asyncio.ensure_future(r)
+            _tasks.add(t)
+            t.add_done_callback(_tasks.discard)
+    except Exception:
+        log.debug("pointer event not sent", exc_info=True)
+
+
+async def point(page: Page, p: dict | None) -> None:
+    """Show Ava's cursor gliding to `p` and pressing; return when the real action should happen."""
+    if not p or _sink is None:
+        return
+    _send({"type": "pointer", "x": round(p["x"], 4), "y": round(p["y"], 4), "ms": p["ms"], "kind": p.get("kind")})
+    await page.wait_for_timeout(LEAD_MS + int(p["ms"]) + NET_MS + PRESS_MS)
+
+
+def hide() -> None:
+    _send({"type": "pointer", "hide": True})
 
 
 async def glide_to_selector(page: Page, selector: str) -> None:
     try:
-        ms = await page.evaluate(FOCUS_SELECTOR_JS, selector)
+        p = await page.evaluate(FOCUS_SELECTOR_JS, selector)
     except Exception:
         return
-    await glide(page, ms)
+    await point(page, p)
 
 
 async def glide_to_nav(page: Page, hash_: str) -> None:
     """Point at the sidebar link for a list (e.g. #Contact) before opening it, like a person would."""
     try:
-        ms = await page.evaluate(
+        p = await page.evaluate(
             """(h) => { const a = document.querySelector(`#navbar a[href="${h}"]`);
-                        if (!a || !a.offsetParent) return 0; return window.__avaCursor ? window.__avaCursor.to(a, 0.35) : 0; }""",
+                        if (!a || !a.offsetParent) return null; return window.__avaCursor ? window.__avaCursor.to(a, 0.35) : null; }""",
             hash_,
         )
     except Exception:
         return
-    if ms:
-        await glide(page, ms)
+    await point(page, p)

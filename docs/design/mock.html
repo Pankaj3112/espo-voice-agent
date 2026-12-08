@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ava call mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600,100&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mockup of the redesigned call page. Fake content; switch screens with #lobby #loading #live #end. */
+:root {
+  --bg:#FBF7F5; --surface:#FFFFFF; --surface-2:#F5EFEC; --fg:#2B1D2A; --fg-2:#5A4757; --muted:#8A7885; --faint:#B9AAB3;
+  --line:#EFE6E9; --line-strong:#E4D7DC; --accent:#CC3F74; --accent-hover:#B8336A; --accent-soft:#FCEBF1; --accent-ink:#A82C5E;
+  --success:#2F9E6A; --danger:#D9443F; --danger-soft:#FDECEC; --ring:rgba(204,63,116,.35);
+  --shadow-sm:0 1px 2px rgba(43,29,42,.05);
+  --shadow-md:0 1px 2px rgba(43,29,42,.04), 0 6px 20px -4px rgba(43,29,42,.08);
+  --shadow-lg:0 2px 4px rgba(43,29,42,.03), 0 24px 48px -12px rgba(43,29,42,.14);
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sans:"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --display:"Fraunces", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#151116; --surface:#1E181F; --surface-2:#19141A; --fg:#F4ECF1; --fg-2:#D5C7D0; --muted:#A897A3; --faint:#6E5F6B;
+  --line:#2F2630; --line-strong:#3D3240; --accent:#F27AA3; --accent-hover:#F590B3; --accent-soft:#3A1F2C; --accent-ink:#FFB3CC;
+  --success:#5CCB94; --danger:#F07470; --danger-soft:#3A1A1C; --ring:rgba(242,122,163,.4);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow-md:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -6px rgba(0,0,0,.5); --shadow-lg:0 24px 48px -12px rgba(0,0,0,.6); } }
+:root[data-theme="dark"] {
+  --bg:#151116; --surface:#1E181F; --surface-2:#19141A; --fg:#F4ECF1; --fg-2:#D5C7D0; --muted:#A897A3; --faint:#6E5F6B;
+  --line:#2F2630; --line-strong:#3D3240; --accent:#F27AA3; --accent-hover:#F590B3; --accent-soft:#3A1F2C; --accent-ink:#FFB3CC;
+  --success:#5CCB94; --danger:#F07470; --danger-soft:#3A1A1C; --ring:rgba(242,122,163,.4);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow-md:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -6px rgba(0,0,0,.5); --shadow-lg:0 24px 48px -12px rgba(0,0,0,.6); }
+* { box-sizing:border-box; }
+html,body { height:100%; }
+body { margin:0; background:var(--bg); color:var(--fg); font:400 14px/1.5 var(--sans); -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column; height:100dvh; overflow:hidden; }
+button,input { font:inherit; color:inherit; }
+:focus-visible { outline:none; box-shadow:0 0 0 3px var(--ring); }
+.tnum { font-variant-numeric:tabular-nums; }
+
+/* top bar */
+.top { height:56px; flex:none; display:flex; align-items:center; justify-content:space-between; padding:0 24px; }
+.brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:15px; letter-spacing:-.01em; }
+.brand small { font-weight:500; color:var(--muted); font-size:13px; padding-left:8px; margin-left:2px; border-left:1px solid var(--line-strong); }
+.top nav { display:flex; gap:20px; font-size:13px; font-weight:500; } .top nav a { color:var(--muted); text-decoration:none; }
+
+/* ---------------- lobby / end ---------------- */
+.lobby { flex:1; display:none; place-items:center; padding:24px 16px 56px; position:relative; }
+body[data-phase="lobby"] .lobby, body[data-phase="end"] .lobby { display:grid; }
+.card { width:100%; max-width:420px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow-lg);
+  padding:32px 32px 28px; text-align:center; }
+.card .face { display:grid; place-items:center; margin:-4px auto 12px; }
+.eyebrow { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 8px; }
+.card h1 { font-family:var(--display); font-variation-settings:"SOFT" 100, "opsz" 72; font-weight:600; font-size:32px; line-height:1.12; letter-spacing:-.02em; margin:0 0 10px; }
+.card p.sub { color:var(--fg-2); margin:0 0 24px; font-size:15px; }
+.cta { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:48px; padding:0 24px; border-radius:var(--r-pill); border:0;
+  background:var(--accent); color:#fff; font-weight:600; font-size:15px; cursor:pointer; box-shadow:0 6px 16px -6px var(--accent); transition:background .12s; }
+.cta:hover { background:var(--accent-hover); }
+.cta svg { width:18px; height:18px; }
+.ghost { display:block; margin:12px auto 0; height:36px; padding:0 14px; border:0; background:none; color:var(--fg-2); font-weight:500; font-size:14px; border-radius:var(--r-pill); cursor:pointer; }
+.ghost:hover { background:var(--surface-2); }
+.fine { position:absolute; bottom:16px; left:16px; right:16px; text-align:center; font-size:12px; color:var(--muted); }
+.rate { display:flex; justify-content:center; gap:4px; margin:0 0 24px; }
+.rate button { width:36px; height:36px; border:0; background:none; border-radius:var(--r-sm); cursor:pointer; color:var(--line-strong); }
+.rate button.on { color:#F5A524; } .rate svg { width:24px; height:24px; }
+.endlinks { margin-top:16px; font-size:13px; color:var(--muted); } .endlinks a { color:var(--fg-2); }
+.when-end { display:none; } body[data-phase="end"] .when-end { display:block; } body[data-phase="end"] .when-lobby { display:none; }
+
+/* ---------------- call ---------------- */
+.call { flex:1; min-height:0; display:none; padding:0 24px 20px; grid-template-columns:minmax(0,1fr) 300px; grid-template-rows:minmax(0,1fr) auto; gap:16px 20px; }
+body[data-phase="live"] .call, body[data-phase="loading"] .call { display:grid; }
+.stage { grid-column:1; grid-row:1; min-height:0; display:grid; place-items:center; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r-lg); box-shadow:var(--shadow-lg); padding:12px; }
+.screen { position:relative; width:100%; max-height:100%; aspect-ratio:16/10; border-radius:var(--r-md); overflow:hidden; background:var(--surface-2); box-shadow:0 0 0 1px var(--line); }
+
+/* fake product (stands in for the video stream) */
+.crm { position:absolute; inset:0; display:grid; grid-template-columns:19% 1fr; background:#fff; color:#333; font:12px/1.4 Arial, sans-serif; }
+.crm .nav { background:#F7F7F8; border-right:1px solid #e6e6ea; padding:14px 10px; display:grid; align-content:start; gap:9px; color:#444; }
+.crm .nav b { font:700 18px Arial; color:#5d6fb0; margin-bottom:8px; } .crm .nav .sel { background:#e8e8ec; margin:0 -10px; padding:3px 10px; }
+.crm .main { padding:22px 26px; } .crm h3 { margin:0 0 14px; font:400 19px Arial; color:#3a5aa8; } .crm h3 span { color:#333; }
+.crm .btns { display:flex; gap:0; margin-bottom:16px; } .crm .btns i { font-style:normal; border:1px solid #ccc; padding:4px 10px; } .crm .btns i:first-child { background:#4a79c8; color:#fff; border-color:#4a79c8; }
+.crm .form { border:1px solid #e6e6ea; padding:14px; display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; max-width:620px; }
+.crm label { display:block; color:#777; margin-bottom:4px; } .crm .in { border:1px solid #ddd; height:28px; padding:5px 8px; }
+.crm .in.focus { border-color:#4a79c8; box-shadow:0 0 0 2px rgba(74,121,200,.15); }
+.cursor { position:absolute; left:43%; top:47%; display:flex; align-items:flex-start; gap:2px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.2)); }
+.cursor svg { width:18px; height:18px; } .cursor span { margin-top:14px; background:var(--accent); color:#fff; font:600 11px var(--sans); padding:3px 8px; border-radius:var(--r-pill); }
+.toast { position:absolute; left:12px; bottom:12px; display:flex; align-items:center; gap:8px; background:var(--surface); color:var(--fg); border:1px solid var(--line);
+  box-shadow:var(--shadow-md); border-radius:var(--r-pill); height:36px; padding:0 14px 0 10px; font-size:13px; font-weight:500; }
+.toast .ok { width:18px; height:18px; border-radius:50%; background:var(--success); color:#fff; display:grid; place-items:center; font-size:11px; }
+.toast a { color:var(--accent-ink); text-decoration:none; font-weight:600; margin-left:4px; }
+
+/* loading */
+.loading { position:absolute; inset:0; display:none; place-items:center; background:var(--surface-2); }
+body[data-phase="loading"] .loading { display:grid; } body[data-phase="loading"] .crm, body[data-phase="loading"] .toast { display:none; }
+.lbox { width:min(320px,86%); background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow-md); padding:24px; text-align:center; }
+.lbox .face { display:grid; place-items:center; margin-bottom:8px; }
+.lbox b { display:block; font-size:16px; font-weight:600; letter-spacing:-.01em; } .lbox span { color:var(--muted); font-size:13px; }
+.steps { list-style:none; padding:0; margin:16px 0 0; text-align:left; display:grid; gap:8px; font-size:13px; color:var(--muted); }
+.steps li { display:flex; gap:10px; align-items:center; } .steps i { width:16px; height:16px; border-radius:50%; border:1.5px solid var(--line-strong); flex:none; display:grid; place-items:center; font-style:normal; font-size:9px; }
+.steps .done { color:var(--fg-2); } .steps .done i { background:var(--success); border-color:var(--success); color:#fff; }
+.steps .on { color:var(--fg); font-weight:500; } .steps .on i { border-color:var(--accent); border-top-color:transparent; animation:spin .8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* side panel */
+.side { grid-column:2; grid-row:1; min-height:0; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r-lg); box-shadow:var(--shadow-lg); overflow:hidden; }
+.shead { flex:none; display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid var(--line); }
+.shead .who { min-width:0; }
+.shead .name { font-weight:700; font-size:15px; line-height:1.2; }
+.shead .st { font-size:12.5px; color:var(--muted); white-space:nowrap; display:flex; align-items:center; gap:6px; }
+.shead .st::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+.shead .right { margin-left:auto; display:flex; align-items:center; gap:4px; }
+.timer { font-size:13px; font-weight:500; color:var(--fg-2); padding:0 6px; }
+.ib { width:32px; height:32px; border-radius:var(--r-sm); border:0; background:none; color:var(--muted); display:grid; place-items:center; cursor:pointer; }
+.ib:hover { background:var(--surface-2); color:var(--fg); } .ib svg { width:16px; height:16px; }
+.mctl { display:none; }
+
+.feed { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:16px 16px 12px; display:flex; flex-direction:column; gap:14px; scroll-padding-bottom:12px; }
+.feed::before { content:""; flex:1; }
+.say { font-size:15px; line-height:1.55; color:var(--fg); animation:rise .2s var(--ease) both; }
+.say.old { color:var(--muted); }
+.me { align-self:flex-end; max-width:85%; background:var(--accent-soft); color:var(--accent-ink); font-size:14px; line-height:1.45; font-weight:500;
+  padding:8px 12px; border-radius:16px 16px 4px 16px; animation:rise .2s var(--ease) both; }
+.live { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); animation:breathe 1.2s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity:.3; } }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { height:32px; padding:0 14px; border-radius:var(--r-pill); border:1px solid var(--line-strong); background:var(--surface); color:var(--accent-ink);
+  font-size:13.5px; font-weight:500; cursor:pointer; animation:rise .2s var(--ease) both; transition:background .12s, border-color .12s; }
+.chip:hover { background:var(--accent-soft); border-color:transparent; }
+.chip:nth-child(2) { animation-delay:.04s; } .chip:nth-child(3) { animation-delay:.08s; } .chip:nth-child(4) { animation-delay:.12s; }
+@keyframes rise { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+/* dock */
+.dock { grid-column:1; grid-row:2; justify-self:center; display:flex; align-items:center; gap:6px; height:56px; padding:0 8px 0 20px; width:min(560px,100%);
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-pill); box-shadow:var(--shadow-md); }
+.dock input { flex:1; min-width:0; border:0; outline:0; background:none; font-size:15px; }
+.dock input::placeholder { color:var(--faint); }
+.rb { width:40px; height:40px; border-radius:50%; border:0; background:none; color:var(--fg-2); display:grid; place-items:center; cursor:pointer; flex:none; transition:background .12s; }
+.rb:hover { background:var(--surface-2); } .rb svg { width:18px; height:18px; }
+.rb.send { background:var(--accent); color:#fff; } .rb.send:hover { background:var(--accent-hover); }
+.sep { width:1px; height:24px; background:var(--line); margin:0 4px; flex:none; }
+.endb { height:40px; padding:0 16px 0 12px; border-radius:var(--r-pill); border:0; background:var(--danger-soft); color:var(--danger); font-weight:600; font-size:14px;
+  display:flex; align-items:center; gap:6px; cursor:pointer; flex:none; }
+.endb:hover { background:var(--danger); color:#fff; } .endb svg { width:18px; height:18px; }
+
+/* ---------------- mobile ---------------- */
+@media (max-width:900px) {
+  .top { height:48px; padding:0 16px; } .top nav { display:none; }
+  .call { padding:0 12px calc(8px + env(safe-area-inset-bottom)); grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr) auto; gap:10px; }
+  .stage { grid-column:1; grid-row:1; padding:0; border-radius:var(--r-md); box-shadow:var(--shadow-md); overflow:hidden; }
+  .screen { border-radius:0; }
+  .side { grid-column:1; grid-row:2; border-radius:var(--r-lg); box-shadow:var(--shadow-md); }
+  .shead { padding:10px 12px; gap:10px; } .shead .who { min-width:0; }
+.shead .name { font-size:14px; }
+  .shead #fsBtn { display:none; } .mctl { display:grid; }
+  .feed { padding:12px 14px 10px; gap:12px; } .say { font-size:15px; }
+  .dock { grid-column:1; grid-row:3; width:100%; height:52px; padding:0 6px 0 16px; }
+  .dock .desk { display:none; }
+  .crm { font-size:6.5px; } .crm .main { padding:10px 12px; } .crm h3 { font-size:10px; margin-bottom:7px; } .crm .nav { padding:6px 5px; gap:4px; } .crm .nav b { font-size:9px; margin-bottom:3px; }
+  .crm .form { padding:7px; gap:6px 8px; } .crm .in { height:14px; padding:2px 4px; } .crm .btns { margin-bottom:7px; } .crm label { margin-bottom:2px; }
+  .cursor svg { width:12px; height:12px; } .cursor span { font-size:9px; padding:2px 6px; margin-top:9px; }
+  .toast { left:8px; bottom:8px; height:26px; font-size:11px; padding:0 10px 0 5px; gap:6px; } .toast .ok { width:15px; height:15px; font-size:9px; }
+  .card { padding:28px 20px 24px; } .card h1 { font-size:28px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+
+/* ---------- the Ava face component ---------- */
+.ava { --lt:0px; --lr:0deg; --lb:0px; --es:1; --gx:0px; --gy:0px; --tilt:0deg; --blush:.38;
+  display:block; overflow:visible; }
+.ava * { transform-box: fill-box; transform-origin: center; }
+.ava .fixed { transform-box: view-box; transform-origin: 0 0; }
+.ava .eye-l { --d:1; } .ava .eye-r { --d:-1; }
+.ava .float { animation: ava-float 3.8s ease-in-out infinite; }
+.ava .shadow { animation: ava-shadow 3.8s ease-in-out infinite; transform-origin:center; }
+@keyframes ava-float { 50% { transform: translateY(-5px); } }
+@keyframes ava-shadow { 50% { transform: scaleX(.86); opacity:.06; } }
+.ava .head { transform: rotate(var(--tilt)); transition: transform .6s cubic-bezier(.34,1.4,.5,1); transform-origin: 50% 90%; }
+.ava .eye { transform: scale(var(--es)); transition: transform .35s cubic-bezier(.34,1.5,.5,1); }
+.ava .look { transform: translate(var(--gx), var(--gy)); transition: transform .28s cubic-bezier(.3,1.3,.5,1); }
+.ava .blinker { transition: transform .07s ease-in; }
+.ava.blink .blinker { transform: scaleY(.06); }
+.ava .lid-top { transform: translateY(var(--lt)) rotate(calc(var(--d) * var(--lr))); transition: transform .32s cubic-bezier(.3,1.25,.5,1); }
+.ava .lid-bot { transform: translateY(var(--lb)); transition: transform .32s cubic-bezier(.3,1.25,.5,1); }
+.ava .cheek { opacity: var(--blush); transition: opacity .5s; }
+.ava .mouth > * { opacity:0; transition: opacity .18s; }
+.ava .talk { transform-origin: 50% 0%; }
+.ava .fx > * { opacity:0; }
+
+/* states: only variables + which mouth / effect shows */
+.ava[data-state="idle"] .m-smile,
+.ava[data-state="listening"] .m-smile,
+.ava[data-state="happy"] .m-grin { opacity:1; }
+.ava[data-state="listening"] { --es:1.08; --tilt:-6deg; --lb:-3px; }
+.ava[data-state="listening"] .head { animation: ava-nod 2.6s ease-in-out .6s infinite; }
+@keyframes ava-nod { 0%,70%,100% { transform: rotate(-6deg); } 80% { transform: rotate(-6deg) translateY(3px); } }
+
+.ava[data-state="thinking"] { --gx:5px; --gy:-7px; --lt:8px; --lr:-6deg; --tilt:4deg; }
+.ava[data-state="thinking"] .m-side { opacity:1; }
+.ava[data-state="thinking"] .fx .dots { opacity:1; }
+.ava .dots circle { animation: ava-dot 1.2s ease-in-out infinite; }
+.ava .dots circle:nth-child(2) { animation-delay:.2s; } .ava .dots circle:nth-child(3) { animation-delay:.4s; }
+@keyframes ava-dot { 0%,100% { opacity:.25; transform: translateY(0); } 40% { opacity:1; transform: translateY(-3px); } }
+
+.ava[data-state="speaking"] { --lb:-4px; }
+.ava[data-state="speaking"] .m-talk { opacity:1; }
+
+.ava[data-state="working"] { --lt:8px; --lb:-6px; --tilt:-3deg; --gy:3px; }
+.ava[data-state="working"] .look { animation: ava-scan 2.4s ease-in-out infinite; }
+@keyframes ava-scan { 0%,100% { transform: translate(-6px,3px); } 45% { transform: translate(2px,3px); } 55% { transform: translate(2px,3px); } }
+.ava[data-state="working"] .m-flat { opacity:1; }
+.ava[data-state="working"] .float { animation-duration: 1.4s; }
+.ava[data-state="working"] .fx .spark-w { opacity:1; }
+.ava .spark-w { animation: ava-orbit 1.8s linear infinite; transform-box: view-box; transform-origin: 100px 108px; }
+@keyframes ava-orbit { to { transform: rotate(360deg); } }
+
+.ava[data-state="happy"] { --lb:-21px; --blush:.75; }
+.ava[data-state="excited"] { --es:1.16; --lb:-9px; --blush:.9; }
+.ava[data-state="excited"] .m-grin { opacity:1; }
+.ava[data-state="excited"] .fx .stars { opacity:1; }
+.ava .stars path { animation: ava-twinkle 1.1s ease-in-out infinite; }
+.ava .stars path:nth-child(2) { animation-delay:.35s; } .ava .stars path:nth-child(3) { animation-delay:.7s; }
+@keyframes ava-twinkle { 0%,100% { transform: scale(.4) rotate(0deg); opacity:.3; } 50% { transform: scale(1.1) rotate(20deg); opacity:1; } }
+
+.ava[data-state="sad"] { --lt:12px; --lr:-20deg; --gy:4px; --tilt:-4deg; --blush:.18; }
+.ava[data-state="sad"] .m-frown { opacity:1; }
+.ava[data-state="sad"] .float { animation-duration: 5.5s; }
+
+.ava[data-state="sigh"] { --lt:16px; --lr:-6deg; --gy:3px; --blush:.3; }
+.ava[data-state="sigh"] .m-o { opacity:1; }
+.ava[data-state="sigh"] .fx .puff { opacity:1; }
+.ava .puff circle { animation: ava-puff 2.2s ease-out infinite; }
+.ava .puff circle + circle { animation-delay: .15s; }
+@keyframes ava-puff { 0% { transform: translate(0,0) scale(.4); opacity:0; } 25% { opacity:.7; } 100% { transform: translate(-22px,10px) scale(1.4); opacity:0; } }
+
+/* one-shot body moves (added by JS) */
+.ava .act { transform-origin: 50% 100%; }
+.ava .act.hop { animation: ava-hop .55s cubic-bezier(.3,.7,.4,1) 1; }
+.ava .act.bounce2 { animation: ava-hop .45s cubic-bezier(.3,.7,.4,1) 2; }
+.ava .act.deflate { animation: ava-deflate 1.8s ease-in-out 1; }
+.ava .act.droop { animation: ava-droop .9s ease-out 1 forwards; }
+@keyframes ava-hop { 0% { transform: scale(1.04,.94); } 35% { transform: translateY(-14px) scale(.97,1.04); } 70% { transform: translateY(0) scale(1.05,.95); } 100% { transform:none; } }
+@keyframes ava-deflate { 0% { transform:none; } 35% { transform: scale(1.04,1.05) translateY(-2px); } 75% { transform: scale(1.05,.93); } 100% { transform: scale(1.02,.97); } }
+@keyframes ava-droop { to { transform: translateY(4px) scale(1.02,.97); } }
+
+@media (prefers-reduced-motion: reduce) { .ava *, .ava { animation: none !important; transition-duration: .01s !important; } }
+
+</style>
+</head>
+<body data-phase="live">
+<header class="top">
+  <div class="brand"><span id="brandFace"></span>Ava <small>EspoCRM live demo</small></div>
+  <nav><a href="#">Technical notes</a><a href="#">Code</a></nav>
+</header>
+
+<section class="lobby">
+  <div class="card">
+    <div class="face" id="lobbyFace"></div>
+    <div class="when-lobby">
+      <p class="eyebrow">Live demo · EspoCRM</p>
+      <h1>Meet Ava, your EspoCRM guide</h1>
+      <p class="sub">She shows you around the real product, adds a contact or deal with you, and looks anything up while you watch.</p>
+      <button class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>Start talking</button>
+      <button class="ghost">Or type instead</button>
+    </div>
+    <div class="when-end">
+      <h1>Thanks for trying Ava</h1>
+      <p class="sub">That’s the end of the demo. How did it go?</p>
+      <div class="rate"><button class="on" aria-label="1 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button><button class="on" aria-label="2 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button><button class="on" aria-label="3 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button><button class="on" aria-label="4 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button><button class="" aria-label="5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button></div>
+      <button class="cta">Start again</button>
+      <div class="endlinks">How it works: <a href="#">technical notes</a> · <a href="#">code</a></div>
+    </div>
+  </div>
+  <div class="fine">Ava is an AI agent. The call is logged as text. The EspoCRM demo is public, so please use made-up data.</div>
+</section>
+
+<main class="call">
+  <section class="stage" aria-label="EspoCRM, operated by Ava">
+    <div class="screen">
+      <div class="crm">
+        <div class="nav"><b>EspoCRM</b><span>Home</span><span>Accounts</span><span class="sel">Contacts</span><span>Leads</span><span>Opportunities</span><span>Emails</span><span>Calendar</span><span>Meetings</span><span>Calls</span><span>Tasks</span><span>Cases</span></div>
+        <div class="main"><h3>Contacts › <span>create</span></h3><div class="btns"><i>Save</i><i>Cancel</i></div>
+          <div class="form">
+            <div><label>Name *</label><div class="in">Mara Lindqvist</div></div><div><label>Accounts</label><div class="in"></div></div>
+            <div><label>Email</label><div class="in focus">mara@example.com</div></div><div><label>Phone</label><div class="in"></div></div>
+            <div><label>Address</label><div class="in"></div></div><div><label>Birthday</label><div class="in"></div></div>
+          </div></div>
+      </div>
+      <div class="cursor"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#CC3F74" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Ava</span></div>
+      <div class="toast"><span class="ok">✓</span>Contact saved and checked<a href="#">Open ↗</a></div>
+      <div class="loading"><div class="lbox"><div class="face" id="loadFace"></div><b>Getting EspoCRM ready</b><span>Ava can already hear you</span>
+        <ul class="steps"><li class="done"><i>✓</i>Open the sample account</li><li class="on"><i></i>Sign in</li><li><i></i>Load the home page</li></ul></div></div>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="Conversation">
+    <div class="shead">
+      <span id="panelFace"></span>
+      <div class="who"><div class="name">Ava</div><div class="st" id="st">Working in EspoCRM</div></div>
+      <div class="right">
+        <span class="timer tnum">1:44</span>
+        <button class="ib mctl" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></button>
+        <button class="ib mctl" aria-label="End" style="color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="ib" id="fsBtn" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+    <div class="feed" id="feed">
+      <div class="say old">Hi, I’m Ava. I can show you around EspoCRM, add a contact or a deal, or look anyone up. What would you like to do?</div>
+      <div class="me">Add a contact</div>
+      <div class="say old">Sure. What name should I use?</div>
+      <div class="me">Mara Lindqvist, mara@example.com, she works at Northwind Labs</div>
+      <div class="say old">Let’s put her details in. I’ll add her email too.</div>
+      <div class="say">Northwind Labs isn’t in Accounts yet. Should I save her without a company, or create the account too?</div>
+      <div class="chips"><button class="chip">Save without it</button><button class="chip">Create the account</button></div>
+    </div>
+  </aside>
+
+  <div class="dock">
+    <input placeholder="Type to Ava, she answers out loud" aria-label="Type to Ava">
+    <button class="rb send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    <span class="sep desk"></span>
+    <button class="rb desk" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></button>
+    <button class="rb desk" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></button>
+    <button class="endb desk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.2 0-6.2.9-8.6 2.6-.6.4-.8 1.2-.5 1.9l1.1 2.2c.3.7 1.1 1 1.8.7l2.6-1c.6-.2.9-.8.9-1.4v-1.4c.9-.3 1.8-.4 2.7-.4s1.8.1 2.7.4V14c0 .6.4 1.2.9 1.4l2.6 1c.7.3 1.5 0 1.8-.7l1.1-2.2c.3-.7.1-1.5-.5-1.9C18.2 9.9 15.2 9 12 9z"/></svg>End</button>
+  </div>
+</main>
+
+<script>
+/* ===== AvaFace: drop-in SVG face. createAvaFace(container, sizePx) -> { el, setState, setLevel } ===== */
+const AvaFace = (() => {
+  let n = 0;
+  const STATES = ['idle','listening','thinking','speaking','working','happy','excited','sad','sigh'];
+  const ONESHOT = { happy:'hop', excited:'bounce2', sigh:'deflate', sad:'droop' };
+
+  function eye(id, x, side) {
+    // the eye is an ink "pill" seen through a window; the lids live in a mask so the body gradient shows through them
+    return `
+    <g transform="translate(${x} 104)"><g class="eye eye-${side}">
+      <mask id="${id}-m${side}" maskUnits="userSpaceOnUse" x="-40" y="-60" width="80" height="120">
+        <rect x="-24" y="-28" width="48" height="56" fill="#fff"/>
+        <rect class="lid-top" x="-28" y="-61" width="56" height="42" fill="#000"/>
+        <ellipse class="lid-bot" cx="0" cy="44" rx="30" ry="26" fill="#000"/>
+      </mask>
+      <g mask="url(#${id}-m${side})"><g class="look"><g class="blinker">
+        <rect x="-10" y="-15" width="20" height="30" rx="10" fill="var(--ava-ink)"/>
+        <path d="${side === 'l' ? 'M-8 -10 Q-13 -16 -19 -18 Q-14 -11 -9.6 -6Z' : 'M8 -10 Q13 -16 19 -18 Q14 -11 9.6 -6Z'}" fill="var(--ava-ink)"/>
+        <circle cx="-3.6" cy="-7" r="3.6" fill="#fff"/>
+        <circle cx="3.6" cy="5" r="1.7" fill="#fff" opacity=".85"/>
+      </g></g></g>
+    </g></g>`;
+  }
+
+  function svg(id) {
+    return `
+<svg class="ava" data-state="idle" viewBox="0 0 200 200" role="img" aria-label="Ava"
+     style="--ava-ink:#33192C">
+  <defs>
+    <radialGradient id="${id}-body" cx="38%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#FFE3EA"/>
+      <stop offset=".5" stop-color="#FFC3D3"/>
+      <stop offset="1" stop-color="#F49AB6"/>
+    </radialGradient>
+    <filter id="${id}-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <ellipse class="shadow" cx="100" cy="186" rx="44" ry="6" fill="#33192C" opacity=".1"/>
+  <g class="float"><g class="act"><g class="head">
+    <path d="M100 48 C147 48 168 76 168 112 C168 150 140 172 100 172 C60 172 32 150 32 112 C32 76 53 48 100 48Z" fill="url(#${id}-body)"/>
+    <ellipse class="fixed" cx="66" cy="72" rx="15" ry="8" transform="rotate(-32 66 72)" fill="#fff" opacity=".55"/>
+    <!-- hair clip bow -->
+    <g class="fixed" transform="translate(140 60) rotate(22)">
+      <path d="M0 0 C-5 -11 -21 -14 -21 -2 C-21 9 -6 7 0 0Z" fill="#E0527E"/>
+      <path d="M0 0 C5 -11 21 -14 21 -2 C21 9 6 7 0 0Z" fill="#E0527E"/>
+      <path d="M-15 -6 C-12 -9 -8 -8 -6 -5" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle r="5" fill="#C23A66"/>
+    </g>
+    <ellipse class="cheek" cx="58" cy="128" rx="12" ry="7" fill="#FF5F8C" filter="url(#${id}-blur)"/>
+    <ellipse class="cheek" cx="142" cy="128" rx="12" ry="7" fill="#FF5F8C" filter="url(#${id}-blur)"/>
+    ${eye(id, 78, 'l')}${eye(id, 122, 'r')}
+    <g class="mouth" transform="translate(100 134)" fill="none" stroke="var(--ava-ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path class="m-smile" d="M-6 -1 Q0 5 6 -1"/>
+      <path class="m-grin" d="M-8 -2 Q0 11 8 -2Z" fill="#7A2448"/>
+      <path class="m-frown" d="M-6 4 Q0 -1.5 6 4"/>
+      <path class="m-side" d="M-1 1 Q4 -0.5 8 -1.5"/>
+      <path class="m-flat" d="M-4 1 L4 1"/>
+      <ellipse class="m-o" cx="-2" cy="2" rx="3.4" ry="4" fill="#7A2448" stroke="none"/>
+      <g class="m-talk" stroke="none"><g class="talk">
+        <path d="M-7 -2 Q-7 -3 -5 -3 L5 -3 Q7 -3 7 -2 Q7 9 0 9 Q-7 9 -7 -2Z" fill="#7A2448"/>
+        <ellipse cx="0" cy="6" rx="4" ry="2.6" fill="#FF8FAE"/>
+      </g></g>
+    </g>
+  </g></g></g>
+  <g class="fx">
+    <g class="dots" fill="#D6457A"><circle cx="156" cy="40" r="4"/><circle cx="169" cy="30" r="5"/><circle cx="184" cy="18" r="6"/></g>
+    <g class="stars" fill="#FFB020">
+      <path d="M30 52 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z"/>
+      <path d="M176 82 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="#D6457A"/>
+      <path d="M160 26 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/>
+    </g>
+    <g class="spark-w"><path d="M100 30 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="#D6457A"/></g>
+    <g class="puff" fill="#fff" stroke="#F2C4D2" stroke-width="1.5"><circle cx="86" cy="140" r="5"/><circle cx="80" cy="144" r="3.5"/></g>
+  </g>
+</svg>`;
+  }
+
+  function create(container, size = 200) {
+    const id = 'ava' + (++n);
+    container.innerHTML = svg(id);
+    const el = container.firstElementChild;
+    el.style.width = el.style.height = size + 'px';
+    const act = el.querySelector('.act'), talk = el.querySelector('.talk');
+    let state = 'idle', target = 0, level = 0, raf = 0, alive = true;
+
+    // blink: random 2.5-6 s, sometimes a double blink
+    (function blinkLoop() {
+      if (!alive) return;
+      const wait = 2500 + Math.random() * 3500;
+      setTimeout(() => {
+        if (!['happy', 'sigh'].includes(state)) {
+          el.classList.add('blink');
+          setTimeout(() => el.classList.remove('blink'), 110);
+          if (Math.random() < .22) setTimeout(() => { el.classList.add('blink'); setTimeout(() => el.classList.remove('blink'), 100); }, 260);
+        }
+        blinkLoop();
+      }, wait);
+    })();
+
+    // glances while idle / speaking
+    setInterval(() => {
+      if (!['idle', 'speaking', 'happy'].includes(state)) return;
+      const r = Math.random();
+      const [gx, gy] = r < .45 ? [0, 0] : r < .7 ? [-(3 + Math.random() * 3), Math.random() * 3 - 1] : [3 + Math.random() * 3, Math.random() * 3 - 1.5];
+      el.style.setProperty('--gx', gx.toFixed(1) + 'px'); el.style.setProperty('--gy', gy.toFixed(1) + 'px');
+    }, 1700);
+
+    function tick() {
+      level += (target - level) * (target > level ? .5 : .18); // fast attack, soft release
+      talk.style.transform = `scaleY(${(.18 + level * .95).toFixed(3)}) scaleX(${(1 - level * .12).toFixed(3)})`;
+      act.style.scale = state === 'speaking' ? (1 + level * .035).toFixed(3) : '';
+      raf = requestAnimationFrame(tick);
+    }
+    tick();
+
+    function setState(s) {
+      if (!STATES.includes(s)) return;
+      state = s; el.dataset.state = s;
+      el.style.removeProperty('--gx'); el.style.removeProperty('--gy');
+      act.classList.remove('hop', 'bounce2', 'deflate', 'droop'); void act.getBoundingClientRect();
+      if (ONESHOT[s]) act.classList.add(ONESHOT[s]);
+    }
+    return { el, setState, setLevel: (v) => { target = Math.max(0, Math.min(1, +v || 0)); }, destroy: () => { alive = false; cancelAnimationFrame(raf); } };
+  }
+  return { create, STATES };
+})();
+
+
+const big = matchMedia('(max-width:900px)').matches;
+AvaFace.create(document.getElementById('brandFace'), 26);
+const panel = AvaFace.create(document.getElementById('panelFace'), big ? 36 : 44);
+AvaFace.create(document.getElementById('loadFace'), 72).setState('working');
+const lobby = AvaFace.create(document.getElementById('lobbyFace'), 112);
+function show() {
+  const p = (location.hash || '#live').slice(1);
+  document.body.dataset.phase = p;
+  panel.setState(p === 'loading' ? 'thinking' : 'speaking');
+  lobby.setState(p === 'end' ? 'happy' : 'idle');
+}
+addEventListener('hashchange', show); show();
+const feed = document.getElementById('feed'); feed.scrollTop = feed.scrollHeight;
+</script>
+</body>
+</html>

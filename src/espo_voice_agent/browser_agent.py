@@ -344,6 +344,8 @@ class BrowserAgent:
         self.current: BrowserTask | None = None
         self._n = 0
         self._guarded = False
+        self.unpaused = asyncio.Event()  # cleared while the caller has paused the demo
+        self.unpaused.set()
 
     def start(self, goal: str) -> BrowserTask:
         self._n += 1
@@ -351,6 +353,12 @@ class BrowserAgent:
         self.current = task
         task._runner = asyncio.create_task(self._run(task))  # type: ignore[attr-defined]
         return task
+
+    def set_paused(self, on: bool) -> None:
+        if on:
+            self.unpaused.clear()
+        else:
+            self.unpaused.set()
 
     async def cancel(self) -> None:
         t = self.current
@@ -431,6 +439,7 @@ class BrowserAgent:
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         )
         for _ in range(config.BROWSER_TASK_MAX_STEPS):
+            await self.unpaused.wait()  # the caller pressed pause: the screen holds still until they carry on
             # messages the voice agent sent mid-task are appended as user turns
             while not task.inbox.empty():
                 msg = task.inbox.get_nowait()

@@ -32,6 +32,7 @@ from playwright.async_api import async_playwright
 
 from . import config
 from .browser_agent import BrowserAgent, BrowserTask
+from . import cursor
 from .chips import next_chips
 from .espo import EspoBrowser
 from .expressive import TagStripper, strip_tags
@@ -138,6 +139,10 @@ class IntakeAgent(Agent):
         stripper = TagStripper()
         async for chunk in text:
             out = stripper.feed(str(chunk))
+            if stripper.tags and self.crm is not None:  # the same cue drives Ava's face in the page
+                for tag in stripper.tags:
+                    asyncio.ensure_future(self.crm.emit(type="emotion", tag=tag))
+                stripper.tags.clear()
             if not out:
                 continue
             if isinstance(chunk, TimedString):
@@ -223,7 +228,9 @@ class CrmHandle:
         self._reported: str | None = None
         self._heartbeat: asyncio.Task | None = None
         self._last_narration = 0.0
+        self.narrated: set[str] = set()  # step lines Ava said aloud (no chips after these)
         self.paused = False
+        cursor.set_sink(lambda ev: self.emit(**ev))  # Ava's cursor is drawn in the caller's page
 
     async def start(self) -> None:
         t = time.perf_counter()
@@ -359,6 +366,8 @@ class CrmHandle:
             # A cancelled/replaced job finishing late must not reach Ava or the screen as current news.
             return
         await self.emit(type="task", id=task.id, kind=kind, text=text, writes=task.writes, created=task.created_record)
+        if kind in ("done", "failed"):
+            cursor.hide()
         if kind == "record":  # a lead the create skill saved and read back: show its card on the page
             rec = json.loads(text)
             await self.emit(type="tool", name="create_lead", state="done", detail="Lead created and verified", url=rec.get("url"), record=rec)
@@ -410,6 +419,7 @@ class CrmHandle:
                 or getattr(s, "agent_state", None) != "listening" or getattr(s, "user_state", None) == "speaking"):
             return
         self._last_narration = now
+        getattr(self, "narrated", set()).add(line)
         s.say(line, add_to_chat_ctx=True)
 
     async def _heartbeat_loop(self, task: BrowserTask) -> None:
@@ -589,14 +599,17 @@ async def entrypoint(ctx: JobContext) -> None:
 
     # Next-step chips (tap-able replies) after each of Ava's turns; cleared as soon as the caller speaks.
     chips_job: dict[str, asyncio.Task | None] = {"t": None}
+    last_chips: dict[str, list] = {"items": []}
 
     def _chips_after(role: str, text: str) -> None:
         if chips_job["t"] and not chips_job["t"].done():
             chips_job["t"].cancel()
         if role == "user" or not text or text.startswith("["):
+            last_chips["items"] = []
             asyncio.create_task(crm.emit(type="chips", items=[]))
             return
-        if crm.busy():  # mid-job narration: no chips until there's something to decide
+        if crm.busy() or text == GREETING or text in getattr(crm, "narrated", ()):
+            # mid-job narration or the greeting (the page already shows starters): nothing new to decide
             return
 
         async def _run() -> None:
@@ -604,7 +617,8 @@ async def entrypoint(ctx: JobContext) -> None:
                      if getattr(it, "role", None) in ("user", "assistant") and it.text_content
                      and not it.text_content.startswith("[")]
             items = await next_chips(turns)
-            if items:
+            if items and items != last_chips["items"]:
+                last_chips["items"] = items
                 await crm.emit(type="chips", items=items)
                 slog.write("chips", items=items)
 
@@ -642,6 +656,8 @@ async def entrypoint(ctx: JobContext) -> None:
     def _set_paused(on: bool) -> None:
         """Pause: Ava stops talking and stops listening until the caller presses play or types."""
         crm.paused = on
+        if crm.agent is not None:
+            crm.agent.set_paused(on)  # hold the CRM work too, not just the voice
         session.input.set_audio_enabled(not on)
         if on:
             session.interrupt()

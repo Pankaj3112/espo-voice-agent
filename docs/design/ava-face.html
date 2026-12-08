@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ava face</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- page chrome (demo only) ---------- */
+:root { --bg:#FBF7F5; --card:#FFFFFF; --fg:#2B1D2A; --muted:#7D6B78; --line:#EFE6E9; --accent:#D6457A; --accent-soft:#FCEBF1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#151116; --card:#1E181F; --fg:#F4ECF1; --muted:#A897A3; --line:#2F2630; --accent:#F27AA3; --accent-soft:#3A1F2C; } }
+:root[data-theme="dark"] { --bg:#151116; --card:#1E181F; --fg:#F4ECF1; --muted:#A897A3; --line:#2F2630; --accent:#F27AA3; --accent-soft:#3A1F2C; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; }
+.wrap { max-width:760px; margin:0 auto; padding:40px 16px 56px; }
+h1 { font-size:22px; letter-spacing:-.02em; margin:0 0 4px; } .sub { color:var(--muted); margin:0 0 24px; }
+.stagebox { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:28px 16px 20px; display:grid; place-items:center; gap:14px; }
+.big { width:220px; height:220px; }
+.state-name { font-size:13px; color:var(--muted); font-weight:500; }
+.row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.row button { font:inherit; font-size:13px; font-weight:500; height:34px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
+.row button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+.sizes { display:flex; gap:28px; align-items:end; justify-content:center; margin-top:24px; }
+.sizes figure { margin:0; display:grid; justify-items:center; gap:6px; font-size:12px; color:var(--muted); }
+.lvl { display:flex; gap:10px; align-items:center; justify-content:center; font-size:13px; color:var(--muted); }
+
+/* ---------- the Ava face component ---------- */
+.ava { --lt:0px; --lr:0deg; --lb:0px; --es:1; --gx:0px; --gy:0px; --tilt:0deg; --blush:.38;
+  display:block; overflow:visible; }
+.ava * { transform-box: fill-box; transform-origin: center; }
+.ava .fixed { transform-box: view-box; transform-origin: 0 0; }
+.ava .eye-l { --d:1; } .ava .eye-r { --d:-1; }
+.ava .float { animation: ava-float 3.8s ease-in-out infinite; }
+.ava .shadow { animation: ava-shadow 3.8s ease-in-out infinite; transform-origin:center; }
+@keyframes ava-float { 50% { transform: translateY(-5px); } }
+@keyframes ava-shadow { 50% { transform: scaleX(.86); opacity:.06; } }
+.ava .head { transform: rotate(var(--tilt)); transition: transform .6s cubic-bezier(.34,1.4,.5,1); transform-origin: 50% 90%; }
+.ava .eye { transform: scale(var(--es)); transition: transform .35s cubic-bezier(.34,1.5,.5,1); }
+.ava .look { transform: translate(var(--gx), var(--gy)); transition: transform .28s cubic-bezier(.3,1.3,.5,1); }
+.ava .blinker { transition: transform .07s ease-in; }
+.ava.blink .blinker { transform: scaleY(.06); }
+.ava .lid-top { transform: translateY(var(--lt)) rotate(calc(var(--d) * var(--lr))); transition: transform .32s cubic-bezier(.3,1.25,.5,1); }
+.ava .lid-bot { transform: translateY(var(--lb)); transition: transform .32s cubic-bezier(.3,1.25,.5,1); }
+.ava .cheek { opacity: var(--blush); transition: opacity .5s; }
+.ava .mouth > * { opacity:0; transition: opacity .18s; }
+.ava .talk { transform-origin: 50% 0%; }
+.ava .fx > * { opacity:0; }
+
+/* states: only variables + which mouth / effect shows */
+.ava[data-state="idle"] .m-smile,
+.ava[data-state="listening"] .m-smile,
+.ava[data-state="happy"] .m-grin { opacity:1; }
+.ava[data-state="listening"] { --es:1.08; --tilt:-6deg; --lb:-3px; }
+.ava[data-state="listening"] .head { animation: ava-nod 2.6s ease-in-out .6s infinite; }
+@keyframes ava-nod { 0%,70%,100% { transform: rotate(-6deg); } 80% { transform: rotate(-6deg) translateY(3px); } }
+
+.ava[data-state="thinking"] { --gx:5px; --gy:-7px; --lt:8px; --lr:-6deg; --tilt:4deg; }
+.ava[data-state="thinking"] .m-side { opacity:1; }
+.ava[data-state="thinking"] .fx .dots { opacity:1; }
+.ava .dots circle { animation: ava-dot 1.2s ease-in-out infinite; }
+.ava .dots circle:nth-child(2) { animation-delay:.2s; } .ava .dots circle:nth-child(3) { animation-delay:.4s; }
+@keyframes ava-dot { 0%,100% { opacity:.25; transform: translateY(0); } 40% { opacity:1; transform: translateY(-3px); } }
+
+.ava[data-state="speaking"] { --lb:-4px; }
+.ava[data-state="speaking"] .m-talk { opacity:1; }
+
+.ava[data-state="working"] { --lt:8px; --lb:-6px; --tilt:-3deg; --gy:3px; }
+.ava[data-state="working"] .look { animation: ava-scan 2.4s ease-in-out infinite; }
+@keyframes ava-scan { 0%,100% { transform: translate(-6px,3px); } 45% { transform: translate(2px,3px); } 55% { transform: translate(2px,3px); } }
+.ava[data-state="working"] .m-flat { opacity:1; }
+.ava[data-state="working"] .float { animation-duration: 1.4s; }
+.ava[data-state="working"] .fx .spark-w { opacity:1; }
+.ava .spark-w { animation: ava-orbit 1.8s linear infinite; transform-box: view-box; transform-origin: 100px 108px; }
+@keyframes ava-orbit { to { transform: rotate(360deg); } }
+
+.ava[data-state="happy"] { --lb:-21px; --blush:.75; }
+.ava[data-state="excited"] { --es:1.16; --lb:-9px; --blush:.9; }
+.ava[data-state="excited"] .m-grin { opacity:1; }
+.ava[data-state="excited"] .fx .stars { opacity:1; }
+.ava .stars path { animation: ava-twinkle 1.1s ease-in-out infinite; }
+.ava .stars path:nth-child(2) { animation-delay:.35s; } .ava .stars path:nth-child(3) { animation-delay:.7s; }
+@keyframes ava-twinkle { 0%,100% { transform: scale(.4) rotate(0deg); opacity:.3; } 50% { transform: scale(1.1) rotate(20deg); opacity:1; } }
+
+.ava[data-state="sad"] { --lt:12px; --lr:-20deg; --gy:4px; --tilt:-4deg; --blush:.18; }
+.ava[data-state="sad"] .m-frown { opacity:1; }
+.ava[data-state="sad"] .float { animation-duration: 5.5s; }
+
+.ava[data-state="sigh"] { --lt:16px; --lr:-6deg; --gy:3px; --blush:.3; }
+.ava[data-state="sigh"] .m-o { opacity:1; }
+.ava[data-state="sigh"] .fx .puff { opacity:1; }
+.ava .puff circle { animation: ava-puff 2.2s ease-out infinite; }
+.ava .puff circle + circle { animation-delay: .15s; }
+@keyframes ava-puff { 0% { transform: translate(0,0) scale(.4); opacity:0; } 25% { opacity:.7; } 100% { transform: translate(-22px,10px) scale(1.4); opacity:0; } }
+
+/* one-shot body moves (added by JS) */
+.ava .act { transform-origin: 50% 100%; }
+.ava .act.hop { animation: ava-hop .55s cubic-bezier(.3,.7,.4,1) 1; }
+.ava .act.bounce2 { animation: ava-hop .45s cubic-bezier(.3,.7,.4,1) 2; }
+.ava .act.deflate { animation: ava-deflate 1.8s ease-in-out 1; }
+.ava .act.droop { animation: ava-droop .9s ease-out 1 forwards; }
+@keyframes ava-hop { 0% { transform: scale(1.04,.94); } 35% { transform: translateY(-14px) scale(.97,1.04); } 70% { transform: translateY(0) scale(1.05,.95); } 100% { transform:none; } }
+@keyframes ava-deflate { 0% { transform:none; } 35% { transform: scale(1.04,1.05) translateY(-2px); } 75% { transform: scale(1.05,.93); } 100% { transform: scale(1.02,.97); } }
+@keyframes ava-droop { to { transform: translateY(4px) scale(1.02,.97); } }
+
+@media (prefers-reduced-motion: reduce) { .ava *, .ava { animation: none !important; transition-duration: .01s !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ava</h1>
+  <p class="sub">The face component: <code>setFaceState(state)</code> and <code>setLevel(0..1)</code>. Blinks, glances and floats on her own.</p>
+  <div class="stagebox">
+    <div id="hero"></div>
+    <div class="state-name" id="stateName">idle</div>
+    <div class="row" id="btns"></div>
+    <div class="lvl"><label><input type="checkbox" id="fake"> Fake speech audio (drives setLevel)</label></div>
+    <div class="sizes">
+      <figure><div id="s64"></div>64 px</figure>
+      <figure><div id="s40"></div>40 px (panel header)</figure>
+      <figure><div id="s28"></div>28 px (control bar)</figure>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== AvaFace: drop-in SVG face. createAvaFace(container, sizePx) -> { el, setState, setLevel } ===== */
+const AvaFace = (() => {
+  let n = 0;
+  const STATES = ['idle','listening','thinking','speaking','working','happy','excited','sad','sigh'];
+  const ONESHOT = { happy:'hop', excited:'bounce2', sigh:'deflate', sad:'droop' };
+
+  function eye(id, x, side) {
+    // the eye is an ink "pill" seen through a window; the lids live in a mask so the body gradient shows through them
+    return `
+    <g transform="translate(${x} 104)"><g class="eye eye-${side}">
+      <mask id="${id}-m${side}" maskUnits="userSpaceOnUse" x="-40" y="-60" width="80" height="120">
+        <rect x="-24" y="-28" width="48" height="56" fill="#fff"/>
+        <rect class="lid-top" x="-28" y="-61" width="56" height="42" fill="#000"/>
+        <ellipse class="lid-bot" cx="0" cy="44" rx="30" ry="26" fill="#000"/>
+      </mask>
+      <g mask="url(#${id}-m${side})"><g class="look"><g class="blinker">
+        <rect x="-10" y="-15" width="20" height="30" rx="10" fill="var(--ava-ink)"/>
+        <path d="${side === 'l' ? 'M-8 -10 Q-13 -16 -19 -18 Q-14 -11 -9.6 -6Z' : 'M8 -10 Q13 -16 19 -18 Q14 -11 9.6 -6Z'}" fill="var(--ava-ink)"/>
+        <circle cx="-3.6" cy="-7" r="3.6" fill="#fff"/>
+        <circle cx="3.6" cy="5" r="1.7" fill="#fff" opacity=".85"/>
+      </g></g></g>
+    </g></g>`;
+  }
+
+  function svg(id) {
+    return `
+<svg class="ava" data-state="idle" viewBox="0 0 200 200" role="img" aria-label="Ava"
+     style="--ava-ink:#33192C">
+  <defs>
+    <radialGradient id="${id}-body" cx="38%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#FFE3EA"/>
+      <stop offset=".5" stop-color="#FFC3D3"/>
+      <stop offset="1" stop-color="#F49AB6"/>
+    </radialGradient>
+    <filter id="${id}-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <ellipse class="shadow" cx="100" cy="186" rx="44" ry="6" fill="#33192C" opacity=".1"/>
+  <g class="float"><g class="act"><g class="head">
+    <path d="M100 48 C147 48 168 76 168 112 C168 150 140 172 100 172 C60 172 32 150 32 112 C32 76 53 48 100 48Z" fill="url(#${id}-body)"/>
+    <ellipse class="fixed" cx="66" cy="72" rx="15" ry="8" transform="rotate(-32 66 72)" fill="#fff" opacity=".55"/>
+    <!-- hair clip bow -->
+    <g class="fixed" transform="translate(140 60) rotate(22)">
+      <path d="M0 0 C-5 -11 -21 -14 -21 -2 C-21 9 -6 7 0 0Z" fill="#E0527E"/>
+      <path d="M0 0 C5 -11 21 -14 21 -2 C21 9 6 7 0 0Z" fill="#E0527E"/>
+      <path d="M-15 -6 C-12 -9 -8 -8 -6 -5" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle r="5" fill="#C23A66"/>
+    </g>
+    <ellipse class="cheek" cx="58" cy="128" rx="12" ry="7" fill="#FF5F8C" filter="url(#${id}-blur)"/>
+    <ellipse class="cheek" cx="142" cy="128" rx="12" ry="7" fill="#FF5F8C" filter="url(#${id}-blur)"/>
+    ${eye(id, 78, 'l')}${eye(id, 122, 'r')}
+    <g class="mouth" transform="translate(100 134)" fill="none" stroke="var(--ava-ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path class="m-smile" d="M-6 -1 Q0 5 6 -1"/>
+      <path class="m-grin" d="M-8 -2 Q0 11 8 -2Z" fill="#7A2448"/>
+      <path class="m-frown" d="M-6 4 Q0 -1.5 6 4"/>
+      <path class="m-side" d="M-1 1 Q4 -0.5 8 -1.5"/>
+      <path class="m-flat" d="M-4 1 L4 1"/>
+      <ellipse class="m-o" cx="-2" cy="2" rx="3.4" ry="4" fill="#7A2448" stroke="none"/>
+      <g class="m-talk" stroke="none"><g class="talk">
+        <path d="M-7 -2 Q-7 -3 -5 -3 L5 -3 Q7 -3 7 -2 Q7 9 0 9 Q-7 9 -7 -2Z" fill="#7A2448"/>
+        <ellipse cx="0" cy="6" rx="4" ry="2.6" fill="#FF8FAE"/>
+      </g></g>
+    </g>
+  </g></g></g>
+  <g class="fx">
+    <g class="dots" fill="#D6457A"><circle cx="156" cy="40" r="4"/><circle cx="169" cy="30" r="5"/><circle cx="184" cy="18" r="6"/></g>
+    <g class="stars" fill="#FFB020">
+      <path d="M30 52 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z"/>
+      <path d="M176 82 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="#D6457A"/>
+      <path d="M160 26 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/>
+    </g>
+    <g class="spark-w"><path d="M100 30 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="#D6457A"/></g>
+    <g class="puff" fill="#fff" stroke="#F2C4D2" stroke-width="1.5"><circle cx="86" cy="140" r="5"/><circle cx="80" cy="144" r="3.5"/></g>
+  </g>
+</svg>`;
+  }
+
+  function create(container, size = 200) {
+    const id = 'ava' + (++n);
+    container.innerHTML = svg(id);
+    const el = container.firstElementChild;
+    el.style.width = el.style.height = size + 'px';
+    const act = el.querySelector('.act'), talk = el.querySelector('.talk');
+    let state = 'idle', target = 0, level = 0, raf = 0, alive = true;
+
+    // blink: random 2.5-6 s, sometimes a double blink
+    (function blinkLoop() {
+      if (!alive) return;
+      const wait = 2500 + Math.random() * 3500;
+      setTimeout(() => {
+        if (!['happy', 'sigh'].includes(state)) {
+          el.classList.add('blink');
+          setTimeout(() => el.classList.remove('blink'), 110);
+          if (Math.random() < .22) setTimeout(() => { el.classList.add('blink'); setTimeout(() => el.classList.remove('blink'), 100); }, 260);
+        }
+        blinkLoop();
+      }, wait);
+    })();
+
+    // glances while idle / speaking
+    setInterval(() => {
+      if (!['idle', 'speaking', 'happy'].includes(state)) return;
+      const r = Math.random();
+      const [gx, gy] = r < .45 ? [0, 0] : r < .7 ? [-(3 + Math.random() * 3), Math.random() * 3 - 1] : [3 + Math.random() * 3, Math.random() * 3 - 1.5];
+      el.style.setProperty('--gx', gx.toFixed(1) + 'px'); el.style.setProperty('--gy', gy.toFixed(1) + 'px');
+    }, 1700);
+
+    function tick() {
+      level += (target - level) * (target > level ? .5 : .18); // fast attack, soft release
+      talk.style.transform = `scaleY(${(.18 + level * .95).toFixed(3)}) scaleX(${(1 - level * .12).toFixed(3)})`;
+      act.style.scale = state === 'speaking' ? (1 + level * .035).toFixed(3) : '';
+      raf = requestAnimationFrame(tick);
+    }
+    tick();
+
+    function setState(s) {
+      if (!STATES.includes(s)) return;
+      state = s; el.dataset.state = s;
+      el.style.removeProperty('--gx'); el.style.removeProperty('--gy');
+      act.classList.remove('hop', 'bounce2', 'deflate', 'droop'); void act.getBoundingClientRect();
+      if (ONESHOT[s]) act.classList.add(ONESHOT[s]);
+    }
+    return { el, setState, setLevel: (v) => { target = Math.max(0, Math.min(1, +v || 0)); }, destroy: () => { alive = false; cancelAnimationFrame(raf); } };
+  }
+  return { create, STATES };
+})();
+
+/* ===== demo wiring ===== */
+const faces = [AvaFace.create(document.getElementById('hero'), 220), AvaFace.create(document.getElementById('s64'), 64),
+               AvaFace.create(document.getElementById('s40'), 40), AvaFace.create(document.getElementById('s28'), 28)];
+function setFaceState(s) {
+  faces.forEach(f => f.setState(s));
+  document.getElementById('stateName').textContent = s;
+  document.querySelectorAll('#btns button').forEach(b => b.classList.toggle('on', b.textContent === s));
+}
+function setLevel(v) { faces.forEach(f => f.setLevel(v)); }
+AvaFace.STATES.forEach(s => {
+  const b = document.createElement('button'); b.textContent = s; b.onclick = () => setFaceState(s);
+  document.getElementById('btns').appendChild(b);
+});
+setFaceState('idle');
+let fakeT = 0;
+(function fake() {
+  if (document.getElementById('fake').checked) {
+    fakeT += 1;
+    const syl = Math.max(0, Math.sin(fakeT / 3.1)) * (0.55 + 0.45 * Math.sin(fakeT / 17)) + Math.random() * .15;
+    setLevel((fakeT % 90) > 76 ? 0 : syl);
+  }
+  setTimeout(fake, 33);
+})();
+document.getElementById('fake').onchange = (e) => { if (e.target.checked) setFaceState('speaking'); else setLevel(0); };
+</script>
+</body>
+</html>
