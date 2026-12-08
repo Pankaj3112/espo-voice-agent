@@ -26,7 +26,7 @@ from . import config
 from .product import PRODUCT
 
 STATIC = Path(__file__).parent / "static"
-ROOM_PREFIX = "intake-"
+ROOM_PREFIX = os.environ.get("ROOM_PREFIX", "intake-")
 PER_IP_LIMIT = 8  # calls per IP per hour
 _ip_hits: dict[str, deque[float]] = defaultdict(deque)
 
