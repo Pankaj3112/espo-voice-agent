@@ -27,7 +27,7 @@ from .product import PRODUCT
 
 STATIC = Path(__file__).parent / "static"
 ROOM_PREFIX = os.environ.get("ROOM_PREFIX", "intake-")
-PER_IP_LIMIT = 8  # calls per IP per hour
+PER_IP_LIMIT = int(os.environ.get("PER_IP_LIMIT", "30"))  # calls per IP per hour
 _ip_hits: dict[str, deque[float]] = defaultdict(deque)
 
 app = FastAPI(title="espo-voice-agent", docs_url=None, redoc_url=None)
@@ -56,22 +56,26 @@ def _client_ip(req: Request) -> str:
     return fwd.split(",")[0].strip() if fwd else (req.client.host if req.client else "unknown")
 
 
-async def _active_calls(lk: api.LiveKitAPI) -> int:
-    """Rooms with a real caller in them. The agent can linger in a room for a few seconds after the
-    caller hangs up, so rooms are counted by their non-agent participants, not by size."""
+async def _active_calls(lk: api.LiveKitAPI) -> tuple[int, set[str]]:
+    """Rooms with a real caller in them, plus the names of all our rooms that exist. The agent can linger
+    in a room for a few seconds after the caller hangs up, so rooms are counted by their non-agent
+    participants, not by size."""
     rooms = await lk.room.list_rooms(api.ListRoomsRequest())
-    n = 0
+    n, names = 0, set()
     for r in rooms.rooms:
-        if not r.name.startswith(ROOM_PREFIX) or r.num_participants == 0:
+        if not r.name.startswith(ROOM_PREFIX):
+            continue
+        names.add(r.name)
+        if r.num_participants == 0:
             continue
         parts = await lk.room.list_participants(api.ListParticipantsRequest(room=r.name))
         if any(pp.kind != api.ParticipantInfo.Kind.AGENT for pp in parts.participants):
             n += 1
-    return n
+    return n, names
 
 
 _admit_lock = asyncio.Lock()
-_recent_tokens: deque[float] = deque()  # issued tokens whose caller may not have joined yet
+_pending: dict[str, float] = {}  # room -> when its token was issued, until the caller joins or hangs up
 _RESERVE_S = 45
 
 
@@ -87,16 +91,18 @@ async def create_session(req: Request) -> dict:
             hits.popleft()
         if len(hits) >= PER_IP_LIMIT:
             raise HTTPException(429, "You've hit the demo's hourly call limit. Please try again a bit later.")
-        while _recent_tokens and now - _recent_tokens[0] > _RESERVE_S:
-            _recent_tokens.popleft()
         async with api.LiveKitAPI() as lk:  # reads LIVEKIT_URL / _API_KEY / _API_SECRET
-            in_rooms = await _active_calls(lk)
-        # Rooms only show a caller once they join; tokens issued in the last ~45 s count as reserved meanwhile.
-        if max(in_rooms, len(_recent_tokens)) >= config.MAX_CONCURRENT_CALLS:
+            in_rooms, existing = await _active_calls(lk)
+        # Rooms only show a caller once they join; tokens issued in the last ~45 s hold a slot meanwhile.
+        # A room that exists has been joined (and is counted above while the caller is still in it).
+        for name, t in list(_pending.items()):
+            if now - t > _RESERVE_S or name in existing:
+                del _pending[name]
+        if in_rooms + len(_pending) >= config.MAX_CONCURRENT_CALLS:
             raise HTTPException(503, "The demo is busy with other calls right now. Please try again in a few minutes.")
         hits.append(now)
-        _recent_tokens.append(now)
-    room = ROOM_PREFIX + secrets.token_hex(4)
+        room = ROOM_PREFIX + secrets.token_hex(4)
+        _pending[room] = now
     identity = "caller-" + secrets.token_hex(3)
     token = (
         api.AccessToken()
@@ -123,3 +129,15 @@ async def create_session(req: Request) -> dict:
         "greeting": PRODUCT.greeting,
         "starters": PRODUCT.starters,
     }
+
+
+@app.post("/api/session/end")
+async def end_session(req: Request) -> dict:
+    """The page says its call is over, so a slot held for a caller who never joined is freed at once
+    (otherwise "Start again" right after hanging up could be told the demo is busy)."""
+    try:
+        room = str((await req.json()).get("room", ""))
+    except Exception:
+        room = ""
+    _pending.pop(room, None)
+    return {"ok": True}

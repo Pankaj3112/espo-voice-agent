@@ -33,14 +33,20 @@ class BrowserStreamer:
 
     async def start(self) -> None:
         track = rtc.LocalVideoTrack.create_video_track("agent-browser", self.source)
-        opts = rtc.TrackPublishOptions(source=rtc.TrackSource.SOURCE_SCREENSHARE)
+        # One full-resolution layer at a screen-share bitrate. With simulcast, a phone (small <video>) is sent the
+        # lowest layer and CRM text turns to mush; a single 1280x800 layer stays sharp at every size.
+        opts = rtc.TrackPublishOptions(
+            source=rtc.TrackSource.SOURCE_SCREENSHARE,
+            simulcast=False,
+            video_encoding=rtc.VideoEncoding(max_bitrate=2_500_000, max_framerate=max(self.fps, 1.0)),
+        )
         await self.room.local_participant.publish_track(track, opts)
 
         self._cdp = await self.page.context.new_cdp_session(self.page)
         self._cdp.on("Page.screencastFrame", self._on_frame)
         await self._cdp.send(
             "Page.startScreencast",
-            {"format": "jpeg", "quality": 70, "maxWidth": WIDTH, "maxHeight": HEIGHT},
+            {"format": "jpeg", "quality": 85, "maxWidth": WIDTH, "maxHeight": HEIGHT},
         )
         self._task = asyncio.create_task(self._pump())
         log.info("browser stream published")
