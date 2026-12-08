@@ -32,6 +32,7 @@ from playwright.async_api import async_playwright
 
 from . import config
 from .browser_agent import BrowserAgent, BrowserTask
+from .chips import next_chips
 from .espo import EspoBrowser
 from .expressive import TagStripper, strip_tags
 from .prompt import GREETING, INSTRUCTIONS
@@ -116,13 +117,17 @@ class IntakeAgent(Agent):
         self.last_user_text = ""
         self.last_readback = ""
 
-    async def on_user_turn_completed(self, turn_ctx, new_message) -> None:
-        self.last_user_text = new_message.text_content or ""
+    def note_user_turn(self, text: str, items) -> None:
+        """Remember the caller's latest words and what Ava said just before (the read-back they answer)."""
+        self.last_user_text = text or ""
         self.last_readback = ""
-        for item in reversed(turn_ctx.items):  # what Ava last said = the read-back the caller is answering
+        for item in reversed(list(items)):
             if getattr(item, "role", None) == "assistant" and getattr(item, "text_content", None):
                 self.last_readback = item.text_content
                 break
+
+    async def on_user_turn_completed(self, turn_ctx, new_message) -> None:
+        self.note_user_turn(new_message.text_content or "", turn_ctx.items)
         # Ground every reply in the real state of the CRM job, so the LLM never has to guess
         # whether something finished (results are also pushed to it as soon as they arrive).
         if self.crm is not None and (status := self.crm.job_context()):
@@ -217,6 +222,8 @@ class CrmHandle:
         self._unannounced: str | None = None
         self._reported: str | None = None
         self._heartbeat: asyncio.Task | None = None
+        self._last_narration = 0.0
+        self.paused = False
 
     async def start(self) -> None:
         t = time.perf_counter()
@@ -358,6 +365,8 @@ class CrmHandle:
             return
         if kind in ("step", "progress"):
             self._last_progress = text
+            if kind == "progress":
+                self._narrate(text)
             return
         if kind in ("answer", "message", "cancelled"):
             return  # cancelled: Ava already told the caller when she cancelled; no second announcement
@@ -390,13 +399,27 @@ class CrmHandle:
 
             handle.add_done_callback(_spoken)
 
+    def _narrate(self, line: str) -> None:
+        """Say the browser agent's short step line ("I'll open her record") while the cursor does it, like a
+        person thinking aloud. Only into silence, and not more often than every few seconds."""
+        s = self.session
+        now = time.monotonic()
+        line = strip_tags(line or "").strip()
+        if (not s or not line or len(line) > 90 or self.paused or now - self._last_narration < 5
+                or s.agent_state != "listening" or s.user_state == "speaking"):
+            return
+        self._last_narration = now
+        s.say(line, add_to_chat_ctx=True)
+
     async def _heartbeat_loop(self, task: BrowserTask) -> None:
         """If a task runs long and the line is quiet, let the voice LLM give a short natural update."""
         try:
             await asyncio.sleep(8)
             while task.status in ("running", "waiting_for_caller"):
                 s = self.session
-                if task.status == "running" and s and s.agent_state == "listening" and s.user_state != "speaking":
+                quiet = time.monotonic() - self._last_narration > 10
+                if (task.status == "running" and s and quiet and not self.paused and s.agent_state == "listening"
+                        and s.user_state != "speaking"):
                     s.generate_reply(
                         instructions=(
                             f"The browser task is still running (latest step: {self._last_progress or 'working'}). "
@@ -561,6 +584,30 @@ async def entrypoint(ctx: JobContext) -> None:
             rec["response_latency_s"] = round(m["started_speaking_at"] - last_user_stop["t"], 3)
             last_user_stop["t"] = None
         slog.write("turn", **rec)
+        _chips_after(role, item.text_content or "")
+
+    # Next-step chips (tap-able replies) after each of Ava's turns; cleared as soon as the caller speaks.
+    chips_job: dict[str, asyncio.Task | None] = {"t": None}
+
+    def _chips_after(role: str, text: str) -> None:
+        if chips_job["t"] and not chips_job["t"].done():
+            chips_job["t"].cancel()
+        if role == "user" or not text or text.startswith("["):
+            asyncio.create_task(crm.emit(type="chips", items=[]))
+            return
+        if crm.busy():  # mid-job narration: no chips until there's something to decide
+            return
+
+        async def _run() -> None:
+            turns = [(it.role, it.text_content) for it in session.history.items
+                     if getattr(it, "role", None) in ("user", "assistant") and it.text_content
+                     and not it.text_content.startswith("[")]
+            items = await next_chips(turns)
+            if items:
+                await crm.emit(type="chips", items=items)
+                slog.write("chips", items=items)
+
+        chips_job["t"] = asyncio.create_task(_run())
 
     # Fine-grained timeline (wall clock) to see where each second of a reply goes.
     @session.on("user_state_changed")
@@ -590,6 +637,40 @@ async def entrypoint(ctx: JobContext) -> None:
     ctx.add_shutdown_callback(_shutdown)
 
     crm.session = session
+
+    def _set_paused(on: bool) -> None:
+        """Pause: Ava stops talking and stops listening until the caller presses play or types."""
+        crm.paused = on
+        session.input.set_audio_enabled(not on)
+        if on:
+            session.interrupt()
+        slog.write("paused" if on else "resumed")
+
+    async def _typed(sess: AgentSession, ev) -> None:
+        """A message typed in the page (or a tapped chip): treated exactly like a spoken turn."""
+        text = (ev.text or "").strip()[:500]
+        if not text:
+            return
+        if crm.paused:
+            _set_paused(False)
+        slog.write("typed", text=text[:80], at=time.time())
+        agent = sess.current_agent
+        if isinstance(agent, IntakeAgent):
+            agent.note_user_turn(text, sess.history.items)
+            if status := crm.job_context():
+                chat = agent.chat_ctx.copy()
+                chat.add_message(role="assistant", content=status)
+                await agent.update_chat_ctx(chat)
+        async with sess._claim_user_turn():
+            await sess.interrupt()
+            sess.generate_reply(user_input=text)
+
+    async def _pause_rpc(data: rtc.RpcInvocationData) -> str:
+        _set_paused(data.payload == "on")
+        return "ok"
+
+    ctx.room.local_participant.register_rpc_method("pause", _pause_rpc)
+
     await session.start(
         agent=IntakeAgent(crm),
         room=ctx.room,
@@ -597,6 +678,7 @@ async def entrypoint(ctx: JobContext) -> None:
         # voices before VAD/STT, so they don't count as the caller speaking.
         room_options=room_io.RoomOptions(
             audio_input=room_io.AudioInputOptions(noise_cancellation=noise_cancellation.BVC()),
+            text_input=room_io.TextInputOptions(text_input_cb=_typed),  # the page's "Type to reply" box
         ),
     )
     slog.write(

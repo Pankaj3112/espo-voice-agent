@@ -147,8 +147,9 @@ short question and wait for the answer. Do not guess.
 can't. Change only the record(s) the task names.
 - After saving, check EVERY value you were asked to set on the record's detail view (for meetings and calls \
 that includes the start, the end or duration, and who it's linked to). If one is wrong, fix it before finishing.
-- Call report_progress with a few plain words when you start a meaningful step (e.g. "opening Jane Doe", \
-"saving the new phone"). Keep it occasional, not every click.
+- Call report_progress when you start a meaningful step, with ONE short first-person sentence the assistant can \
+say aloud while the caller watches you do it (e.g. "I'll open Jane Doe's record.", "Now I'll save the new phone \
+number."). Keep it occasional (about one per screen), not every click.
 - Finish with finish(success, summary). The summary is what the assistant will tell the caller: one short \
 sentence stating only what you verified on screen, including the record name. If something failed, say \
 what and why.
@@ -199,7 +200,7 @@ TOOLS = types.Tool(
         _decl("press_key", "Press a key on the focused element, e.g. Enter, Escape, Tab.", {"key": _S("key name")}, ["key"]),
         _decl("go_to", "Navigate within the CRM: a hash route like '#Lead' or '#Lead/view/<id>', or a path.", {"target": _S("hash or path")}, ["target"]),
         _decl("scroll", "Scroll the page.", {"direction": _S("down or up")}, ["direction"]),
-        _decl("report_progress", "Tell the voice assistant (and the caller's screen) what you are doing now.", {"message": _S("a few plain words")}, ["message"]),
+        _decl("report_progress", "Tell the voice assistant (and the caller's screen) what you are doing now; it may be said aloud.", {"message": _S("one short first-person sentence, e.g. \"I'll open her record.\"")}, ["message"]),
         _decl(
             "ask_caller",
             "Ask the caller a question through the voice assistant and wait for the answer (blocks until answered).",
@@ -500,7 +501,7 @@ class BrowserAgent:
             entity = str(args.get("entity", "Lead")).strip().title().replace(" ", "")
             plural = {"Opportunity": "opportunities", "Case": "cases"}.get(entity, entity.lower() + "s")
             what = f"for {args.get('query')}" if args.get("query") else (f"where {args.get('field')} is {args.get('value')}" if args.get("field") else "")
-            await self._event(task, "progress", f"searching {plural} {what}".strip()[:120])
+            await self._event(task, "progress", (f"Checking {plural} {what}".strip() + ".")[:120])
             query = str(args.get("query") or "")
             await b.show_search(entity, "" if args.get("field") else query)  # visible: list + typed search
             res = await b.search_records(entity, query, field=args.get("field") or None, value=args.get("value"))
@@ -536,7 +537,7 @@ class BrowserAgent:
                     f"DUPLICATE: {m['name']} ({m.get('accountName') or 'no company'}, {m.get('emailAddress') or 'no email'}, "
                     f"{m.get('phoneNumber') or 'no phone'}) already exists, id {m.get('id')}. Nothing was created. Ask the caller."
                 )
-        await self._event(task, "progress", f"filling in the new lead {lead.first_name} {lead.last_name}")
+        await self._event(task, "progress", f"I'll fill in {lead.first_name}'s details.")
         res = await b.create_lead(lead, allow_duplicate=allow)
         rec = res.record
         if res.ok and rec:  # only a read-back that matched gets the green "created and verified" card
@@ -592,7 +593,7 @@ class BrowserAgent:
                     # requested value with the saved record on screen (one extra model call). It once reported a
                     # meeting as scheduled with a 1 h 45 duration nobody asked for.
                     task.verified = True
-                    await self._event(task, "progress", "double-checking the saved record")
+                    await self._event(task, "progress", "Let me double-check the saved record.")
                     return (
                         "VERIFY BEFORE FINISHING. Make sure the saved record is on screen (open its detail view if not). "
                         "Compare EVERY value the task asked for (names, fields, dates, start AND end times, duration, "
