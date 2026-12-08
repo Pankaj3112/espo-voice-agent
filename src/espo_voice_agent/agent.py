@@ -405,7 +405,8 @@ class CrmHandle:
         s = self.session
         now = time.monotonic()
         line = strip_tags(line or "").strip()
-        if (not s or not line or len(line) > 90 or self.paused or now - self._last_narration < 5
+        if (not s or not line or len(line) > 90 or getattr(self, "paused", False)
+                or now - getattr(self, "_last_narration", 0.0) < 5
                 or s.agent_state != "listening" or s.user_state == "speaking"):
             return
         self._last_narration = now
@@ -417,8 +418,8 @@ class CrmHandle:
             await asyncio.sleep(8)
             while task.status in ("running", "waiting_for_caller"):
                 s = self.session
-                quiet = time.monotonic() - self._last_narration > 10
-                if (task.status == "running" and s and quiet and not self.paused and s.agent_state == "listening"
+                quiet = time.monotonic() - getattr(self, "_last_narration", 0.0) > 10
+                if (task.status == "running" and s and quiet and not getattr(self, "paused", False) and s.agent_state == "listening"
                         and s.user_state != "speaking"):
                     s.generate_reply(
                         instructions=(
