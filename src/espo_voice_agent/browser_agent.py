@@ -299,7 +299,7 @@ class PageTools:
         loc = self._loc(ref)
         await loc.click(timeout=5000)
         await loc.fill("")
-        await loc.press_sequentially(text, delay=28)  # visible typing
+        await loc.press_sequentially(text, delay=45)  # visible typing
         if submit:
             await loc.press("Enter")
         return "typed"

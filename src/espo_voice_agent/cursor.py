@@ -23,10 +23,11 @@ CURSOR_JS = r"""
       #ava-cursor b { position: absolute; left: 16px; top: 20px; font: 600 11.5px/1 system-ui, -apple-system, sans-serif;
         color: #fff; background: #6d28d9; padding: 4px 8px; border-radius: 999px; white-space: nowrap;
         box-shadow: 0 2px 6px rgba(109,40,217,.35); letter-spacing: .01em; }
-      #ava-cursor i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%;
-        border: 2px solid #7c3aed; opacity: 0; }
-      #ava-cursor.tap i { animation: ava-tap .45s ease-out; }
-      @keyframes ava-tap { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(1.9); } }`;
+      #ava-cursor i { position: absolute; left: -5px; top: -5px; width: 14px; height: 14px; border-radius: 50%;
+        background: rgba(124,58,237,.55); box-shadow: 0 0 0 2px rgba(124,58,237,.25); opacity: 0; transform: scale(.5); }
+      #ava-cursor.tap i { animation: ava-tap .32s ease-out; }
+      @keyframes ava-tap { 0% { opacity: 0; transform: scale(.5); } 30% { opacity: 1; transform: scale(1); }
+                           75% { opacity: 1; transform: scale(.9); } 100% { opacity: 0; transform: scale(.7); } }`;
     document.head.appendChild(st);
     const c = document.createElement('div');
     c.id = 'ava-cursor';
@@ -76,14 +77,18 @@ FOCUS_SELECTOR_JS = """(sel) => {
 }"""
 
 
+DWELL_MS = 250  # rest on the target before pressing, so the eye can catch up
+PRESS_MS = 220  # the press dot shows at the cursor tip, then the real click lands
+
+
 async def glide(page: Page, ms: int | float | None) -> None:
-    """Wait for the cursor to arrive, then show a click ripple."""
-    if ms:
-        await page.wait_for_timeout(int(ms) + 60)
+    """Wait for the cursor to arrive, rest a beat, then show the press dot just before the action."""
+    await page.wait_for_timeout(int(ms or 0) + DWELL_MS)
     try:
         await page.evaluate("() => window.__avaCursor && window.__avaCursor.tap()")
     except Exception:
-        pass
+        return
+    await page.wait_for_timeout(PRESS_MS)
 
 
 async def glide_to_selector(page: Page, selector: str) -> None:

@@ -39,8 +39,7 @@ LEAD_SOURCES = [
 # Injected once per page: a visible highlight on the element being worked on,
 # so someone watching the browser stream can follow what the agent is doing.
 _HIGHLIGHT_CSS = """
-.va-focus { outline: 3px solid #7c3aed !important; outline-offset: 2px !important;
-  border-radius: 4px; transition: outline-color .2s; }
+.va-focus { }  /* the cursor shows what Ava is working on; no extra outline */
 """
 
 
@@ -100,7 +99,7 @@ class EspoBrowser:
         self,
         base_url: str = DEFAULT_BASE_URL,
         username: str = "admin",
-        type_delay_ms: int = 28,  # slow enough to watch the text appear
+        type_delay_ms: int = 45,  # slow enough to watch the text appear
     ) -> None:
         self.base_url = base_url.rstrip("/") + "/"
         self.username = username
