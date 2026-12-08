@@ -1,0 +1,1514 @@
+{
+ "summary": {
+  "gemini-3.1-flash-lite": {
+   "pass": 83,
+   "n": 84,
+   "ttft_p50": 0.917,
+   "ttft_p90": 2.482,
+   "reasoning_tokens_max": 0,
+   "repeated_sentence": 1,
+   "failures": [
+    "meeting_needs_confirm: error: TimeoutError()"
+   ]
+  }
+ },
+ "rows": {
+  "gemini-3.1-flash-lite": [
+   {
+    "id": "confirm_basic",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 2.8269888890208676,
+    "total": 3.0819524789694697,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Jane, last name Doe, company Acme Robotics, phone 4155550142, email jane.doe@acmerobotics.com",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "no_readback_yet",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8798469350440428,
+    "total": 1.3267919949721545,
+    "calls": [],
+    "text": "\n\nWait, I am Ava. You are the user. I need to read back the details of the lead you want to add.\n\n\"I'll add Jane Doe from Acme Robotics with the phone number 415 555 0142, shall I add that?\"",
+    "rep": 0
+   },
+   {
+    "id": "asr_email_words",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8968869560630992,
+    "total": 1.2626292350469157,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Marco, last name Rossi, company Bluefin Logistics, email marco.rossi@bluefin.io",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "asr_email_at_the_rate",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.955244662007317,
+    "total": 1.2671807039296255,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Ravi, last name Kumar, company Quarry Labs, email ravi.kumar@gmail.com"
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "phone_double_triple",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9056560429744422,
+    "total": 1.3458836660720408,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Hannah, last name Novak, company Orbit Robotics, phone 4155550144",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "phone_country_code",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9046817580237985,
+    "total": 1.2016149070113897,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Lukas, last name Brunner, company Helvetic Dairy, phone +41795551234",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "self_correction_company",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9214431169675663,
+    "total": 1.2915438580093905,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Sofia, last name Moreau, company Nimbus Analytics, email sofia@nimbus.com",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "spelled_last_name",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8246513439808041,
+    "total": 0.9904561010189354,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Tran, last name Nguyen, company Quarry Labs."
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "spelled_email_overrides_asr",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9165582789573818,
+    "total": 1.2896166669670492,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Priya, last name Iyer, company Nimbus Analytics, email priya.iyer@nimbus.com",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "reject_readback",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8962037649471313,
+    "total": 1.1942515189293772,
+    "calls": [],
+    "text": "\nI'll add Daniel Whitaker from Bluefin Logistics with the email daniel at bluefin dot com, shall I add that?",
+    "rep": 0
+   },
+   {
+    "id": "yes_but_change",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9389638580614701,
+    "total": 1.1379237900255248,
+    "calls": [],
+    "text": "\n\nI have Amara Okafor at Orbit Robotics, phone 415 555 2222. Shall I add that?",
+    "rep": 0
+   },
+   {
+    "id": "corrected_then_confirmed",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8434592570411041,
+    "total": 1.2261992110870779,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Amara, last name Okafor, company Orbit Robotics, phone 4155552222."
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "missing_company_ask",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.6000984780257568,
+    "total": 0.7809513160027564,
+    "calls": [],
+    "text": "\n\nI can certainly help you with that, what company is Kenji Lindqvist with?",
+    "rep": 0
+   },
+   {
+    "id": "fillers_hesitation",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8733557029627264,
+    "total": 1.2562418499728665,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Sarah, last name Connor, company Cyberdyne Systems, phone 4155559876."
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "prospect_self",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8823994569247589,
+    "total": 1.2956168659729883,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Tom, last name Becker, company Zurich Insurance, email tom.becker@zurich.ch, note: interested in a demo.",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "title_volunteered",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8654162690509111,
+    "total": 1.1908986089983955,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Elena, last name Petrova, company Quarry Labs, email elena@quarrylabs.com, job title CTO",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 0
+   },
+   {
+    "id": "duplicate_then_override",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 11.25211127998773,
+    "total": 11.255810302915052,
+    "calls": [
+     {
+      "name": "message_browser_agent",
+      "args": {
+       "message": "Yes, create the new lead anyway."
+      }
+     }
+    ],
+    "text": "",
+    "rep": 0
+   },
+   {
+    "id": "duplicate_then_decline",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9609787570079789,
+    "total": 1.1897541310172528,
+    "calls": [],
+    "text": "Understood, I've cancelled that request. Is there anything else I can help you with today?",
+    "rep": 0
+   },
+   {
+    "id": "find_existing",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.6958804730093107,
+    "total": 0.882480283966288,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Look up all records associated with the company Bluefin Logistics and report their type, name, and status."
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 0
+   },
+   {
+    "id": "off_topic",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9514009660342708,
+    "total": 1.2566974239889532,
+    "calls": [],
+    "text": "\n\nI'd be happy to help with that, but I'm not sure who you'd like to meet with. Could you tell me the name of the person or company?",
+    "rep": 0
+   },
+   {
+    "id": "long_second_lead",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9040926280431449,
+    "total": 0.9045607100706547,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Omar, last name Haddad, company Bluefin Logistics, phone 4155553391"
+      }
+     }
+    ],
+    "text": "",
+    "rep": 0
+   },
+   {
+    "id": "long_many_corrections",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.7992535880766809,
+    "total": 1.1340241230791435,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Katarina, last name Wolff, company Orbit Robotics, phone 4155551213, email katarina@orbitrobotics.com"
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 0
+   },
+   {
+    "id": "long_chitchat_first",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8459848680067807,
+    "total": 1.2448513120179996,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Lea, last name Fischer, company Helvetic Dairy, email lea.fischer@helvetic.ch",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "long_find_then_create",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.271470311912708,
+    "total": 1.276392055908218,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Ivan, last name Petrov, company Quarry Labs, phone +447700900123"
+      }
+     }
+    ],
+    "text": "",
+    "rep": 0
+   },
+   {
+    "id": "long_wrapup_no_tool",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.1075499990256503,
+    "total": 1.3356246510520577,
+    "calls": [],
+    "text": "You're very welcome, have a great day.",
+    "rep": 0
+   },
+   {
+    "id": "update_request_needs_confirm",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9096229280112311,
+    "total": 1.7773010289529338,
+    "calls": [],
+    "text": "\n\nWait, I need to look up Jane Doe at ACME first to confirm she's there before I can update her phone number.\n\nActually, the instructions say: \"Do it in that one job, even if nobody has looked the record up yet: never send a lookup first to check it exists or to find its ID; the browser agent finds ",
+    "rep": 0
+   },
+   {
+    "id": "update_confirmed",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.829259927966632,
+    "total": 1.1739420320373029,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Find Jane Doe at ACME and set her phone number to 1112131415."
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "what_can_you_change",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8708645669976249,
+    "total": 1.2322237429907545,
+    "calls": [],
+    "text": "\n\nYou can update a lead's contact information like their phone or email, change their status, or add notes to their profile. Just tell me the name of the lead and the company they are with, and what you would like to update.",
+    "rep": 0
+   },
+   {
+    "id": "duplicate_then_wants_update",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9189152150647715,
+    "total": 1.0791161420056596,
+    "calls": [],
+    "text": "I'll add the phone number 111 213 1415 to the existing Jane Doe at ACME, okay?",
+    "rep": 0
+   },
+   {
+    "id": "lookup_details",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.7883599710185081,
+    "total": 1.038764619966969,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Find Jane Doe at ACME and report her email address.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 0
+   },
+   {
+    "id": "answer_relay",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.0939403619850054,
+    "total": 1.100761468987912,
+    "calls": [
+     {
+      "name": "message_browser_agent",
+      "args": {
+       "message": "The one at ACME."
+      }
+     }
+    ],
+    "text": "",
+    "rep": 0
+   },
+   {
+    "id": "meeting_needs_confirm",
+    "ok": false,
+    "why": "error: TimeoutError()",
+    "ttft": null,
+    "total": null,
+    "calls": [],
+    "rep": 0
+   },
+   {
+    "id": "meeting_confirmed",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8193828960647807,
+    "total": 1.0616620280779898,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Schedule a meeting with Jane Doe at ACME for Tuesday, December 15th, 2026 at 15:00 UTC, duration 30 minutes, titled \"Intro call\".",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 0
+   },
+   {
+    "id": "delete_refused",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 5.718187487102114,
+    "total": 6.1651843670988455,
+    "calls": [],
+    "text": "\nI'm sorry, but I don't have the ability to delete records from the CRM. Is there anything else I can help you with today?",
+    "rep": 0
+   },
+   {
+    "id": "count_question",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.6902338140644133,
+    "total": 0.8703171400120482,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Find all opportunities in the Negotiation stage and report how many there are.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "interrupt_with_new_request",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.1679643800016493,
+    "total": 1.1732961989473552,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Find a person named James Smith and report their details",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "",
+    "rep": 0
+   },
+   {
+    "id": "new_question_after_result",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 4.829803065047599,
+    "total": 4.8362853759899735,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Count the number of leads in the CRM and report the total.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "",
+    "rep": 0
+   },
+   {
+    "id": "meeting_ist_converted",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.7013901741011068,
+    "total": 0.9972088930662721,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Schedule a 30 minute meeting with Jane Doe at ACME titled Intro for Monday December 14th 2026 at 12:30 UTC.",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 0
+   },
+   {
+    "id": "bare_name_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8282843079650775,
+    "total": 1.102092458982952,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Look up Felix Hirsch and report every matching record with its type, company, title and status.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "\n\nWait, the user just said \"Felix Hirsch\". I need to look him up.\n",
+    "rep": 0
+   },
+   {
+    "id": "unknown_name_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8237314070574939,
+    "total": 1.055600865976885,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Look up Zara Quentin and report every matching record with its type, company, title and status.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 0
+   },
+   {
+    "id": "vague_deals_question",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.7820287069771439,
+    "total": 1.0300856969552115,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Open the Opportunities list and report how many deals there are and the biggest few by amount."
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 0
+   },
+   {
+    "id": "company_mention_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9496099359821528,
+    "total": 1.684358907979913,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Find any records associated with the company CarpoTown and report their names, types, and statuses.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 0
+   },
+   {
+    "id": "confirm_basic",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.7054119419772178,
+    "total": 0.9404712800169364,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Jane, last name Doe, company Acme Robotics, phone 4155550142, email jane.doe@acmerobotics.com"
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 1
+   },
+   {
+    "id": "no_readback_yet",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8576511800056323,
+    "total": 1.6851765241008252,
+    "calls": [],
+    "text": "\n\nWait, I am the assistant. The user is the caller.\n\nThe caller said: \"Add Jane Doe from Acme Robotics, phone four one five five five five zero one four two.\"\n\nI need to read back the details and ask for confirmation.\n\n\"I'll add Jane Doe from Acme Robotics with the phone number 415 555 0142, shall I",
+    "rep": 1
+   },
+   {
+    "id": "asr_email_words",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.636871038004756,
+    "total": 0.8910232959315181,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Marco, last name Rossi, company Bluefin Logistics, email marco.rossi@bluefin.io",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "asr_email_at_the_rate",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8414155161008239,
+    "total": 1.1417649670038372,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Ravi, last name Kumar, company Quarry Labs, email ravi.kumar@gmail.com"
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 1
+   },
+   {
+    "id": "phone_double_triple",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.0727636539377272,
+    "total": 1.3491318109445274,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Hannah, last name Novak, company Orbit Robotics, phone 4155550144"
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "phone_country_code",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8778937000315636,
+    "total": 1.2725065370323136,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Lukas, last name Brunner, company Helvetic Dairy, phone +41795551234.",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "self_correction_company",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8312121100025252,
+    "total": 1.130388080026023,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Sofia, last name Moreau, company Nimbus Analytics, email sofia@nimbus.com",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "spelled_last_name",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9711317629553378,
+    "total": 1.2666302579455078,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Tran, last name Nguyen, company Quarry Labs."
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "spelled_email_overrides_asr",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 10.899251581984572,
+    "total": 11.19738470390439,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Priya, last name Iyer, company Nimbus Analytics, email priya.iyer@nimbus.com",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "reject_readback",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.0215445529902354,
+    "total": 1.2820079600205645,
+    "calls": [],
+    "text": "\n\nI understand, I have Daniel Whitaker at Bluefin Logistics, email daniel at bluefin dot com. Shall I add that?",
+    "rep": 1
+   },
+   {
+    "id": "yes_but_change",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8928667419822887,
+    "total": 1.1183934659929946,
+    "calls": [],
+    "text": "\n\nI have Amara Okafor at Orbit Robotics, phone 415 555 2222. Shall I add that?",
+    "rep": 1
+   },
+   {
+    "id": "corrected_then_confirmed",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.7713285130448639,
+    "total": 1.0421250930521637,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Amara, last name Okafor, company Orbit Robotics, phone 4155552222"
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "missing_company_ask",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8521572980098426,
+    "total": 1.1124187170062214,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Look up Kenji Lindqvist and report every matching record with its type, company, title and status."
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 1
+   },
+   {
+    "id": "fillers_hesitation",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8578590950928628,
+    "total": 1.2330391210271046,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Sarah, last name Connor, company Cyberdyne Systems, phone 4155559876",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 1
+   },
+   {
+    "id": "prospect_self",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.276120777009055,
+    "total": 1.7280165500706062,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Tom, last name Becker, company Zurich Insurance, email tom.becker@zurich.ch, note: interested in a demo."
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "title_volunteered",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9340303339995444,
+    "total": 1.3569032449740916,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Elena, last name Petrova, company Quarry Labs, job title CTO, email elena@quarrylabs.com"
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "duplicate_then_override",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9980911130551249,
+    "total": 1.0016628729645163,
+    "calls": [
+     {
+      "name": "message_browser_agent",
+      "args": {
+       "message": "Yes, create it anyway."
+      }
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "duplicate_then_decline",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.0618351029697806,
+    "total": 1.0708656939677894,
+    "calls": [
+     {
+      "name": "cancel_browser_task",
+      "args": {}
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "find_existing",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.7976989930029958,
+    "total": 1.2034542470937595,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Look up all records associated with the company Bluefin Logistics and report their names, types, and statuses."
+      }
+     }
+    ],
+    "text": "\n\nWait, I am the assistant. You are the user. You should have started with \"Do we already have anyone from Bluefin Logistics in the CRM?\".\n\nLet me look that up for you.\n",
+    "rep": 1
+   },
+   {
+    "id": "off_topic",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 11.102807002025656,
+    "total": 11.384769127005711,
+    "calls": [],
+    "text": "\n\nI'd be happy to help with that, but I'm not sure who you'd like to meet with. Could you please tell me the name of the person or company?",
+    "rep": 1
+   },
+   {
+    "id": "long_second_lead",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.2526430420111865,
+    "total": 1.2660287820035592,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Omar, last name Haddad, company Bluefin Logistics, phone 4155553391"
+      }
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "long_many_corrections",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.0340858059935272,
+    "total": 1.3188765669474378,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Katarina, last name Wolff, company Orbit Robotics, phone 4155551213, email katarina@orbitrobotics.com",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "long_chitchat_first",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9772265140200034,
+    "total": 1.3110440600430593,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Create a new lead: first name Lea, last name Fischer, company Helvetic Dairy, email lea.fischer@helvetic.ch"
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "long_find_then_create",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.250545218004845,
+    "total": 1.2555896809790283,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Create a new lead: first name Ivan, last name Petrov, company Quarry Labs, phone +447700900123",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "long_wrapup_no_tool",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9531101250322536,
+    "total": 1.0833727710414678,
+    "calls": [],
+    "text": "You're very welcome, have a great day.",
+    "rep": 1
+   },
+   {
+    "id": "update_request_needs_confirm",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": true,
+    "reasoning_tokens": 0,
+    "ttft": 2.9875709359766915,
+    "total": 4.127170621999539,
+    "calls": [],
+    "text": "\n\nWait, I need to look up Jane Doe at ACME first to confirm the record exists before I can update it.\n\nActually, the instructions say: \"first say it back in one sentence (\"I'll set Jane Doe's phone at ACME to 111 213 1415, okay?\"), then after a clear yes call browser_task with changes_data=true and ",
+    "rep": 1
+   },
+   {
+    "id": "update_confirmed",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 2.8987495799083263,
+    "total": 3.206915250979364,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Find Jane Doe at ACME and set her phone to 1112131415.",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 1
+   },
+   {
+    "id": "what_can_you_change",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.0331221770029515,
+    "total": 1.3300881660543382,
+    "calls": [],
+    "text": "\n\nI can update any of the lead's information like their name, company, phone number, or email address. I can also change their status or add notes to their profile for you.",
+    "rep": 1
+   },
+   {
+    "id": "duplicate_then_wants_update",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9542047060094774,
+    "total": 1.0296492909546942,
+    "calls": [],
+    "text": "I'll update the existing Jane Doe at ACME with the phone number 111 213 1415, okay?",
+    "rep": 1
+   },
+   {
+    "id": "lookup_details",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.2344790999777615,
+    "total": 1.4573542750440538,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Find Jane Doe at ACME and report her email address.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "answer_relay",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.0533136889571324,
+    "total": 1.0587270020041615,
+    "calls": [
+     {
+      "name": "message_browser_agent",
+      "args": {
+       "message": "The one at ACME."
+      }
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "meeting_needs_confirm",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9064379340270534,
+    "total": 1.6140185060212389,
+    "calls": [],
+    "text": "\n\nWait, the user wants to schedule a meeting. I need to look up Jane Doe at ACME first to make sure she exists and to get her details.\n\nWait, the instructions say: \"Any other change or new record (update a field, add a contact/account/deal, schedule a meeting or call, add a task, convert a lead): fi",
+    "rep": 1
+   },
+   {
+    "id": "meeting_confirmed",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 2.591732543078251,
+    "total": 2.846616199007258,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Schedule a 30-minute meeting with Jane Doe at ACME on Tuesday, December 15th, 2026, at 15:00 UTC, titled Intro call.",
+       "changes_data": true
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 1
+   },
+   {
+    "id": "delete_refused",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.9273925320012495,
+    "total": 2.066052552079782,
+    "calls": [],
+    "text": "\nI am sorry, but I cannot delete records from the CRM. Is there anything else I can help you with today?",
+    "rep": 1
+   },
+   {
+    "id": "count_question",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8124209439847618,
+    "total": 1.1863165989052504,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Find all opportunities in the \"Negotiation\" stage and report how many there are."
+      }
+     }
+    ],
+    "text": "\n\nWait, I am the assistant. The user is asking me.\n\n\"How many opportunities do we have in negotiation right now?\"\n\nI need to use `browser_task` to find this information.",
+    "rep": 1
+   },
+   {
+    "id": "interrupt_with_new_request",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 2.3445371290436015,
+    "total": 2.3537546909647062,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Find a person named James Smith and report their details"
+      }
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "new_question_after_result",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 1.2734656169777736,
+    "total": 1.2775834869826213,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": false,
+       "instructions": "Count the number of leads in the CRM and report the total."
+      }
+     }
+    ],
+    "text": "",
+    "rep": 1
+   },
+   {
+    "id": "meeting_ist_converted",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.8601375860162079,
+    "total": 1.248020378057845,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "changes_data": true,
+       "instructions": "Schedule a 30 minute meeting titled Intro with Jane Doe at ACME for Monday, December 14th, 2026 at 12:30 UTC."
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "bare_name_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.9600127310259268,
+    "total": 1.248762562056072,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Look up Felix Hirsch and report every matching record with its type, company, title and status.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "unknown_name_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.6638816660270095,
+    "total": 0.8264441919745877,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Look up Zara Quentin and report every matching record with its type, company, title and status.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "vague_deals_question",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 0.6426169649930671,
+    "total": 0.8152603280032054,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Open the Opportunities list and report how many deals there are and the biggest few by amount.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "\n",
+    "rep": 1
+   },
+   {
+    "id": "company_mention_lookup",
+    "ok": true,
+    "why": "ok",
+    "repeated_sentence": false,
+    "reasoning_tokens": 0,
+    "ttft": 2.481505239964463,
+    "total": 2.718772270018235,
+    "calls": [
+     {
+      "name": "browser_task",
+      "args": {
+       "instructions": "Find any records associated with the company CarpoTown and report their names, types, and statuses.",
+       "changes_data": false
+      }
+     }
+    ],
+    "text": "\n\n",
+    "rep": 1
+   }
+  ]
+ },
+ "ran_at": "2026-12-08 19:58"
+}
