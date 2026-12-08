@@ -17,6 +17,8 @@ from dataclasses import asdict, dataclass, field
 
 from playwright.async_api import Browser, BrowserContext, Page, Playwright
 
+from .cursor import CURSOR_JS, glide_to_nav, glide_to_selector
+
 log = logging.getLogger("espo")
 
 DEFAULT_BASE_URL = "https://demo.us.espocrm.com/"
@@ -96,7 +98,7 @@ class EspoBrowser:
         self,
         base_url: str = DEFAULT_BASE_URL,
         username: str = "admin",
-        type_delay_ms: int = 12,
+        type_delay_ms: int = 28,  # slow enough to watch the text appear
     ) -> None:
         self.base_url = base_url.rstrip("/") + "/"
         self.username = username
@@ -113,6 +115,7 @@ class EspoBrowser:
         self._context = await self._browser.new_context(
             viewport={"width": 1280, "height": 800}, device_scale_factor=1
         )
+        await self._context.add_init_script(CURSOR_JS)  # Ava's visible cursor, on every page load
         self.page = await self._context.new_page()
         self.page.set_default_timeout(15000)
         await self.login()
@@ -146,17 +149,14 @@ class EspoBrowser:
         # EspoCRM is a single-page app: changing the hash routes without a full
         # reload (~0.3s instead of ~2.5s for the list view).
         page = self._p
+        await glide_to_nav(page, hash_.split("/")[0])  # point at the menu link first, as a person would
         await page.evaluate("(h) => { window.location.hash = h; }", hash_)
         await page.wait_for_function("(h) => window.location.hash === h", arg=hash_)
         await page.wait_for_selector(ready_selector)
 
     async def _focus(self, selector: str) -> None:
-        await self._p.evaluate(
-            """(sel) => { document.querySelectorAll('.va-focus').forEach(e => e.classList.remove('va-focus'));
-                         const el = document.querySelector(sel); if (el) { el.classList.add('va-focus');
-                         el.scrollIntoView({block: 'center', behavior: 'instant'}); } }""",
-            selector,
-        )
+        """Highlight the element and glide Ava's cursor onto it before acting."""
+        await glide_to_selector(self._p, selector)
 
     async def _type(self, selector: str, value: str) -> None:
         await self._focus(selector)

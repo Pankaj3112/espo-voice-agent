@@ -28,6 +28,7 @@ from google.genai import types
 from playwright.async_api import Page
 
 from . import config
+from .cursor import glide_to_nav, glide_to_selector
 
 log = logging.getLogger("browser-agent")
 LLM_CALL_TIMEOUT_S = 20  # per model call; a normal step takes ~1 s
@@ -282,12 +283,8 @@ class PageTools:
         return self.page.locator(f'[data-agent-ref="{int(ref)}"]').first
 
     async def _highlight(self, ref: int) -> None:
-        await self.page.evaluate(
-            """(r) => { document.querySelectorAll('.va-focus').forEach(e => e.classList.remove('va-focus'));
-                       const el = document.querySelector(`[data-agent-ref="${r}"]`);
-                       if (el) { el.classList.add('va-focus'); el.scrollIntoView({block: 'center', behavior: 'instant'}); } }""",
-            int(ref),
-        )
+        """Highlight the control and glide Ava's cursor onto it, so the caller sees what she's about to do."""
+        await glide_to_selector(self.page, f'[data-agent-ref="{int(ref)}"]')
 
     async def click(self, ref: int) -> str:
         await self._highlight(ref)
@@ -299,7 +296,7 @@ class PageTools:
         loc = self._loc(ref)
         await loc.click(timeout=5000)
         await loc.fill("")
-        await loc.press_sequentially(text, delay=12)
+        await loc.press_sequentially(text, delay=28)  # visible typing
         if submit:
             await loc.press("Enter")
         return "typed"
@@ -315,6 +312,7 @@ class PageTools:
 
     async def go_to(self, target: str) -> str:
         if target.startswith("#"):
+            await glide_to_nav(self.page, target.split("/")[0])
             await self.page.evaluate("(h) => { location.hash = h; }", target)
             await self.page.wait_for_timeout(600)
             return "navigated"

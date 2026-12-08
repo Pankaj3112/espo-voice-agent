@@ -47,6 +47,6 @@ TTS_VOICE_ID = os.environ.get("TTS_VOICE_ID", "hpp4J3VqNfWAUOO0d1Us")  # "Bella"
 
 MAX_CALL_SECONDS = int(os.environ.get("MAX_CALL_SECONDS", "240"))
 MAX_CONCURRENT_CALLS = int(os.environ.get("MAX_CONCURRENT_CALLS", "2"))
-SCREEN_FPS = float(os.environ.get("SCREEN_FPS", "6"))
+SCREEN_FPS = float(os.environ.get("SCREEN_FPS", "12"))  # smooth enough to follow the cursor
 
 LOG_DIR = Path(os.environ.get("LOG_DIR", Path(__file__).resolve().parents[2] / "logs"))
