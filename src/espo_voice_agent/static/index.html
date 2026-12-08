@@ -5,33 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ava · live EspoCRM demo</title>
 <meta name="description" content="Meet Ava: she shows you around the real EspoCRM, adds a contact or deal with you, and looks anything up while you watch.">
-<meta name="theme-color" content="#FBF7F5">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2738%25%27 cy=%2730%25%27 r=%2778%25%27%3E%3Cstop offset=%270%27 stop-color=%27%23FFE3EA%27/%3E%3Cstop offset=%27.5%27 stop-color=%27%23FFC3D3%27/%3E%3Cstop offset=%271%27 stop-color=%27%23F49AB6%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%27M16 5c8 0 12 5 12 11s-5 11-12 11S4 22 4 16 8 5 16 5z%27 fill=%27url(%23g)%27/%3E%3Crect x=%2710%27 y=%2712%27 width=%273.4%27 height=%275.4%27 rx=%271.7%27 fill=%27%2333192C%27/%3E%3Crect x=%2718.6%27 y=%2712%27 width=%273.4%27 height=%275.4%27 rx=%271.7%27 fill=%27%2333192C%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FAF9F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2738%25%27 cy=%2730%25%27 r=%2778%25%27%3E%3Cstop offset=%270%27 stop-color=%27%23F3EFFF%27/%3E%3Cstop offset=%27.5%27 stop-color=%27%23D9CCFF%27/%3E%3Cstop offset=%271%27 stop-color=%27%23A891F3%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%27M16 5c8 0 12 5 12 11s-5 11-12 11S4 22 4 16 8 5 16 5z%27 fill=%27url(%23g)%27/%3E%3Crect x=%2710%27 y=%2712%27 width=%273.4%27 height=%275.4%27 rx=%271.7%27 fill=%27%23271D42%27/%3E%3Crect x=%2718.6%27 y=%2712%27 width=%273.4%27 height=%275.4%27 rx=%271.7%27 fill=%27%23271D42%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600,100&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#FBF7F5; --surface:#FFFFFF; --surface-2:#F5EFEC; --fg:#2B1D2A; --fg-2:#5A4757; --muted:#8A7885; --faint:#B9AAB3;
-  --line:#EFE6E9; --line-strong:#E4D7DC; --accent:#CC3F74; --accent-hover:#B8336A; --accent-soft:#FCEBF1; --accent-ink:#A82C5E;
-  --success:#2F9E6A; --danger:#D9443F; --danger-soft:#FDECEC; --ring:rgba(204,63,116,.35);
-  --shadow-sm:0 1px 2px rgba(43,29,42,.05);
-  --shadow-md:0 1px 2px rgba(43,29,42,.04), 0 6px 20px -4px rgba(43,29,42,.08);
-  --shadow-lg:0 2px 4px rgba(43,29,42,.03), 0 24px 48px -12px rgba(43,29,42,.14);
+  --bg:#FAF9F7; --surface:#FFFFFF; --surface-2:#F3F2EF; --fg:#18171C; --fg-2:#46444D; --muted:#7A7782; --faint:#B4B1BA;
+  --line:#ECEBE7; --line-strong:#DFDDD8; --accent:#6E56CF; --accent-hover:#5D47B8; --accent-soft:#F0EDFC; --accent-ink:#5B45B8;
+  --success:#2F9E6A; --danger:#D9443F; --danger-soft:#FDECEC; --ring:rgba(110,86,207,.35);
+  --shadow-sm:0 1px 2px rgba(24,23,28,.05);
+  --shadow-md:0 1px 2px rgba(24,23,28,.04), 0 6px 20px -4px rgba(24,23,28,.08);
+  --shadow-lg:0 2px 4px rgba(24,23,28,.03), 0 24px 48px -12px rgba(24,23,28,.14);
   --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
   --ease:cubic-bezier(.2,.8,.2,1);
   --sans:"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --display:"Fraunces", Georgia, serif;
+  --display:"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg:#151116; --surface:#1E181F; --surface-2:#19141A; --fg:#F4ECF1; --fg-2:#D5C7D0; --muted:#A897A3; --faint:#6E5F6B;
-  --line:#2F2630; --line-strong:#3D3240; --accent:#F27AA3; --accent-hover:#F590B3; --accent-soft:#3A1F2C; --accent-ink:#FFB3CC;
-  --success:#5CCB94; --danger:#F07470; --danger-soft:#3A1A1C; --ring:rgba(242,122,163,.4);
+  --bg:#121114; --surface:#1B1A1F; --surface-2:#17161A; --fg:#EEEDF2; --fg-2:#CFCDD6; --muted:#9895A3; --faint:#5F5C68;
+  --line:#2A2830; --line-strong:#36343D; --accent:#A693F5; --accent-hover:#B7A8F7; --accent-soft:#2A2440; --accent-ink:#C9BEFF;
+  --success:#5CCB94; --danger:#F07470; --danger-soft:#3A1A1C; --ring:rgba(166,147,245,.4);
   --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow-md:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -6px rgba(0,0,0,.5); --shadow-lg:0 24px 48px -12px rgba(0,0,0,.6); } }
 :root[data-theme="dark"] {
-  --bg:#151116; --surface:#1E181F; --surface-2:#19141A; --fg:#F4ECF1; --fg-2:#D5C7D0; --muted:#A897A3; --faint:#6E5F6B;
-  --line:#2F2630; --line-strong:#3D3240; --accent:#F27AA3; --accent-hover:#F590B3; --accent-soft:#3A1F2C; --accent-ink:#FFB3CC;
-  --success:#5CCB94; --danger:#F07470; --danger-soft:#3A1A1C; --ring:rgba(242,122,163,.4);
+  --bg:#121114; --surface:#1B1A1F; --surface-2:#17161A; --fg:#EEEDF2; --fg-2:#CFCDD6; --muted:#9895A3; --faint:#5F5C68;
+  --line:#2A2830; --line-strong:#36343D; --accent:#A693F5; --accent-hover:#B7A8F7; --accent-soft:#2A2440; --accent-ink:#C9BEFF;
+  --success:#5CCB94; --danger:#F07470; --danger-soft:#3A1A1C; --ring:rgba(166,147,245,.4);
   --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow-md:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -6px rgba(0,0,0,.5); --shadow-lg:0 24px 48px -12px rgba(0,0,0,.6); }
 * { box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; }
@@ -52,35 +52,71 @@ a { color:inherit; }
 .top nav a { color:var(--muted); text-decoration:none; } .top nav a:hover { color:var(--fg); }
 
 /* lobby / end */
-.lobby { flex:1; display:grid; place-items:center; padding:24px 16px 72px; position:relative; isolation:isolate; }
+.lobby { flex:1; display:grid; grid-template-rows:minmax(0,1fr) auto; justify-items:center; align-items:center; padding:8px 32px 0; position:relative; isolation:isolate; overflow:hidden; }
 .lobby::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background-image:radial-gradient(color-mix(in srgb, var(--accent) 38%, transparent) 1px, transparent 1.5px); background-size:14px 14px;
-  -webkit-mask-image:radial-gradient(ellipse 52% 50% at 50% 50%, #000 0%, transparent 80%); mask-image:radial-gradient(ellipse 52% 50% at 50% 50%, #000 0%, transparent 80%); opacity:.85; }
-.lobby::after { content:""; position:absolute; z-index:-1; left:50%; top:50%; width:560px; height:420px; translate:-50% -50%; pointer-events:none;
-  background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 12%, transparent), transparent); filter:blur(10px); }
-.card { animation:card-in .5s var(--ease) both; }
-@keyframes card-in { from { opacity:0; transform:translateY(10px) scale(.985); } to { opacity:1; transform:none; } }
-.can { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0 0 24px; padding:0; list-style:none; }
-.can li { font-size:12.5px; font-weight:500; color:var(--fg-2); background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-pill); padding:4px 10px; }
-body[data-phase="connecting"] .lobby, body[data-phase="live"] .lobby { display:none; }
+  background-image:radial-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1.5px); background-size:16px 16px; opacity:.55;
+  -webkit-mask-image:radial-gradient(ellipse 38% 46% at 72% 48%, #000 0%, transparent 75%); mask-image:radial-gradient(ellipse 38% 46% at 72% 48%, #000 0%, transparent 75%); }
+body[data-phase="ended"] .lobby::before { -webkit-mask-image:radial-gradient(ellipse 40% 44% at 50% 48%, #000 0%, transparent 75%); mask-image:radial-gradient(ellipse 40% 44% at 50% 48%, #000 0%, transparent 75%); }
+@keyframes up { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+.hero { width:100%; max-width:1140px; display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:64px; align-items:center; padding:24px 0; }
+.copy { animation:up .55s var(--ease) both; }
+.pill { display:inline-flex; align-items:center; gap:8px; height:28px; padding:0 12px; border-radius:var(--r-pill); background:var(--surface); border:1px solid var(--line);
+  box-shadow:var(--shadow-sm); font-size:12.5px; font-weight:600; color:var(--fg-2); }
+.pill .live { width:7px; height:7px; border-radius:50%; background:#22A06B; box-shadow:0 0 0 0 rgba(34,160,107,.5); animation:live 2s ease-out infinite; }
+@keyframes live { 0% { box-shadow:0 0 0 0 rgba(34,160,107,.45); } 70%,100% { box-shadow:0 0 0 7px rgba(34,160,107,0); } }
+.hero h1 { font-family:var(--display); font-weight:800; font-size:clamp(38px, 4.3vw, 54px); line-height:1.04; letter-spacing:-.045em; margin:20px 0 18px; text-wrap:balance; }
+.hero h1 .soft { color:var(--faint); }
+.hero .sub { font-size:17px; line-height:1.6; color:var(--fg-2); max-width:450px; margin:0 0 30px; text-wrap:pretty; }
+.actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.actions .cta { height:52px; padding:0 26px; font-size:15.5px; }
+.actions .ghost { display:inline-flex; align-items:center; margin:0; height:52px; padding:0 18px; text-decoration:none; border:1px solid var(--line-strong); background:var(--surface); color:var(--fg); }
+.actions .ghost:hover { background:var(--surface-2); }
+.facts { list-style:none; padding:0; margin:30px 0 0; display:flex; gap:8px 20px; flex-wrap:wrap; font-size:13px; color:var(--muted); font-weight:500; }
+.facts li { display:flex; align-items:center; gap:6px; }
+.facts svg { width:14px; height:14px; color:var(--accent); }
+.copy .err { max-width:450px; }
+
+.peek { position:relative; animation:up .65s .08s var(--ease) both; }
+.peek::before { content:""; position:absolute; inset:-8% -6%; z-index:-1; border-radius:50%; background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent); filter:blur(8px); }
+.win { border-radius:16px; overflow:hidden; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-lg), 0 0 0 6px color-mix(in srgb, var(--surface) 60%, transparent); transform:perspective(1600px) rotateY(-4deg) rotateX(1.5deg); }
+.chrome { height:32px; display:flex; align-items:center; gap:6px; padding:0 12px; border-bottom:1px solid var(--line); background:var(--surface-2); }
+.chrome i { width:9px; height:9px; border-radius:50%; background:var(--line-strong); }
+.chrome span { margin:0 auto; font-size:11.5px; color:var(--muted); font-weight:500; padding:2px 12px; border-radius:var(--r-pill); background:var(--surface); border:1px solid var(--line); }
+.shot { position:relative; aspect-ratio:1045/653; background:#fff; }
+.shot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.pcur { position:absolute; left:60%; top:70%; animation:tour 10s cubic-bezier(.65,0,.35,1) infinite; }
+.pcur svg { position:absolute; left:-3px; top:-2px; width:18px; height:18px; filter:drop-shadow(0 2px 3px rgba(24,23,28,.3)); }
+.pcur b { position:absolute; left:14px; top:16px; background:var(--accent); color:#fff; font:600 10.5px/1 var(--sans); padding:4px 7px; border-radius:var(--r-pill); white-space:nowrap; }
+.pcur i { position:absolute; left:-5px; top:-5px; width:10px; height:10px; border-radius:50%; background:rgba(110,86,207,.4); box-shadow:0 0 0 2px rgba(110,86,207,.7); opacity:0; animation:taps 10s linear infinite; }
+@keyframes tour { 0% { left:60%; top:72%; } 14%,24% { left:12.5%; top:29.5%; } 36%,46% { left:13%; top:37%; } 58%,68% { left:95.5%; top:9%; } 80%,90% { left:44%; top:44%; } 100% { left:60%; top:72%; } }
+@keyframes taps { 0%,15% { opacity:0; transform:scale(1); } 15.5% { opacity:1; transform:scale(1); } 21% { opacity:0; transform:scale(5); }
+  21.1%,37% { opacity:0; transform:scale(1); } 37.5% { opacity:1; } 43% { opacity:0; transform:scale(5); }
+  43.1%,59% { opacity:0; transform:scale(1); } 59.5% { opacity:1; } 65% { opacity:0; transform:scale(5); }
+  65.1%,81% { opacity:0; transform:scale(1); } 81.5% { opacity:1; } 87% { opacity:0; transform:scale(5); } 87.1%,100% { opacity:0; } }
+.bubble { position:absolute; left:-34px; bottom:-30px; display:flex; align-items:flex-end; gap:4px; }
+.bubble .fc { width:96px; height:96px; display:grid; place-items:center; flex:none; }
+.bubble p { margin:0 0 54px; background:var(--surface); color:var(--fg); border:1px solid var(--line); box-shadow:var(--shadow-md); border-radius:18px 18px 18px 6px;
+  padding:10px 14px; font-size:14px; font-weight:600; letter-spacing:-.01em; white-space:nowrap; transition:opacity .25s, transform .25s; }
+.bubble p.swap { opacity:0; transform:translateY(4px); }
+
 .card { width:100%; max-width:420px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow-lg);
-  padding:28px 32px 26px; text-align:center; }
-.card .face { display:grid; place-items:center; margin:0 auto 10px; height:120px; }
-.eyebrow { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 8px; }
-.card h1 { font-family:var(--display); font-variation-settings:"SOFT" 100, "opsz" 72; font-weight:600; font-size:34px; line-height:1.1; letter-spacing:-.02em; margin:0 0 8px; text-wrap:balance; }
-.card p.sub { color:var(--fg-2); margin:0 auto 18px; font-size:15px; max-width:330px; text-wrap:pretty; }
+  padding:28px 32px 26px; text-align:center; animation:up .5s var(--ease) both; }
+.card .face { display:grid; place-items:center; margin:0 auto 10px; height:110px; }
+.card h1 { font-family:var(--display); font-weight:800; font-size:30px; line-height:1.1; letter-spacing:-.035em; margin:0 0 8px; text-wrap:balance; }
+.card p.sub { color:var(--fg-2); margin:0 auto 22px; font-size:15px; max-width:330px; text-wrap:pretty; }
 .cta { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:48px; padding:0 24px; border-radius:var(--r-pill); border:0;
-  background:var(--accent); color:#fff; font-weight:600; font-size:15px; cursor:pointer; box-shadow:0 6px 16px -6px var(--accent); transition:background .12s, transform .12s; }
-.cta:hover { background:var(--accent-hover); } .cta:active { transform:scale(.98); }
-.cta:disabled { opacity:.65; cursor:default; }
+  background:var(--fg); color:var(--bg); font-weight:600; font-size:15px; cursor:pointer; box-shadow:0 8px 20px -8px rgba(24,23,28,.5); transition:opacity .12s, transform .12s; }
+.cta:hover { opacity:.88; } .cta:active { transform:scale(.98); }
+.cta:disabled { opacity:.6; cursor:default; }
 .cta svg { width:18px; height:18px; }
-.ghost { display:block; margin:10px auto 0; height:36px; padding:0 14px; border:0; background:none; color:var(--fg-2); font-weight:500; font-size:14px; border-radius:var(--r-pill); cursor:pointer;
-  text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line-strong); }
+.ghost { display:block; margin:10px auto 0; height:36px; padding:0 14px; border:0; background:none; color:var(--fg-2); font-weight:500; font-size:14px; border-radius:var(--r-pill); cursor:pointer; transition:background .12s; }
 .ghost:hover { background:var(--surface-2); } .ghost:disabled { opacity:.5; cursor:default; }
 .err { display:none; margin:16px 0 0; text-align:left; font-size:13.5px; color:var(--danger); background:var(--danger-soft); border-radius:var(--r-sm); padding:10px 12px; }
-.fine { position:absolute; bottom:16px; left:16px; right:16px; text-align:center; font-size:12px; color:var(--muted); }
+.fine { padding:20px 0 16px; text-align:center; font-size:12px; color:var(--muted); max-width:720px; }
 .endlinks { margin-top:16px; font-size:13px; color:var(--muted); } .endlinks a { color:var(--fg-2); }
 .when-end { display:none; } body[data-phase="ended"] .when-end { display:block; } body[data-phase="ended"] .when-idle { display:none; }
+
+body[data-phase="connecting"] .lobby, body[data-phase="live"] .lobby { display:none; }
 
 /* call */
 .call { flex:1; min-height:0; display:none; padding:0 24px 20px; grid-template-columns:minmax(0,1fr) 300px; grid-template-rows:minmax(0,1fr) auto; gap:16px 20px; }
@@ -98,10 +134,10 @@ body[data-phase="connecting"] .call, body[data-phase="live"] .call { display:gri
   filter:drop-shadow(0 2px 3px rgba(43,29,42,.3)); }
 .cur.press .arrow { transform:scale(.82); transition-duration:.12s; }
 .cur .tag { position:absolute; left:16px; top:18px; background:var(--accent); color:#fff; font:600 11px/1 var(--sans); padding:4px 8px; border-radius:var(--r-pill);
-  white-space:nowrap; box-shadow:0 2px 6px rgba(204,63,116,.35); }
+  white-space:nowrap; box-shadow:0 2px 6px rgba(110,86,207,.35); }
 .cur.flip .tag { left:auto; right:6px; }
 .ripple { position:absolute; z-index:2; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; pointer-events:none;
-  background:rgba(204,63,116,.4); box-shadow:0 0 0 2px rgba(204,63,116,.7); animation:ripple .55s ease-out forwards; }
+  background:rgba(110,86,207,.4); box-shadow:0 0 0 2px rgba(110,86,207,.7); animation:ripple .55s ease-out forwards; }
 @keyframes ripple { from { transform:scale(1); opacity:1; } to { transform:scale(5.5); opacity:0; } }
 
 .toast { position:absolute; z-index:4; left:12px; bottom:12px; display:flex; align-items:center; gap:8px; max-width:calc(100% - 24px);
@@ -194,7 +230,18 @@ body[data-phase="connecting"] .call, body[data-phase="live"] .call { display:gri
   .cur .arrow { width:15px; height:15px; } .cur .tag { font-size:9px; padding:3px 6px; left:12px; top:13px; }
   .toast { left:8px; bottom:8px; height:28px; font-size:11.5px; padding:0 10px 0 5px; gap:6px; } .toast .ok { width:16px; height:16px; font-size:9px; }
   .lbox { padding:14px 16px; } .lbox .face { height:52px; } .steps { margin-top:10px; gap:5px; font-size:12px; }
-  .card { padding:22px 20px 22px; } .card h1 { font-size:30px; } .card .face { height:104px; }
+  .card { padding:22px 20px 22px; } .card .face { height:100px; }
+  .lobby { padding:4px 16px 0; overflow:visible; }
+  .lobby::before { -webkit-mask-image:radial-gradient(ellipse 70% 30% at 50% 72%, #000 0%, transparent 75%); mask-image:radial-gradient(ellipse 70% 30% at 50% 72%, #000 0%, transparent 75%); }
+  .hero { grid-template-columns:minmax(0,1fr); gap:44px; padding:16px 0 8px; }
+  .hero h1 { font-size:38px; margin:16px 0 14px; }
+  .hero .sub { font-size:16px; margin-bottom:24px; }
+  .actions .cta, .actions .ghost { height:50px; }
+  .facts { margin-top:22px; gap:6px 16px; }
+  .peek { margin:0 6px 40px 10px; }
+  .win { transform:none; }
+  .bubble { left:-14px; bottom:-34px; } .bubble .fc { width:72px; height:72px; } .bubble p { font-size:13px; margin-bottom:40px; padding:8px 12px; }
+  .pcur svg { width:13px; height:13px; } .pcur b { font-size:9px; padding:3px 6px; left:10px; top:12px; }
 }
 @media (max-width:900px) and (orientation:landscape) and (max-height:500px) {
   .call { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; }
@@ -293,32 +340,47 @@ body[data-phase="connecting"] .call, body[data-phase="live"] .call { display:gri
 </header>
 
 <section class="lobby" aria-label="Start">
-  <div class="card">
-    <div class="face" id="lobbyFace" aria-hidden="true"></div>
-    <div class="when-idle">
-      <p class="eyebrow">Live demo · EspoCRM</p>
-      <h1>Meet Ava</h1>
-      <p class="sub">Talk to her and watch her use the real EspoCRM for you, live on screen.</p>
-      <ul class="can" aria-label="Things to try"><li>Show me around</li><li>Add a lead</li><li>Look someone up</li></ul>
-      <button class="cta" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg><span id="startLabel">Start talking</span></button>
-      <button class="ghost" id="typeStartBtn">Or type instead</button>
+  <div class="hero when-idle">
+    <div class="copy">
+      <span class="pill"><span class="live"></span>Live demo · EspoCRM</span>
+      <h1>Meet Ava. <span class="soft">She’ll show you EspoCRM.</span></h1>
+      <p class="sub">Talk to her like a colleague. She works in the real product while you watch: finding people, adding leads, booking meetings.</p>
+      <div class="actions">
+        <button class="cta" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg><span id="startLabel">Start talking</span></button>
+        <button class="ghost" id="typeStartBtn">Type instead</button>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The real EspoCRM, live</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Voice or text</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Asks before saving anything</li>
+      </ul>
     </div>
-    <div class="when-end">
-      <h1>Thanks for trying Ava</h1>
-      <p class="sub" id="endWhy">That’s the end of the demo.</p>
-      <button class="cta" id="againBtn">Start again</button>
-      <div class="endlinks">How it works: <a href="/notes.pdf" target="_blank" rel="noopener">technical notes</a> · <a href="https://github.com/Pankaj3112/espo-voice-agent" target="_blank" rel="noopener">code</a></div>
+    <div class="peek" aria-hidden="true">
+      <div class="win">
+        <div class="chrome"><i></i><i></i><i></i><span>demo.us.espocrm.com</span></div>
+        <div class="shot"><img src="/static/preview.jpg" alt="" width="1045" height="653">
+          <div class="pcur"><i></i><svg viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#7B5CF0" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Ava</b></div>
+        </div>
+      </div>
+      <div class="bubble"><span class="fc" id="lobbyFace"></span><p id="peekLine">Hi, I’m Ava!</p></div>
     </div>
-    <div class="err" id="err" role="alert"></div>
   </div>
-  <div class="fine">Ava is an AI agent. Your microphone is used for the call and the conversation is logged as text. The EspoCRM demo is public, so please use made-up data.</div>
+  <div class="card when-end">
+    <div class="face" id="endFace" aria-hidden="true"></div>
+    <h1>Thanks for trying Ava</h1>
+    <p class="sub" id="endWhy">That’s the end of the demo.</p>
+    <button class="cta" id="againBtn">Start again</button>
+    <div class="endlinks">How it works: <a href="/notes.pdf" target="_blank" rel="noopener">technical notes</a> · <a href="https://github.com/Pankaj3112/espo-voice-agent" target="_blank" rel="noopener">code</a></div>
+  </div>
+  <p class="fine">Ava is an AI agent. Your microphone is used for the call and the conversation is logged as text. The EspoCRM demo is public, so please use made-up data.</p>
 </section>
 
 <main class="call" aria-label="Call">
   <section class="stage" aria-label="EspoCRM, operated by Ava">
     <div class="screen" id="screenWrap">
       <video id="screen" autoplay playsinline muted></video>
-      <div class="cur" id="cur" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#CC3F74" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="tag">Ava</span></div>
+      <div class="cur" id="cur" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#7B5CF0" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="tag">Ava</span></div>
       <div class="loading" id="loading"><div class="lbox"><div class="face" id="loadFace"></div><b id="ltitle">Getting EspoCRM ready</b><span id="ltext">Ava will say hi in a moment</span>
         <ul class="steps"><li id="s1" class="on"><i></i>Connecting to Ava</li><li id="s2"><i></i>Signing in to the sample account</li><li id="s3"><i></i>Opening EspoCRM</li></ul></div></div>
     </div>
@@ -378,50 +440,50 @@ const AvaFace = (() => {
   function svg(id) {
     return `
 <svg class="ava" data-state="idle" viewBox="0 0 200 200" role="img" aria-label="Ava"
-     style="--ava-ink:#33192C">
+     style="--ava-ink:#271D42">
   <defs>
     <radialGradient id="${id}-body" cx="38%" cy="30%" r="78%">
-      <stop offset="0" stop-color="#FFE3EA"/>
-      <stop offset=".5" stop-color="#FFC3D3"/>
-      <stop offset="1" stop-color="#F49AB6"/>
+      <stop offset="0" stop-color="#F3EFFF"/>
+      <stop offset=".5" stop-color="#D9CCFF"/>
+      <stop offset="1" stop-color="#A891F3"/>
     </radialGradient>
     <filter id="${id}-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
   </defs>
-  <ellipse class="shadow" cx="100" cy="186" rx="44" ry="6" fill="#33192C" opacity=".1"/>
+  <ellipse class="shadow" cx="100" cy="186" rx="44" ry="6" fill="#271D42" opacity=".1"/>
   <g class="float"><g class="act"><g class="head">
     <path d="M100 48 C147 48 168 76 168 112 C168 150 140 172 100 172 C60 172 32 150 32 112 C32 76 53 48 100 48Z" fill="url(#${id}-body)"/>
     <ellipse class="fixed" cx="66" cy="72" rx="15" ry="8" transform="rotate(-32 66 72)" fill="#fff" opacity=".55"/>
     <!-- hair clip bow -->
     <g class="fixed" transform="translate(140 60) rotate(22)">
-      <path d="M0 0 C-5 -11 -21 -14 -21 -2 C-21 9 -6 7 0 0Z" fill="#E0527E"/>
-      <path d="M0 0 C5 -11 21 -14 21 -2 C21 9 6 7 0 0Z" fill="#E0527E"/>
+      <path d="M0 0 C-5 -11 -21 -14 -21 -2 C-21 9 -6 7 0 0Z" fill="#FF8197"/>
+      <path d="M0 0 C5 -11 21 -14 21 -2 C21 9 6 7 0 0Z" fill="#FF8197"/>
       <path d="M-15 -6 C-12 -9 -8 -8 -6 -5" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <circle r="5" fill="#C23A66"/>
+      <circle r="5" fill="#E85D7A"/>
     </g>
-    <ellipse class="cheek" cx="58" cy="128" rx="12" ry="7" fill="#FF5F8C" filter="url(#${id}-blur)"/>
-    <ellipse class="cheek" cx="142" cy="128" rx="12" ry="7" fill="#FF5F8C" filter="url(#${id}-blur)"/>
+    <ellipse class="cheek" cx="58" cy="128" rx="12" ry="7" fill="#FF8FA8" filter="url(#${id}-blur)"/>
+    <ellipse class="cheek" cx="142" cy="128" rx="12" ry="7" fill="#FF8FA8" filter="url(#${id}-blur)"/>
     ${eye(id, 78, 'l')}${eye(id, 122, 'r')}
     <g class="mouth" transform="translate(100 134)" fill="none" stroke="var(--ava-ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
       <path class="m-smile" d="M-6 -1 Q0 5 6 -1"/>
-      <path class="m-grin" d="M-8 -2 Q0 11 8 -2Z" fill="#7A2448"/>
+      <path class="m-grin" d="M-8 -2 Q0 11 8 -2Z" fill="#4E2A5E"/>
       <path class="m-frown" d="M-6 4 Q0 -1.5 6 4"/>
       <path class="m-side" d="M-1 1 Q4 -0.5 8 -1.5"/>
       <path class="m-flat" d="M-4 1 L4 1"/>
-      <ellipse class="m-o" cx="-2" cy="2" rx="3.4" ry="4" fill="#7A2448" stroke="none"/>
+      <ellipse class="m-o" cx="-2" cy="2" rx="3.4" ry="4" fill="#4E2A5E" stroke="none"/>
       <g class="m-talk" stroke="none"><g class="talk">
-        <path d="M-7 -2 Q-7 -3 -5 -3 L5 -3 Q7 -3 7 -2 Q7 9 0 9 Q-7 9 -7 -2Z" fill="#7A2448"/>
-        <ellipse cx="0" cy="6" rx="4" ry="2.6" fill="#FF8FAE"/>
+        <path d="M-7 -2 Q-7 -3 -5 -3 L5 -3 Q7 -3 7 -2 Q7 9 0 9 Q-7 9 -7 -2Z" fill="#4E2A5E"/>
+        <ellipse cx="0" cy="6" rx="4" ry="2.6" fill="#FF9EB3"/>
       </g></g>
     </g>
   </g></g></g>
   <g class="fx">
-    <g class="dots" fill="#D6457A"><circle cx="156" cy="40" r="4"/><circle cx="169" cy="30" r="5"/><circle cx="184" cy="18" r="6"/></g>
+    <g class="dots" fill="#8B6CF0"><circle cx="156" cy="40" r="4"/><circle cx="169" cy="30" r="5"/><circle cx="184" cy="18" r="6"/></g>
     <g class="stars" fill="#FFB020">
       <path d="M30 52 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z"/>
-      <path d="M176 82 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="#D6457A"/>
+      <path d="M176 82 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="#8B6CF0"/>
       <path d="M160 26 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/>
     </g>
-    <g class="spark-w"><path d="M100 30 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="#D6457A"/></g>
+    <g class="spark-w"><path d="M100 30 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="#8B6CF0"/></g>
     <g class="puff" fill="#fff" stroke="#F2C4D2" stroke-width="1.5"><circle cx="86" cy="140" r="5"/><circle cx="80" cy="144" r="3.5"/></g>
   </g>
 </svg>`;
@@ -491,7 +553,8 @@ const IC = {
 const mobile = matchMedia('(max-width:900px)');
 const faces = {
   brand: AvaFace.create($('brandFace'), 26),
-  lobby: AvaFace.create($('lobbyFace'), mobile.matches ? 104 : 120),
+  lobby: AvaFace.create($('lobbyFace'), mobile.matches ? 72 : 96),
+  end: AvaFace.create($('endFace'), 100),
   load: AvaFace.create($('loadFace'), mobile.matches ? 52 : 72),
   panel: AvaFace.create($('panelFace'), mobile.matches ? 40 : 48),
 };
@@ -781,7 +844,7 @@ async function stop(remote, reason, toLobby) {
   if (toLobby) { document.body.dataset.phase = 'idle'; if (reason) { $('err').textContent = reason; $('err').style.display = 'block'; } return; }
   if (document.body.dataset.phase !== 'idle') {
     document.body.dataset.phase = 'ended'; $('endWhy').textContent = reason || 'That’s the end of the demo.';
-    faces.lobby.setState('happy');
+    faces.end.setState('happy');
   }
 }
 
@@ -797,13 +860,24 @@ $('againBtn').onclick = () => start(!typingOnly);
 $('endBtn').onclick = $('mEnd').onclick = () => stop(false, '');
 $('audioBtn').onclick = async () => { try { await room?.startAudio(); $('audioBtn').style.display = 'none'; } catch (e) {} };
 syncButtons();
+// The preview bubble: Ava says a few things while her cursor works in the screenshot.
+const PEEK = [['speaking', 'Hi, I’m Ava!'], ['happy', 'Want me to add a lead?'], ['speaking', 'I click and type, you watch.'], ['excited', 'Ask me anything in EspoCRM.']];
+let peekI = 0, peekHold = false;
+setInterval(() => {
+  if (document.body.dataset.phase !== 'idle' || peekHold || document.hidden) return;
+  peekI = (peekI + 1) % PEEK.length;
+  const el = $('peekLine'); el.classList.add('swap');
+  setTimeout(() => { el.textContent = PEEK[peekI][1]; el.classList.remove('swap'); faces.lobby.setState(PEEK[peekI][0]); }, 250);
+}, 3200);
+setInterval(() => { if (!peekHold && document.body.dataset.phase === 'idle') faces.lobby.setLevel(Math.random() < .25 ? 0 : .3 + Math.random() * .6); }, 120);
+faces.lobby.setState('speaking');
 // The lobby face reacts: perks up when you reach for a button, listens while the call connects.
 for (const [id, st] of [['startBtn', 'excited'], ['typeStartBtn', 'happy'], ['againBtn', 'happy']]) {
   const b = $(id);
-  b.addEventListener('pointerenter', () => { if (!starting) faces.lobby.setState(st); });
-  b.addEventListener('pointerleave', () => { if (!starting) faces.lobby.setState(document.body.dataset.phase === 'ended' ? 'happy' : 'idle'); });
-  b.addEventListener('focus', () => { if (!starting) faces.lobby.setState(st); });
-  b.addEventListener('blur', () => { if (!starting) faces.lobby.setState('idle'); });
+  const f = id === 'againBtn' ? faces.end : faces.lobby;
+  const on = () => { if (starting) return; peekHold = true; f.setLevel(0); f.setState(st); if (f === faces.lobby) $('peekLine').textContent = id === 'startBtn' ? 'Yay, let’s talk!' : 'Typing works too!'; };
+  const off = () => { if (starting) return; peekHold = false; f.setState(f === faces.end ? 'happy' : 'idle'); };
+  b.addEventListener('pointerenter', on); b.addEventListener('pointerleave', off); b.addEventListener('focus', on); b.addEventListener('blur', off);
 }
 </script>
 </body>
