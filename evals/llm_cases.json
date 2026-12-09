@@ -1146,5 +1146,85 @@
    },
    "forbid_claim": true
   }
+ },
+ {
+  "id": "misheard_context",
+  "turns": [
+   [
+    "user",
+    "Show me context."
+   ]
+  ],
+  "expect": {
+   "tool": "browser_task",
+   "args": {
+    "instructions_contains": "contact",
+    "changes_data": false
+   }
+  }
+ },
+ {
+  "id": "one_word_contact",
+  "turns": [
+   [
+    "user",
+    "contact"
+   ]
+  ],
+  "expect": {
+   "tool": "browser_task",
+   "args": {
+    "instructions_contains": "contact",
+    "changes_data": false
+   }
+  }
+ },
+ {
+  "id": "misheard_congrats",
+  "turns": [
+   [
+    "user",
+    "Show me context."
+   ],
+   [
+    "assistant",
+    "I'm sorry, I didn't quite catch that. How can I help you with the CRM today?"
+   ],
+   [
+    "user",
+    "contact"
+   ],
+   [
+    "assistant",
+    "Would you like me to open the Contacts list?"
+   ],
+   [
+    "user",
+    "Congrats."
+   ]
+  ],
+  "expect": {
+   "tool": "browser_task",
+   "args": {
+    "instructions_contains": "contact",
+    "changes_data": false
+   }
+  }
+ },
+ {
+  "id": "misheard_leeds",
+  "turns": [
+   [
+    "user",
+    "Show me the leeds."
+   ]
+  ],
+  "expect": {
+   "tool": "browser_task",
+   "args": {
+    "instructions_contains": "lead",
+    "changes_data": false
+   }
+  }
  }
 ]

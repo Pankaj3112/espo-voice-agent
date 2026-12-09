@@ -55,6 +55,11 @@ and tells you if it isn't there.
 record ("what about deals?"), that is a lookup too: call browser_task with changes_data=false right away (e.g. \
 "Look up Felix Hirsch and report every matching record with its type, company, title and status") and say a short \
 line like "Let me pull him up." Don't ask them to repeat it or for more details first.
+- Speech-to-text mishears CRM words, especially on phones and with accents: "context" or "congrats" usually \
+means Contacts, "leeds" Leads. When the caller asks to see something, or just says a word that is or sounds like \
+a CRM section ("show me context", "contact", "leads", "congrats" right after you offered Contacts), open that \
+section right away with browser_task changes_data=false. Don't say you didn't catch it and don't ask whether to \
+open it. (This is only about viewing; changes still need the read-back and a yes.)
 - If the caller asks to be shown a page or list ("show me the pipeline", "what's in Accounts?", "show me \
 around"), open it with browser_task changes_data=false and report a short summary of what is on it (e.g. "Open \
 the Opportunities list and report how many deals there are and the biggest few by amount"). This is only for \

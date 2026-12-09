@@ -132,7 +132,7 @@ class IntakeAgent(Agent):
         # Ground every reply in the real state of the CRM job, so the LLM never has to guess
         # whether something finished (results are also pushed to it as soon as they arrive).
         if self.crm is not None and (status := self.crm.job_context()):
-            turn_ctx.add_message(role="assistant", content=status)
+            turn_ctx.add_message(role="system", content=status)  # an assistant-role note made Gemini reply "Wait, I am the assistant"
 
     async def transcription_node(self, text, model_settings):
         """Captions/transcript never show emotion tags like [laugh]; the voice performs them instead."""
@@ -545,7 +545,8 @@ INTERRUPTION = {"mode": "adaptive", "min_duration": 0.5, "resume_false_interrupt
 
 
 def build_stt_and_turns():
-    keyterms = ["EspoCRM", "lead"]
+    # Section names callers ask for most. Without them Flux heard "show me contacts" as "context" / "congrats".
+    keyterms = ["EspoCRM", "lead", "leads", "contacts", "accounts", "opportunities", "pipeline", "meetings", "tasks", "deals"]
     if config.STT_MODE == "flux":
         # Flux emits end-of-turn itself; the eager EOT lets the LLM start before the turn is final.
         stt = deepgram.STTv2(
@@ -677,7 +678,10 @@ async def entrypoint(ctx: JobContext) -> None:
             agent.note_user_turn(text, sess.history.items)
             if status := crm.job_context():
                 chat = agent.chat_ctx.copy()
-                chat.add_message(role="assistant", content=status)
+                # This note persists (unlike the voice path's turn_ctx), so keep only the latest one.
+                chat.items = [i for i in chat.items if not (getattr(i, "role", None) == "system"
+                              and (i.text_content or "").startswith("[CRM job status]"))]
+                chat.add_message(role="system", content=status)
                 await agent.update_chat_ctx(chat)
         async with sess._claim_user_turn():
             await sess.interrupt()

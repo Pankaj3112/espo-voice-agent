@@ -86,7 +86,7 @@ def build_ctx(case: dict) -> lkllm.ChatContext:
         else:
             ctx.add_message(role=role, content=body)
     if not any(role == "tool" for role, _ in case["turns"]):  # what job_context() adds in production
-        ctx.add_message(role="assistant", content=NO_JOB_YET)
+        ctx.add_message(role="system", content=NO_JOB_YET)
     return ctx
 
 
