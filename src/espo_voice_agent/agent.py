@@ -57,7 +57,8 @@ class SessionLog:
 
 
 _YES = re.compile(
-    r"\b(yes|yeah|yep|yup|correct|right|go ahead|sure|please do|do it|sounds good|perfect|confirm(ed)?|add (it|that|them|her|him))\b",
+    r"\b(yes|yeah|yep|yup|correct|right|go ahead|sure|please do|do it|sounds good|perfect|confirm(ed)?|add (it|that|them|her|him)"
+    r"|okay|ok|good|great|fine|alright|all right|absolutely|of course|exactly|go for it)\b",
     re.I,
 )
 _NO = re.compile(r"\b(no|not|nope|wrong|incorrect|wait|hold on|change|actually|instead|but)\b|n['’]?t\b", re.I)
@@ -120,12 +121,18 @@ class IntakeAgent(Agent):
 
     def note_user_turn(self, text: str, items) -> None:
         """Remember the caller's latest words and what Ava said just before (the read-back they answer)."""
-        self.last_user_text = text or ""
+        # Callers often answer in two bits ("Yes." ... "Good."), which arrive as two user turns with no reply from
+        # Ava in between; together they are the answer to the read-back.
+        parts = [text or ""]
         self.last_readback = ""
         for item in reversed(list(items)):
-            if getattr(item, "role", None) == "assistant" and getattr(item, "text_content", None):
+            role = getattr(item, "role", None)
+            if role == "assistant" and getattr(item, "text_content", None):
                 self.last_readback = item.text_content
                 break
+            if role == "user" and getattr(item, "text_content", None):
+                parts.insert(0, item.text_content)
+        self.last_user_text = " ".join(p.strip() for p in parts if p.strip())
 
     async def on_user_turn_completed(self, turn_ctx, new_message) -> None:
         self.note_user_turn(new_message.text_content or "", turn_ctx.items)
@@ -544,6 +551,16 @@ server.setup_fnc = prewarm
 INTERRUPTION = {"mode": "adaptive", "min_duration": 0.5, "resume_false_interruption": True, "false_interruption_timeout": 1.0}
 
 
+def build_keyterm_llm():
+    """Small model for the background keyterm (name spelling) pass; runs between turns, never on the reply path."""
+    if config.LLM_BACKEND != "vertex":
+        return None
+    from livekit.plugins import google
+
+    return google.LLM(model=config.LLM_MODEL, vertexai=True, project=config.GCP_PROJECT, location=config.GCP_LOCATION,
+                      temperature=0.0, thinking_config={"thinking_level": "minimal"})
+
+
 def build_stt_and_turns():
     # Section names callers ask for most. Without them Flux heard "show me contacts" as "context" / "congrats".
     keyterms = ["EspoCRM", "lead", "leads", "contacts", "accounts", "opportunities", "pipeline", "meetings", "tasks", "deals"]
@@ -578,6 +595,9 @@ async def entrypoint(ctx: JobContext) -> None:
         llm=build_llm(),
         tts=build_tts(),
         turn_handling=turn_handling,
+        # Names the caller says (and Ava reads back) are fed to the recognizer as keyterms during the call, so
+        # "Ramesh" said once is heard as Ramesh again in the email, not "namish" (real call, 16 Dec).
+        stt_context_options={"keyterm_detection": {"enabled": True, "llm": build_keyterm_llm(), "timeout": 6.0}},
     )
 
     last_user_stop: dict[str, float | None] = {"t": None}

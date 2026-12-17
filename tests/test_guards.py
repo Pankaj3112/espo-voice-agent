@@ -64,3 +64,22 @@ def test_confirmation_edge_cases():
     assert is_confirmation("Do it.")
     assert not is_confirmation("Yes, the phone is 415 555 0142")
     assert not is_confirmation("Correct the email to x at y dot com")
+
+
+@pytest.mark.parametrize("text", ["Good.", "Okay, add it.", "Yes. Good.", "That's fine.", "Great, go for it."])
+def test_casual_yes_confirms(text):
+    assert is_confirmation(text)
+
+
+def test_yes_split_over_two_turns_counts():
+    from types import SimpleNamespace as N
+
+    from espo_voice_agent.agent import IntakeAgent
+
+    a = IntakeAgent.__new__(IntakeAgent)
+    items = [N(role="assistant", text_content="I have Harpreet Kaur at Bright Path. Shall I add that?"), N(role="user", text_content="Yes.")]
+    a.note_user_turn("Good.", items)
+    assert a.last_user_text == "Yes. Good." and is_confirmation(a.last_user_text)
+    assert "Harpreet" in a.last_readback
+    a.note_user_turn("No, wait.", items)  # a no after the yes still blocks the write
+    assert not is_confirmation(a.last_user_text)
