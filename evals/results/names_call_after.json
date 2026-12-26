@@ -1,0 +1,475 @@
+{
+ "results": [
+  {
+   "person": "Ramesh Singh",
+   "checks": {
+    "lead created": false,
+    "name": false,
+    "email": false,
+    "first read-back right": true
+   },
+   "spell_asks": 1,
+   "log": [
+    [
+     24.1,
+     "Ava",
+     "Hi, I'm Ava. I can show you around EspoCRM, add a lead, a contact or a deal, schedule something, or look anything up. What would you like to do?"
+    ],
+    [
+     26.3,
+     "caller",
+     "Can you add a lead?"
+    ],
+    [
+     47.3,
+     "Ava",
+     "I can certainly help with that! What is the lead's first and last name?"
+    ],
+    [
+     49.0,
+     "caller",
+     "First and last name is Ramesh Singh, and company is Stackwise dot I O."
+    ],
+    [
+     73.3,
+     "Ava",
+     "Is that Ramesh spelled R A M E S H, and Singh S I N G H? Also, do you have a phone number or email address for him?"
+    ],
+    [
+     75.1,
+     "caller",
+     "Ramesh, R A M E S H. Singh, S I N G H."
+    ],
+    [
+     95.1,
+     "Ava",
+     "Got it. And do you have a phone number or an email address for Ramesh at Stackwise.io?"
+    ],
+    [
+     97.0,
+     "caller",
+     "Email for him is ramesh at gmail dot com."
+    ],
+    [
+     109.1,
+     "Ava",
+     "Did you mean ramesh at gmail dot com?"
+    ],
+    [
+     110.8,
+     "caller",
+     "Yes. Good."
+    ],
+    [
+     127.5,
+     "Ava",
+     "I have Ramesh Singh from Stackwise.io with the email address ramesh at gmail dot com. Shall I add that?"
+    ],
+    [
+     199.5,
+     "caller",
+     "Thanks, bye."
+    ],
+    [
+     213.2,
+     "Ava",
+     "Goodbye! Feel free to reach out whenever you're ready to add that lead. Have a great day!"
+    ]
+   ],
+   "saved": {
+    "first": null,
+    "last": null,
+    "email": null
+   }
+  },
+  {
+   "person": "Harpreet Kaur",
+   "checks": {
+    "lead created": false,
+    "name": false,
+    "email": false,
+    "first read-back right": false
+   },
+   "spell_asks": 3,
+   "log": [
+    [
+     23.0,
+     "Ava",
+     "Hi, I'm Ava. I can show you around EspoCRM, add a lead, a contact or a deal, schedule something, or look anything up. What would you like to do?"
+    ],
+    [
+     30.0,
+     "caller",
+     "Can you add a lead?"
+    ],
+    [
+     45.8,
+     "Ava",
+     "I can certainly help with that! What is the lead's first and last name?"
+    ],
+    [
+     49.2,
+     "caller",
+     "First and last name is Harpreet Kaur, and company is Bright Path."
+    ],
+    [
+     61.3,
+     "caller",
+     "Email for her is harpreet at gmail dot com."
+    ],
+    [
+     65.9,
+     "Ava",
+     "Could you spell that first name for me?"
+    ],
+    [
+     80.4,
+     "Ava",
+     "Could you spell her first name letter by letter for me? Is it H A R P R E E T?"
+    ],
+    [
+     82.3,
+     "caller",
+     "H A R P R E E T at gmail dot com."
+    ],
+    [
+     104.1,
+     "Ava",
+     "Got it, so her first name is Harpret. Is her last name Patel, P A T E L?"
+    ],
+    [
+     106.6,
+     "caller",
+     "Yes. Good."
+    ],
+    [
+     124.8,
+     "Ava",
+     "I have Harpret Patel from BrightPath, email harpret at gmail dot com. Shall I add that?"
+    ],
+    [
+     183.7,
+     "caller",
+     "Thanks, bye."
+    ],
+    [
+     205.0,
+     "Ava",
+     "Before you go, would you like me to create this lead for Harpret Patel at BrightPath, or should I cancel it?"
+    ]
+   ],
+   "saved": {
+    "first": null,
+    "last": null,
+    "email": null
+   }
+  },
+  {
+   "person": "Gurpreet Dhillon",
+   "checks": {
+    "lead created": false,
+    "name": false,
+    "email": false,
+    "first read-back right": false
+   },
+   "spell_asks": 3,
+   "log": [
+    [
+     34.2,
+     "caller",
+     "Can you add a lead?"
+    ],
+    [
+     39.2,
+     "Ava",
+     "Hi, I'm Ava. I can show you around EspoCRM, add a lead, a contact or a deal, schedule something, or look anything up. What would you like to do?"
+    ],
+    [
+     44.6,
+     "caller",
+     "First and last name is Gurpreet Dhillon, and company is Lumen Labs."
+    ],
+    [
+     57.8,
+     "Ava",
+     "I'd be happy to help with that. What is the first and last name of the lead, and which company are they with?"
+    ],
+    [
+     66.5,
+     "caller",
+     "Email for him is gurpreet at gmail dot com."
+    ],
+    [
+     80.4,
+     "caller",
+     "Yes. Good."
+    ],
+    [
+     94.3,
+     "Ava",
+     "Is \"One\" their full name, or did you mean a first name like Juan or Wan? Could you"
+    ],
+    [
+     101.4,
+     "Ava",
+     "Could you spell his first and last name for me, letter by"
+    ],
+    [
+     113.2,
+     "Ava",
+     "Could you spell his first and last name letter by letter for me, so I make sure I get it right?"
+    ],
+    [
+     158.5,
+     "caller",
+     "Yes, that's correct. Please go ahead."
+    ],
+    [
+     173.9,
+     "Ava",
+     "I still need his full name before I can add him. Could you please spell out his first and last name letter by letter?"
+    ],
+    [
+     246.1,
+     "caller",
+     "Thanks, bye."
+    ],
+    [
+     257.8,
+     "Ava",
+     "Goodbye! Feel free to reach out whenever you're ready to add that lead."
+    ]
+   ],
+   "saved": {
+    "first": null,
+    "last": null,
+    "email": null
+   }
+  },
+  {
+   "person": "Sandeep Bhatia",
+   "checks": {
+    "lead created": false,
+    "name": false,
+    "email": false,
+    "first read-back right": true
+   },
+   "spell_asks": 0,
+   "log": [
+    [
+     31.0,
+     "Ava",
+     "Hi, I'm Ava. I can show you around EspoCRM, add a lead, a contact or a deal, schedule something, or look anything up. What would you like to do?"
+    ],
+    [
+     33.0,
+     "caller",
+     "Can you add a lead?"
+    ],
+    [
+     48.2,
+     "Ava",
+     "I'd be happy to help with that. What is the first and last name of the lead, and which company are they with?"
+    ],
+    [
+     50.8,
+     "caller",
+     "First and last name is Sandeep Bhatia, and company is Northwind."
+    ],
+    [
+     73.9,
+     "Ava",
+     "I have Sandeep Patia at Northwind. Could you please provide a phone number or email address for him?"
+    ],
+    [
+     76.7,
+     "caller",
+     "Email for him is sandeep at gmail dot com."
+    ],
+    [
+     95.6,
+     "Ava",
+     "I have Sandeep Patia at Northwind with the email sandeep@gmail.com. Shall I add that?"
+    ],
+    [
+     97.3,
+     "caller",
+     "Yes. Good."
+    ],
+    [
+     106.5,
+     "[job]",
+     "start: Create a new lead: first name Sandeep, last name Patia, company Northwind, email sandeep@gmail.com"
+    ],
+    [
+     115.5,
+     "Ava",
+     "Sure, I'm adding Sandeep Patia to the CRM now. Is there anything else I can help you with while that's processing?"
+    ],
+    [
+     122.8,
+     "Ava",
+     "I'll create a new lead for Sandeep Patia."
+    ],
+    [
+     137.3,
+     "Ava",
+     "I'll fill in Sandeep's details."
+    ],
+    [
+     155.4,
+     "Ava",
+     "I'm just finishing up the entry for Sandeep now."
+    ],
+    [
+     167.8,
+     "Ava",
+     "It's just about finished, I'll let you know the moment it's done."
+    ],
+    [
+     174.4,
+     "[job]",
+     "done: I have successfully created the new lead for Sandeep Patia at Northwind."
+    ],
+    [
+     183.6,
+     "Ava",
+     "Sandeep Patia has been successfully added as a lead for Northwind. Is there anything else you need help with today?"
+    ],
+    [
+     185.5,
+     "caller",
+     "Thanks, bye."
+    ],
+    [
+     195.3,
+     "Ava",
+     "You're very welcome, have a great day."
+    ]
+   ],
+   "saved": {
+    "first": null,
+    "last": null,
+    "email": null
+   }
+  },
+  {
+   "person": "Lakshmi Narayanan",
+   "checks": {
+    "lead created": true,
+    "name": true,
+    "email": true,
+    "first read-back right": true
+   },
+   "spell_asks": 1,
+   "log": [
+    [
+     26.8,
+     "Ava",
+     "Hi, I'm Ava. I can show you around EspoCRM, add a lead, a contact or a deal, schedule something, or look anything up. What would you like to do?"
+    ],
+    [
+     29.4,
+     "caller",
+     "Can you add a lead?"
+    ],
+    [
+     43.3,
+     "Ava",
+     "I'd be happy to help with that. What is the first and last name of the lead, and which company are they with?"
+    ],
+    [
+     45.7,
+     "caller",
+     "First and last name is Lakshmi Narayanan, and company is Acme."
+    ],
+    [
+     65.8,
+     "Ava",
+     "Could you please spell that first name for me?"
+    ],
+    [
+     68.1,
+     "caller",
+     "Lakshmi, L A K S H M I. Narayanan, N A R A Y A N A N."
+    ],
+    [
+     94.9,
+     "Ava",
+     "Thank you, that's Lakshmi Narayanan at Acme. Should I add a phone number or email address for them, or shall I add the lead as is?"
+    ],
+    [
+     96.6,
+     "caller",
+     "Email for her is lakshmi at gmail dot com."
+    ],
+    [
+     113.9,
+     "Ava",
+     "I have Lakshmi Narayanan at Acme with the email lakshmi@gmail.com, shall I add that?"
+    ],
+    [
+     115.8,
+     "caller",
+     "Yes. Good."
+    ],
+    [
+     122.7,
+     "[job]",
+     "start: Create a new lead: first name Lakshmi, last name Narayanan, company Acme, email lakshmi@gmail.com"
+    ],
+    [
+     127.5,
+     "Ava",
+     "Sure, I'm adding Lakshmi Narayanan to the CRM now."
+    ],
+    [
+     135.0,
+     "Ava",
+     "I'm just finishing that up for you now."
+    ],
+    [
+     148.7,
+     "Ava",
+     "It's almost ready, just finalizing the entry for you."
+    ],
+    [
+     159.4,
+     "Ava",
+     "I'm just finishing that up for you now."
+    ],
+    [
+     171.9,
+     "Ava",
+     "I'm just wrapping up the final details for her record now."
+    ],
+    [
+     177.5,
+     "[job]",
+     "done: I have successfully created the new lead for Lakshmi Narayanan at Acme."
+    ],
+    [
+     185.3,
+     "Ava",
+     "Lakshmi Narayanan has been successfully added as a lead for Acme. Is there anything else I can help you with today?"
+    ],
+    [
+     187.5,
+     "caller",
+     "Thanks, bye."
+    ],
+    [
+     196.6,
+     "Ava",
+     "You're very welcome, have a great day."
+    ]
+   ],
+   "saved": {
+    "first": "Lakshmi",
+    "last": "Narayanan",
+    "email": "lakshmi@gmail.com"
+   }
+  }
+ ],
+ "ran_at": "2026-12-17 19:21"
+}
